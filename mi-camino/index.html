@@ -117,10 +117,28 @@ h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;line-height:1.05;te
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .chispa{position:fixed;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:40}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body.cerrada .app{display:none}
+.puerta{position:relative;z-index:2;max-width:420px;margin:0 auto;min-height:100vh;min-height:100dvh;display:none;flex-direction:column;justify-content:center;padding:24px 16px;text-align:center}
+body.cerrada .puerta{display:flex}
+.puerta .card{padding:26px 20px}
+.puerta h1{font-size:38px;margin-top:8px}
+.puerta .ayuda{font-size:13px;color:var(--muted);margin-top:14px}
+.puerta .ayuda a{color:var(--rosa)}
 </style>
 </head>
-<body>
+<body class="cerrada">
 <canvas id="cielo" aria-hidden="true"></canvas>
+<div class="puerta" id="puerta">
+  <div class="card preg">
+    <div class="eyebrow">De la idea a tu app · Taller intensivo</div>
+    <h1>Entrá a <span class="g">tu taller</span> 🤍</h1>
+    <p class="muted" style="margin:10px 0 4px">Escribí el mail con el que compraste. Adentro está todo: la clase, tus regalos y tus misiones.</p>
+    <input id="pmE" type="email" inputmode="email" placeholder="El mail de tu compra" maxlength="120" autocomplete="email" autocapitalize="off">
+    <div class="err" id="pmErr" role="alert"></div>
+    <button class="b p" id="pmEntrar" style="width:100%">Entrar</button>
+    <p class="ayuda">¿No te deja entrar? Probá con el mail que usaste al pagar (si pagaste con PayPal, el de tu PayPal). Si sigue sin andar, escribime a <a href="mailto:romimanifiestaa@gmail.com">romimanifiestaa@gmail.com</a>.</p>
+  </div>
+</div>
 <div class="app">
   <div class="eyebrow">De la idea a tu app · Taller intensivo</div>
   <div class="hola" style="margin-top:6px">Hola, <span class="g">futura creadora</span> 🤍</div>
@@ -316,6 +334,18 @@ const M=[
 ];
 const CLASE="2026-12-08";
 const ROMI=new URLSearchParams(location.search).has("romi8");if(ROMI)$("#modoRomi").hidden=false;
+// Puerta: entra solo con el mail de la compra (lo confirma el worker). Queda guardado en el celu.
+const MKEY="taller-mail";let miMail="";try{miMail=localStorage.getItem(MKEY)||""}catch(e){}
+const abrirPuerta=m=>{document.body.classList.remove("cerrada");if(m&&$("#pqE"))$("#pqE").value=m};
+if(ROMI||miMail)abrirPuerta(miMail);
+$("#pmEntrar").addEventListener("click",async()=>{const e=$("#pmE").value.trim().toLowerCase(),err=$("#pmErr"),b=$("#pmEntrar");err.textContent="";
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){err.textContent="Revisá tu mail 💜";return}
+ b.disabled=true;b.textContent="Entrando…";
+ try{const r=await fetch("https://cumple-romi.diario21.workers.dev/api/taller/entrar",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({e})});const j=await r.json();
+  if(j.ok){try{localStorage.setItem(MKEY,e)}catch(x){}abrirPuerta(e)}else err.textContent=j.error||"No encontramos una compra con ese mail."}
+ catch(x){err.textContent="No se pudo conectar. Probá de nuevo en un ratito."}
+ b.disabled=false;b.textContent="Entrar"});
+$("#pmE").addEventListener("keydown",ev=>{if(ev.key==="Enter")$("#pmEntrar").click()});
 const KEY="camino-clase-v2";let est={hechas:[],inicio:null};
 try{const g=localStorage.getItem(KEY);if(g)est=Object.assign(est,JSON.parse(g))}catch(e){}
 const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(est))}catch(e){}};
