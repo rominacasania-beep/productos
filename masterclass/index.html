@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#120a1c">
-<meta name="description" content="Creá desde cero tu producto digital con IA, con su página de venta y su propia app. Taller intensivo en vivo el 8 de diciembre + 9 regalos. Oferta Black Friday.">
-<meta property="og:title" content="De la idea a tu app · Taller intensivo en vivo · Black Friday">
+<meta name="description" content="Creá desde cero tu producto digital con IA, con su página de venta y su propia app. Taller intensivo en vivo el 8 de diciembre + 9 regalos. 2.ª tanda abierta.">
+<meta property="og:title" content="De la idea a tu app · Taller intensivo en vivo">
 <title>De la idea a tu app · Taller intensivo en vivo</title>
 <style>html,body{margin:0;background:#120a1c}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Poppins:wght@300;400;500;600&display=swap">
@@ -215,14 +215,14 @@ details p{margin:0 0 16px;color:var(--muted)}
 </head>
 <body>
 <div class="prog" id="prog"></div>
-<div class="bf" aria-label="Oferta Black Friday"><div id="bf"></div></div>
+<div class="bf" aria-label="2.ª tanda abierta"><div id="bf"></div></div>
 
 <header class="hero">
   <canvas id="cielo" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas><span class="blob" style="width:420px;height:420px;background:#6d3f8f;top:-120px;right:-80px"></span>
   <span class="blob" style="width:380px;height:380px;background:#8a3e6a;bottom:-140px;left:-120px;animation-delay:-6s"></span>
   <div class="in">
     <div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="bfsello">🖤 Oferta Black Friday</span><span class="vivo"><span class="dot"></span>Taller intensivo en vivo · martes 8 de diciembre · 20 h (Uruguay)</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="bfsello">✨ 2.ª tanda abierta</span><span class="vivo"><span class="dot"></span>Taller intensivo en vivo · martes 8 de diciembre · 20 h (Uruguay)</span></div>
       <h1 style="margin-top:22px">De la idea <span class="g">a tu app</span></h1>
       <p class="lead" style="margin-top:18px">Creá desde cero tu producto digital con inteligencia artificial, <b style="font-weight:600;color:var(--fg)">con su página de venta y su propia app, listo para vender</b>. Lo hacemos juntas, en vivo.</p>
       <p style="margin:10px 0 0;font-size:19px">Sirve para <span class="rot" id="rot"><span style="color:#f0647d">tu journal</span></span></p>
@@ -291,12 +291,12 @@ details p{margin:0 0 16px;color:var(--muted)}
       <div style="position:relative"><h2 style="font-size:clamp(30px,4vw,44px)">Taller intensivo en vivo <span class="g">«De la idea a tu app»</span></h2><p style="margin:8px 0 0;color:var(--muted)">Creamos juntas, en vivo, un producto digital de cero con su página de venta y su app. Martes 8 de diciembre a las 20 h (hora de Uruguay), con grabación.</p></div>
       <span style="font-family:var(--display);font-size:34px;font-weight:700;white-space:nowrap;position:relative;opacity:.75"><s>297 USD</s></span>
     </div>
-    <h2 style="margin-top:56px">Y con tu compra de Black Friday <span class="g">te llevás 9 regalos</span></h2>
+    <h2 style="margin-top:56px">Y con tu compra de hoy <span class="g">te llevás 9 regalos</span></h2>
     <p class="lead" style="margin-top:10px">Bonos adicionales para que salgas de la clase con todo armado. Tocá cada caja.</p>
     <div style="margin-top:18px"><button class="btn sec" id="abrirTodos" style="padding:12px 22px;font-size:15px">Abrir todos 🎁</button></div>
     <div class="regalos" id="regalos"></div>
     <div class="total"><span style="font-weight:500">Valor de los 9 regalos</span><s class="big" id="tot" style="opacity:.75">0 USD</s></div>
-    <div class="total fin" style="margin-top:12px"><span style="font-weight:600">Taller intensivo + 9 regalos</span><span><s style="opacity:.8;margin-right:12px">950 USD</s><span class="big">hoy 67 USD</span></span></div>
+    <div class="total fin" style="margin-top:12px"><span style="font-weight:600">Taller intensivo + 9 regalos</span><span><s style="opacity:.8;margin-right:12px">950 USD</s><span class="big">hoy 87 USD</span></span></div>
     <p class="unico" style="text-align:right">pago único · sin mensualidades</p>
   </div>
 </section>
@@ -324,25 +324,25 @@ details p{margin:0 0 16px;color:var(--muted)}
   <div class="in" style="text-align:center">
     <div class="eyebrow">Precio por tandas</div>
     <h2 style="margin-top:12px">Cuanto antes entrás, <span class="g">menos pagás</span></h2>
-    <p style="margin:16px 0 0;font-weight:600">La oferta de Black Friday (1.ª tanda) termina en:</p>
+    <p style="margin:16px 0 0;font-weight:600">La 2.ª tanda termina en:</p>
     <div class="reloj" id="reloj" aria-label="Tiempo que queda de la primera tanda"></div>
-    <p class="small" style="margin-top:10px">Lunes 30 de noviembre a las 23:59 (hora de Uruguay)</p>
+    <p class="small" style="margin-top:10px">Viernes 4 de diciembre a las 23:59 (hora de Uruguay)</p>
     <div class="tandas">
-      <div class="tanda act">
-        <span class="badge">🖤 Precio Black Friday</span>
+      <div class="tanda lock">
         <div style="font-weight:600">1.ª tanda</div>
         <div class="tach" style="margin-top:8px">Taller + 9 regalos: <s>950 USD</s></div>
         <div class="p" style="margin-top:6px">67<span style="font-size:26px"> USD</span></div>
         <span class="unico">pago único · sin mensualidades</span>
-        <div style="margin-top:20px"><button class="btn comprar">Quiero entrar ahora</button></div>
-        <span class="unico">pago único · sin mensualidades</span>
+        <p class="small">Cerrada</p>
       </div>
-      <div class="tanda lock">
-        <div class="cand" aria-hidden="true">🔒</div>
+      <div class="tanda act">
+        <span class="badge">🔥 Abierta ahora</span>
         <div style="font-weight:600">2.ª tanda</div>
+        <div class="tach" style="margin-top:8px">Taller + 9 regalos: <s>950 USD</s></div>
         <div class="p" style="margin-top:6px">87<span style="font-size:26px"> USD</span></div>
         <span class="unico">pago único · sin mensualidades</span>
-        <p class="small">Se abre cuando termina la 1.ª</p>
+        <div style="margin-top:20px"><button class="btn comprar">Quiero entrar ahora</button></div>
+        <span class="unico">pago único · sin mensualidades</span>
       </div>
       <div class="tanda lock">
         <div class="cand" aria-hidden="true" style="animation-delay:-1.3s">🔒</div>
@@ -368,13 +368,13 @@ details p{margin:0 0 16px;color:var(--muted)}
     <details><summary>¿Sirve si ya vendo?</summary><p>Sí, obvio. Aplicás el mismo camino a un producto nuevo y le sumás página propia y app de entrega a lo que ya tenés.</p></details>
     <div style="text-align:center;margin-top:44px">
       <a class="btn" href="#tandas">Quiero mi lugar <span aria-hidden="true">→</span></a>
-      <span class="unico">67 USD en la 1.ª tanda · pago único · sin mensualidades</span>
+      <span class="unico">87 USD en la 2.ª tanda · pago único · sin mensualidades</span>
     </div>
   </div>
 </section>
 
 <div class="fija" id="fija">
-  <span><b style="font-weight:600">1.ª tanda · 67 USD</b><br><span class="small">pago único · sin mensualidades</span></span>
+  <span><b style="font-weight:600">2.ª tanda · 87 USD</b><br><span class="small">pago único · sin mensualidades</span></span>
   <button class="btn comprar">Quiero mi lugar</button>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -461,7 +461,7 @@ $("#regalos").addEventListener("click",e=>{const b=e.target.closest(".reg");if(b
 $("#abrirTodos").addEventListener("click",e=>{chispas(e.clientX,e.clientY);$$(".reg:not(.abierto)").forEach((b,i)=>setTimeout(()=>abrir(b),i*140))});
 let auto2=false;function abrirSolo(){if(auto2)return;auto2=true;$$(".reg").forEach((b,i)=>setTimeout(()=>abrir(b),900+i*420))}
 
-const fin=Date.UTC(2026,11,1,2,59,59);let prev=[];
+const fin=Date.UTC(2026,11,5,2,59,59);let prev=[];
 function reloj(){const ms=Math.max(0,fin-Date.now()),v=[Math.floor(ms/864e5),Math.floor(ms/36e5)%24,Math.floor(ms/6e4)%60,Math.floor(ms/1e3)%60],l=["días","horas","min","seg"];
  const r=$("#reloj");if(!r.children.length)r.innerHTML=l.map(x=>'<div><b>00</b><small>'+x+'</small></div>').join("");
  v.forEach((n,i)=>{if(prev[i]!==n){const b=r.children[i].firstChild;b.textContent=String(n).padStart(2,"0");b.classList.remove("tic");void b.offsetWidth;b.classList.add("tic")}});prev=v}
@@ -480,7 +480,7 @@ addEventListener("scroll",()=>{const h=document.documentElement;$("#prog").style
 
 $$("button.comprar").forEach(b=>b.addEventListener("click",e=>{chispas(e.clientX,e.clientY,36);setTimeout(()=>{location.href="https://masterclass.romimanfiesta.com/checkout"},300)}));
 $$("a.btn").forEach(a=>a.addEventListener("click",e=>chispas(e.clientX,e.clientY,16)));
-const bfT=["🖤 Black Friday","Taller intensivo + 9 regalos a 67 USD","Solo hasta el lunes 30/11","Después sube a 87","Pago único · sin mensualidades"];
+const bfT=["2.ª tanda abierta","Taller intensivo + 9 regalos a 87 USD","Hasta el viernes 4/12","Después sube a 99","Pago único · sin mensualidades"];
 document.getElementById("bf").innerHTML=[...bfT,...bfT,...bfT,...bfT].map(t=>"<span>"+t+"  ✦</span>").join("");
 (function(){const c=document.getElementById("cielo");if(!c||quieto)return;const x=c.getContext("2d");let W,H,E=[];
  function tam(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio;E=Array.from({length:120},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6*devicePixelRatio+.3,f:Math.random()*6.28,v:.01+Math.random()*.03}))}
