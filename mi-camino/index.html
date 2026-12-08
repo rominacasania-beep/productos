@@ -244,7 +244,7 @@ html{scroll-behavior:smooth}
     <div class="barra"><i id="xpBarra"></i></div>
     <div class="muted" style="font-size:12px;margin-top:6px">Cada cosa que tocás y hacés te sube de nivel.</div>
   </div>
-  <nav class="nav" aria-label="Secciones"><a href="#hoy">🎥 Hoy</a><a class="caja" href="#pack">🔒 Mi caja</a><a href="#jugar">✨ Jugá</a><a href="#misRegalos">🎁 Regalos</a><a href="#idea">💡 Mi idea</a><a href="#camino">🌱 Misiones</a></nav>
+  <nav class="nav" aria-label="Secciones"><a href="#hoy">🎥 Hoy</a><a class="caja" href="#pack">🔒 Mi caja</a><a href="#jugar">✨ Jugá</a><a href="#misRegalos">🎁 Regalos</a><a href="#idea">💡 Mi idea</a><a href="#tienda">🛒 Impultienda</a><a href="#camino">🌱 Misiones</a></nav>
 
   <div class="card cuenta sec" id="hoy">
     <div class="eyebrow">Faltan para el taller intensivo</div>
@@ -323,6 +323,17 @@ html{scroll-behavior:smooth}
     <input id="i3" placeholder="¿Qué sabés o viviste vos?" maxlength="160">
     <button class="b p" id="iArmar" style="width:100%;margin-top:12px">✨ Armar mi pedido</button>
     <div id="iSalida" hidden><div class="frase salida" id="iTexto"></div><button class="b s" id="iCopiar" style="width:100%;margin-top:8px">Copiar para Claude</button></div>
+  </div>
+
+  <div class="card regalos sec" id="tienda">
+    <div class="eyebrow">🛒 Tu tienda</div>
+    <h3 style="font-size:26px;margin-top:6px">Impultienda con mi código</h3>
+    <p class="muted" style="margin:6px 0 0">Es donde vas a tener tu producto a la venta.</p>
+    <p style="margin:12px 0 0;line-height:1.9">🏪 Tu tienda y tu página de venta<br>💳 El cobro a tus clientas<br>📩 La entrega: les llega al mail<br>🎁 <b>45 días gratis</b> en Starter, Pro o Max<br>✨ <b>50 % en tu primer pago</b> con mi código</p>
+    <div class="frase" style="text-align:center;font-size:22px;font-weight:700;letter-spacing:.08em;margin-top:12px">ROMIMANIFIESTA</div>
+    <button class="b s" style="width:100%;margin-top:8px" onclick="navigator.clipboard.writeText('ROMIMANIFIESTA').then(()=>this.textContent='✅ Código copiado')">Copiar mi código</button>
+    <a class="b p" href="https://impultienda.ar/register?ref=94926BCB" target="_blank" rel="noopener" style="display:flex;margin-top:10px">Entrar a Impultienda →</a>
+    <p class="muted" style="font-size:12px;margin:10px 0 0">El 50 % es por un solo pago, en plan mensual. La prueba pide tarjeta. El enlace es mi recomendación. Yo uso el plan Max (USD 100): es el que deja conectar Claude.</p>
   </div>
 
   <section class="caja-top sec" id="pack">
