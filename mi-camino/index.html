@@ -403,7 +403,7 @@ $("#pqQ").addEventListener("input",()=>$("#pqErr").textContent="");
 const gcal="https://calendar.app.google/FtHQEdaF2nXqNxdA8";
 $("#agendar").href=gcal;
 
-const clase=Date.UTC(2026,11,8,3,0,0),ini=new Date(est.inicio+"T03:00:00Z").getTime();
+const clase=Date.parse(CLASE_HORA),ini=new Date(est.inicio+"T03:00:00Z").getTime();
 const C=2*Math.PI*88;$("#arco").style.strokeDasharray=C;
 function reloj(){const ms=Math.max(0,clase-Date.now());const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
  $("#dias").textContent=d;$("#diasTxt").textContent=d===1?"día":"días";
