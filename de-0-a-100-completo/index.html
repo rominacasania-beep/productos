@@ -5,119 +5,233 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>De 0 a 100 completo · RomiManifiesta</title>
 <meta property="og:title" content="De 0 a 100 completo">
-<meta property="og:description" content="La guía, mi cerebro y los carruseles, todo junto.">
+<meta property="og:description" content="El camino, mi cerebro y los carruseles para tu Claude.">
 <meta property="og:image" content="https://productos.romimanfiesta.com/de-0-a-100-completo/pack.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}
-body{font:16px/1.6 Poppins,system-ui,sans-serif;background:#f6efe6;color:#2b1a1e;padding:26px 18px 110px}
-main{max-width:600px;margin:auto;display:flex;flex-direction:column;gap:30px}
-h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:#6e1e2e;line-height:1.15;text-wrap:balance}
-h1{font-size:clamp(34px,10vw,52px);font-weight:900;text-transform:uppercase}
-h2{font-size:28px;text-align:center}
-h3{font-size:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 Poppins,system-ui,sans-serif;background:#f6efe6;color:#2b1a1e;padding-bottom:96px;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(40px,12vw,68px);font-weight:900;text-transform:uppercase}
+h2{font-size:clamp(29px,8vw,40px);font-weight:900;color:#6e1e2e}
+h3{font-size:22px;color:#6e1e2e}
+section{padding:52px 18px}
+.w{max-width:620px;margin:auto}
 .c{text-align:center}
-.eye{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#6e1e2e}
-img{width:100%;border-radius:18px;display:block}
-.card{background:#fff;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
-.card img{border-radius:14px;max-width:320px;margin:auto}
-ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:7px}
-li{padding-left:24px;position:relative}
-li::before{content:"✓";position:absolute;left:0;color:#6e1e2e;font-weight:600}
-.pill{align-self:center;background:#ebc9c9;color:#6e1e2e;border-radius:99px;padding:5px 16px;font-weight:600;font-size:14px}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}
-td{padding:12px 16px;border-bottom:1px solid #f0e3da}
-td:last-child{text-align:right;white-space:nowrap;font-weight:600}
-tr.t td{background:#6e1e2e;color:#fff;font-weight:600;font-size:20px;border:0}
-.precio{font:900 62px/1 "Playfair Display",serif;color:#6e1e2e}
-s{opacity:.55}
-a.b{display:block;text-align:center;background:#6e1e2e;color:#fff;font-weight:600;text-decoration:none;border-radius:99px;padding:17px;font-size:18px}
-.fija{position:fixed;left:0;right:0;bottom:0;background:#f6efe6ee;padding:12px 18px;border-top:1px solid #ebc9c9}
-.fija a{max-width:600px;margin:auto}
-.nota{background:#ebc9c9;border-radius:16px;padding:16px 18px}
+.eye{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.vino{background:#6e1e2e;color:#f6efe6}
+.vino h2,.vino h3{color:#fff}
+.rosa{background:#ebc9c9}
+.sub{margin-top:12px}
+a.b{display:block;text-align:center;background:#6e1e2e;color:#fff;font-weight:600;text-decoration:none;border-radius:99px;padding:18px;font-size:18px;box-shadow:0 12px 26px #6e1e2e40}
+.vino a.b{background:#f6efe6;color:#6e1e2e;box-shadow:none}
+.hero{text-align:center;padding-top:34px;background:radial-gradient(120% 60% at 50% 0,#ebc9c9,#f6efe6 75%)}
+.hero h1{color:#6e1e2e;margin-top:12px}
+.hero img{width:100%;max-width:460px;border-radius:26px;margin:24px auto;display:block;box-shadow:0 26px 50px #6e1e2e33;transform:rotate(-1.5deg)}
+.num{font:900 15px "Playfair Display",serif;width:38px;height:38px;border-radius:50%;background:#6e1e2e;color:#fff;display:grid;place-items:center;flex:none}
+.tres{display:flex;flex-direction:column;gap:14px;margin-top:26px}
+.tres a{display:flex;gap:14px;align-items:center;background:#fff;border-radius:22px;padding:14px;text-decoration:none;color:inherit;border:1px solid #ebc9c9}
+.tres img{width:86px;height:86px;border-radius:14px;flex:none}
+.tres b{display:block;font:900 20px/1.2 "Playfair Display",serif;color:#6e1e2e}
+.tres span{display:block;font-size:14px;line-height:1.45;margin-top:4px}
+.tres i{font:600 11px Poppins;letter-spacing:.16em;text-transform:uppercase;color:#a2566a}
+.pasos{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.paso{display:flex;gap:14px;align-items:flex-start;text-align:left}
+.vino .num{background:#ebc9c9;color:#6e1e2e}
+.chat{background:#fff;color:#2b1a1e;border-radius:24px;padding:16px;margin-top:22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 40px #2b1a1e22;font-size:14.5px;line-height:1.5}
+.chat small{font-weight:600;color:#a2566a;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.yo{align-self:flex-end;background:#6e1e2e;color:#fff;border-radius:18px 18px 4px 18px;padding:10px 14px;max-width:85%}
+.cl{align-self:flex-start;background:#f6efe6;border-radius:18px 18px 18px 4px;padding:10px 14px;max-width:92%}
+.que{background:#fff;border-left:5px solid #6e1e2e;border-radius:6px 18px 18px 6px;padding:16px 18px;margin-top:20px;text-align:left}
+.fase{margin-top:28px}
+.fase>p{display:inline-block;background:#6e1e2e;color:#fff;border-radius:99px;padding:6px 16px;font-weight:600;font-size:14px}
+.esc{list-style:none;margin:14px 0 0 18px;border-left:2px solid #ebc9c9}
+.esc li{position:relative;padding:0 0 14px 30px}
+.esc li:last-child{padding-bottom:0}
+.esc em{position:absolute;left:-18px;top:0;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid #6e1e2e;color:#6e1e2e;font:900 14px/30px "Playfair Display",serif;text-align:center}
+.esc div{background:#fff;border-radius:16px;padding:12px 14px}
+.esc b{display:block;color:#6e1e2e;line-height:1.35}
+.esc span{display:block;font-size:13.5px;line-height:1.5;margin-top:3px}
+.grilla{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.grilla div{background:#fff;border-radius:18px;padding:14px;color:#2b1a1e;font-size:13px;line-height:1.4}
+.grilla b{display:block;font:900 34px/1 "Playfair Display",serif;color:#6e1e2e;margin-bottom:6px}
+.antes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;font-size:14px;line-height:1.5}
+.antes div{border-radius:18px;padding:14px;border:1.5px solid #ffffff55}
+.antes div+div{background:#f6efe6;color:#2b1a1e;border-color:#f6efe6}
+.antes b{display:block;font-family:"Playfair Display",serif;font-size:19px;margin-bottom:6px}
+details{background:#fff;color:#2b1a1e;border-radius:16px;margin-top:10px;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:15px 44px 15px 16px;position:relative;font-weight:600;line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font:400 26px Poppins;color:#6e1e2e}
+details[open] summary::after{content:"–"}
+details p{padding:0 16px 16px;font-size:14.5px}
+.tira{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 18px 18px;margin:20px -18px 0}
+.tira img{width:74%;max-width:300px;flex:none;scroll-snap-align:center;border-radius:18px;box-shadow:0 12px 28px #2b1a1e26}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chips span{background:#fff;border:1.5px solid #6e1e2e;color:#6e1e2e;border-radius:99px;padding:7px 15px;font-size:13.5px;font-weight:500}
+.gancho{background:#fff;border-radius:16px;padding:13px 16px;margin-top:10px;font:italic 700 18px/1.35 "Playfair Display",serif;color:#6e1e2e}
+.dos{display:grid;gap:12px;margin-top:22px}
+.dos div{background:#fff;border-radius:20px;padding:18px}
+.dos ul{list-style:none;margin-top:10px}
+.dos li{padding:7px 0 7px 28px;position:relative}
+.dos li::before{content:"✓";position:absolute;left:0;color:#6e1e2e;font-weight:600}
+.dos div+div li::before{content:"✕";color:#a2566a}
+.total{background:#f6efe6;color:#2b1a1e;border-radius:28px;padding:24px 20px;margin-top:24px}
+.fila{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ebc9c9;text-align:left}
+.fila b{white-space:nowrap}
+.precio{font:900 84px/1 "Playfair Display",serif;color:#6e1e2e;margin:14px 0 4px}
+.total a.b{background:#6e1e2e;color:#fff;margin-top:16px}
+.fija{position:fixed;left:0;right:0;bottom:0;background:#f6efe6f2;padding:11px 18px;border-top:1px solid #ebc9c9;z-index:5}
+.fija a{max-width:600px;margin:auto;padding:15px}
 </style>
 </head>
 <body>
-<main>
 
-<header class="c">
+<section class="hero"><div class="w">
 <p class="eye">RomiManifiesta</p>
 <h1>De 0 a 100 completo</h1>
-<p style="margin:12px 0 18px">La guía, mi cerebro y los carruseles. Todo junto, para que tu Claude arranque con vos desde cero.</p>
+<p class="sub">Tres paquetes que le pasás a <b>tu Claude</b> para armar con él tu negocio de productos digitales: qué hacer, qué evitar y qué publicar.</p>
 <img src="pack.jpg" alt="De 0 a 100 completo: la guía, mi cerebro y los carruseles">
-</header>
+<a class="b" href="#precio">Los tres juntos por US$ 57</a>
+</div></section>
 
-<a class="b" href="https://journal-de-escritura-terapeutica-y-creativa.impultienda.ar/o/de-0-a-100-completo">Quiero el pack por US$ 57</a>
+<section><div class="w c">
+<h2>¿Qué es cada cosa?</h2>
+<div class="tres">
+<a href="#guia"><img src="guia.jpg" alt=""><div style="text-align:left"><i>El camino</i><b>De 0 a 100 por día</b><span>Te dice qué hacer hoy, desde no tener nada hasta tener anuncios prendidos.</span></div></a>
+<a href="#cerebro"><img src="cerebro.jpg" alt=""><div style="text-align:left"><i>La experiencia</i><b>Mi cerebro</b><span>Lo que yo aprendí vendiendo, escrito para que tu Claude lo sepa.</span></div></a>
+<a href="#carruseles"><img src="carruseles.jpg" alt=""><div style="text-align:left"><i>El contenido</i><b>Carruseles virales</b><span>Las publicaciones de varias fotos de Instagram, hechas en minutos.</span></div></a>
+</div>
+</div></section>
 
-<p class="c nota">No es un curso para mirar. Son archivos que le pasás a <b>tu Claude</b> y él trabaja con vos, paso a paso.</p>
+<section class="vino"><div class="w c">
+<p class="eye">No es un curso para mirar</p>
+<h2 class="sub">Se lo das a Claude y trabajan juntas</h2>
+<div class="pasos">
+<div class="paso"><span class="num">1</span><div><b>Descargás el archivo</b><br>Te llega al mail apenas pagás.</div></div>
+<div class="paso"><span class="num">2</span><div><b>Le escribís una sola frase</b><br>Claude lo abre e instala todo.</div></div>
+<div class="paso"><span class="num">3</span><div><b>Cada vez que volvés: «seguimos»</b><br>Él sabe en qué paso quedaste.</div></div>
+</div>
+<div class="chat" style="text-align:left">
+<small>Así empieza</small>
+<div class="yo">Instalá el kit kit-de-0-a-100 que está en mi carpeta Descargas y guiame paso a paso.</div>
+<div class="cl">Claude instala las skills, arma tu cerebro y te lleva al escalón 1: elegir qué vender.</div>
+</div>
+</div></section>
 
-<section class="card">
-<span class="pill">1 · Empezás acá</span>
-<img src="guia.jpg" alt="De 0 a 100 por día">
-<h3 class="c">De 0 a 100 por día</h3>
-<ul>
-<li>El kit que le pasás a tu Claude para que te instale todo</li>
-<li>12 escalones: qué vender, el producto, la tienda, la página y los anuncios</li>
-<li>9 videos cortos</li>
-<li>Mis campañas por dentro: cómo las armo y qué números miro</li>
-<li>4 bonos: mapa de países, tipos de anuncio, calculadora y «¿qué hago si…?»</li>
-</ul>
-</section>
+<section id="guia"><div class="w c">
+<p class="eye" style="color:#a2566a">Paquete 1 · El camino</p>
+<h2 class="sub">De 0 a 100 por día</h2>
+<div class="que"><b>Qué es:</b> un kit con 12 escalones. En cada uno, vos hacés una parte chica y Claude hace el trabajo pesado. «100 por día» es la meta que le da nombre, no una promesa.</div>
 
-<section class="card">
-<span class="pill">2 · Después sumás</span>
-<img src="cerebro.jpg" alt="Mi cerebro, ya cargado">
-<h3 class="c">Mi cerebro, ya cargado</h3>
-<p class="c">56 notas con lo que le fui cargando a mi Claude.</p>
-<ul>
-<li>9 guías de idioma y 13 fichas de país</li>
-<li>18 notas del método: buscar producto, cortar, escalar, renovar anuncios y venderle a quien ya compró</li>
-<li>47 lecciones de errores que ya cometí, con lo que hago ahora</li>
-<li>9 plantillas y 9 decisiones de ejemplo</li>
-<li>El bot de escala, para cuando ya tengas un anuncio ganador</li>
-</ul>
-</section>
+<div class="fase"><p>Tu producto</p><ol class="esc">
+<li><em>1</em><div><b>Elegir qué vender</b><span>Claude mira qué se está vendiendo en la Biblioteca de Anuncios y vos elegís una oferta.</span></div></li>
+<li><em>2</em><div><b>Desarmar esa oferta</b><span>Te dice cómo está armada su página, a cuánto vende y qué extras tiene.</span></div></li>
+<li><em>3</em><div><b>Armar tu producto</b><span>Escribe el contenido y te deja el PDF. Vos lo leés y aprobás.</span></div></li>
+</ol></div>
+<div class="fase"><p>Tu tienda</p><ol class="esc">
+<li><em>4</em><div><b>La tienda</b><span>Producto, pago y entrega automática por mail.</span></div></li>
+<li><em>5</em><div><b>La página de venta</b><span>La escribe corta y la revisa como se ve en el celular.</span></div></li>
+<li><em>6</em><div><b>Página de Facebook y píxel</b><span>Prepara textos y fotos, y comprueba que las ventas se midan.</span></div></li>
+</ol></div>
+<div class="fase"><p>Tus anuncios</p><ol class="esc">
+<li><em>7</em><div><b>Primera tanda</b><span>5 anuncios, cada uno con un ángulo distinto.</span></div></li>
+<li><em>8</em><div><b>Campaña de prueba</b><span>La arma en pausa. La prendés vos.</span></div></li>
+<li><em>9</em><div><b>Leer y cortar</b><span>Cada mañana: qué gastó y qué vendió cada anuncio.</span></div></li>
+</ol></div>
+<div class="fase"><p>Crecer</p><ol class="esc">
+<li><em>10</em><div><b>Renovar cada 48 horas</b><span>Versiones nuevas del anuncio que mejor va.</span></div></li>
+<li><em>11</em><div><b>Ganar más por venta</b><span>La oferta que aparece después de la compra.</span></div></li>
+<li><em>12</em><div><b>Escalar y recuperar ventas</b><span>Cuándo subir presupuesto y qué mail mandar si falló un pago.</span></div></li>
+</ol></div>
 
-<section class="card">
-<span class="pill">3 · Cuando quieras</span>
-<img src="carruseles.jpg" alt="Creá tus carruseles virales">
-<h3 class="c">Creá tus carruseles virales</h3>
-<ul>
-<li>Un archivo para tu Claude: te arma el tema, la portada y las láminas</li>
-<li>30 ganchos y 8 formatos</li>
-<li>Los descargás en foto o en video con movimiento</li>
-</ul>
-</section>
+<h3 style="margin-top:34px">Además trae</h3>
+<div class="grilla">
+<div><b>22</b>skills: un manual por tarea para tu Claude</div>
+<div><b>9</b>videos cortos para ver cada parte</div>
+<div><b>4</b>bonos: mapa de países, tipos de anuncio, calculadora y «¿qué hago si…?»</div>
+<div><b>1</b>vistazo a mis campañas por dentro: cómo las armo y qué miro</div>
+</div>
+</div></section>
 
-<section>
-<h2>Por separado y junto</h2>
-<table style="margin-top:14px">
-<tr><td>De 0 a 100 por día</td><td>US$ 37</td></tr>
-<tr><td>Mi cerebro, ya cargado</td><td>US$ 27</td></tr>
-<tr><td>Carruseles virales</td><td>US$ 7</td></tr>
-<tr><td>Por separado</td><td><s>US$ 71</s></td></tr>
-<tr class="t"><td>Todo junto</td><td>US$ 57</td></tr>
-</table>
-</section>
+<section class="vino" id="cerebro"><div class="w c">
+<p class="eye">Paquete 2 · La experiencia</p>
+<h2 class="sub">Mi cerebro, ya cargado</h2>
+<div class="que" style="color:#2b1a1e"><b>Qué es:</b> Claude no se acuerda de un chat a otro. El «cerebro» es una carpeta de notas en tu compu que él lee antes de ayudarte. El del paquete 1 arranca vacío. Este viene con <b>56 notas mías</b>.</div>
+<div class="antes">
+<div><b>Cerebro vacío</b>Tu Claude sabe lo general y vas aprendiendo a los golpes.</div>
+<div><b>Con el mío</b>Antes de contestarte ya sabe qué me salió mal y qué hago ahora.</div>
+</div>
+<h3 style="margin-top:32px">Qué hay adentro</h3>
+<div class="grilla">
+<div><b>47</b>lecciones: qué pasó y qué se hace ahora</div>
+<div><b>18</b>notas del método: producto, corte, escala, renovación</div>
+<div><b>13</b>fichas de país</div>
+<div><b>9</b>guías de idioma, para vender en otro idioma</div>
+<div><b>9</b>plantillas y pedidos listos</div>
+<div><b>9</b>decisiones de ejemplo, más el bot de escala</div>
+</div>
+<h3 style="margin-top:32px">Probá 4 lecciones 👇</h3>
+<div style="text-align:left">
+<details><summary>La campaña empezó a gastar a mitad del día</summary><p><b>Qué hago ahora:</b> la dejo programada para que arranque a las 00:00.</p></details>
+<details><summary>Quise escalar mirando los últimos 7 días</summary><p><b>Qué hago ahora:</b> solo se sube presupuesto si hoy hubo ventas.</p></details>
+<details><summary>Tuve que tirar una tanda entera de anuncios</summary><p>Mostraban un producto inventado por la IA. <b>Qué hago ahora:</b> cada anuncio muestra el producto real.</p></details>
+<details><summary>Creí que un país nuevo ya estaba al aire</summary><p>Faltaban la página, el píxel y los anuncios. <b>Qué hago ahora:</b> Claude tiene que decir «SALIÓ» o «NO SALIÓ».</p></details>
+</div>
+<p style="margin-top:18px;font-size:14px">Necesita el kit del paquete 1 instalado.</p>
+</div></section>
 
-<section class="card">
-<h3 class="c">Antes de comprar, leé esto</h3>
-<ul>
-<li>Necesitás <b>computadora</b>, no alcanza con el celular</li>
-<li>Claude se paga aparte: unos US$ 20 por mes</li>
-<li>Para tu primera prueba de anuncios: entre US$ 150 y 200, también aparte</li>
-<li>Instalar lleva un día. La primera campaña prendida, entre 5 y 10 días</li>
-<li>No te aseguro ventas: te doy mi forma de trabajar y mis errores</li>
-</ul>
-</section>
+<section id="carruseles"><div class="w c">
+<p class="eye" style="color:#a2566a">Paquete 3 · El contenido</p>
+<h2 class="sub">Creá tus carruseles virales</h2>
+<div class="que"><b>Qué es:</b> un carrusel es la publicación de Instagram que se desliza foto por foto. Le pasás este archivo a tu Claude, le decís el tema y él te arma portada y láminas.</div>
+<p class="sub">Muestras reales. <b>Deslizá 👉</b></p>
+<div class="tira">
+<img src="c1.jpg" alt="Muestra: portada" loading="lazy">
+<img src="c2.jpg" alt="Muestra: un paso" loading="lazy">
+<img src="c3.jpg" alt="Muestra: lista de chequeo" loading="lazy">
+<img src="c4.jpg" alt="Muestra: antes y ahora" loading="lazy">
+</div>
+<h3>8 formatos</h3>
+<div class="chips"><span>Paso a paso</span><span>Lista de chequeo</span><span>Antes y ahora</span><span>Mito y realidad</span><span>Errores</span><span>Mini historia</span><span>Frases para usar</span><span>Mi proceso</span></div>
+<h3 style="margin-top:32px">30 ganchos. Algunos:</h3>
+<div class="gancho">«Guardá esto antes de…»</div>
+<div class="gancho">«La lista que reviso antes de…»</div>
+<div class="gancho">«Probé esto durante 30 días: esto pasó»</div>
+<p class="sub">Cambiás colores, letra y fondo, y lo bajás en <b>foto o en video con movimiento</b>.</p>
+</div></section>
 
-<section class="c">
-<p class="precio">US$ 57</p>
-<p style="margin:8px 0 16px">Un solo pago. Te llega al mail en el momento.</p>
+<section class="rosa"><div class="w c">
+<h2>¿Es para vos?</h2>
+<div class="dos" style="text-align:left">
+<div><h3>Sí, si…</h3><ul><li>Querés vender un producto digital y no sabés por dónde empezar</li><li>Tenés computadora y una o dos horas por día</li><li>Querés que Claude trabaje con vos, no solo que te conteste</li></ul></div>
+<div><h3>No, si…</h3><ul><li>Esperás ganar plata sin invertir en anuncios</li><li>Solo tenés celular</li><li>Buscás que alguien lo haga todo sin que vos decidas</li></ul></div>
+</div>
+</div></section>
+
+<section class="vino" id="precio"><div class="w c">
+<h2>Todo junto</h2>
+<div class="total">
+<div class="fila"><span>De 0 a 100 por día</span><b>US$ 37</b></div>
+<div class="fila"><span>Mi cerebro, ya cargado</span><b>US$ 27</b></div>
+<div class="fila"><span>Carruseles virales</span><b>US$ 7</b></div>
+<div class="fila"><span>Por separado</span><b><s>US$ 71</s></b></div>
+<p class="precio">57</p>
+<p><b>dólares, un solo pago.</b> Te llega al mail en el momento.</p>
 <a class="b" href="https://journal-de-escritura-terapeutica-y-creativa.impultienda.ar/o/de-0-a-100-completo">Quiero el pack completo</a>
-</section>
+</div>
+</div></section>
 
-</main>
+<section><div class="w">
+<h2 class="c" style="margin-bottom:14px">Antes de comprar</h2>
+<details open><summary>¿Qué más tengo que pagar?</summary><p>Claude se paga aparte (unos US$ 20 por mes). Para tu primera prueba de anuncios, entre US$ 150 y 200, también aparte.</p></details>
+<details><summary>¿Sirve con el celular?</summary><p>No. Se instala en una computadora.</p></details>
+<details><summary>¿Cuánto tardo?</summary><p>Instalar lleva menos de un día. La primera campaña prendida, entre 5 y 10 días, con una o dos horas por día.</p></details>
+<details><summary>No sé nada de tecnología</summary><p>Los pasos están escritos de a uno y Claude te acompaña. Las cuentas, las claves y los pagos los hacés vos.</p></details>
+<details><summary>¿Me asegurás ventas?</summary><p>No. Te doy mi forma de trabajar y mis errores.</p></details>
+</div></section>
+
 <div class="fija"><a class="b" href="https://journal-de-escritura-terapeutica-y-creativa.impultienda.ar/o/de-0-a-100-completo">El pack completo · US$ 57</a></div>
 </body>
 </html>
