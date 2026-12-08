@@ -646,7 +646,7 @@ function saludar(fiesta){
  if(!yo)return;
  const h=$("#nSaludo");h.textContent="";h.setAttribute("aria-label","Hola, "+yo);
  let i=0;("¡Hola, "+yo+"!").split(" ").forEach((p,j)=>{if(j)h.append(" ");const w=document.createElement("span");w.style.whiteSpace="nowrap";for(const c of p){const l=document.createElement("span");l.className="l g";l.textContent=c;l.style.animationDelay=(i++*.05)+"s";w.append(l)}h.append(w)});
- $("#aTit").textContent="¿Cómo llegás hoy, "+yo+"?";if($("#pqN")&&!$("#pqN").value)$("#pqN").value=yo;
+ if($("#pqN")&&!$("#pqN").value)$("#pqN").value=yo;
  if(fiesta){const r=$("#nombre").getBoundingClientRect();[0,250,500].forEach((t,k)=>setTimeout(()=>{chispas(innerWidth*[.5,.2,.8][k],r.top+60);destello(innerWidth*[.5,.8,.2][k],r.top+90,14)},t));vibra(60)}}
 $("#nOk").addEventListener("click",()=>{const v=$("#nIn").value.trim();if(!v){$("#nIn").focus();aviso("Escribí tu nombre 🤍");return}yo=v.charAt(0).toUpperCase()+v.slice(1);pon("taller-nombre",yo);$("#nIn").blur();saludar(true);sumo("nombre")});
 $("#nIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("#nOk").click()});
