@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu guía del taller · De la idea a tu app</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0607;--panel:#150d10;--line:#33202a;--acc:#c23b57;--bordo:#8c1f38;--rosa:#ebc9c9;--oro:#e0b872;--txt:#f4ebe6;--mut:#a18e89;--ok:#7bd88f;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--txt);font-family:Poppins,system-ui,sans-serif;font-weight:300;line-height:1.55}
+main{max-width:620px;margin:0 auto;padding:32px 18px 60px;display:flex;flex-direction:column;gap:40px}
+h1,h2{font-family:'Playfair Display',Georgia,serif;text-transform:uppercase;line-height:1.1;text-wrap:balance}
+h1{font-size:40px}h2{font-size:24px;margin-bottom:14px}
+mark{background:var(--rosa);color:#3a0f1a;padding:0 .2em;border-radius:4px}
+.eye{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--oro);font-weight:600;margin-bottom:8px}
+section{scroll-margin-top:12px}
+details,.card,.msg,.step{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+details{padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600;color:var(--rosa)}
+details p{margin-top:8px;font-size:14px}
+.card{padding:18px}
+button,input,a.btn{font:inherit;color:inherit}
+button,a.btn{cursor:pointer;border-radius:99px;border:1px solid var(--acc);background:var(--acc);color:#fff;padding:11px 20px;font-weight:600;text-decoration:none;font-size:14px}
+.alt{background:transparent;color:var(--rosa)}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.frase{font-family:'Playfair Display',serif;font-size:22px;color:var(--rosa);text-align:center;padding:8px 0}
+label{display:block;font-size:13px;margin-top:10px}
+input{width:100%;background:#0f0709;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px}
+.lights{display:flex;justify-content:space-around;margin:18px 0 12px;font-size:12px;color:var(--mut);text-align:center}
+.lights i{display:block;width:44px;height:44px;border-radius:50%;background:#2a1a20;margin:0 auto 6px;transition:.3s}
+.c2{background:var(--ok)!important;box-shadow:0 0 20px var(--ok)}
+.c1{background:var(--oro)!important;box-shadow:0 0 20px var(--oro)}
+.c0{background:var(--acc)!important;box-shadow:0 0 20px var(--acc)}
+.verd{text-align:center;font-weight:600;min-height:3em}
+.msg,.step{display:flex;gap:12px;width:100%;text-align:left;border-radius:12px;padding:12px 14px;color:var(--txt);font-weight:300;margin-bottom:8px;align-items:flex-start}
+.msg b{font-family:'Playfair Display',serif;color:var(--acc);font-size:22px;line-height:1}
+.msg.on,.step.on{border-color:var(--ok)}
+.step i{flex:none;width:20px;height:20px;border-radius:5px;border:2px solid var(--acc);margin-top:2px}
+.step.on i{background:var(--ok);border-color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--rosa);color:#3a0f1a;padding:8px 18px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eye">Taller en vivo · tu guía para volver</div>
+  <h1>De la <mark>idea</mark> a tu app</h1>
+  <p style="margin-top:12px">No se inventa un producto: se encuentra algo que ya se vende, se mejora y se construye con Claude.</p>
+</header>
+
+<section>
+  <div class="eye">Empezá acá · una sola vez</div><h2>Dejá tu Claude <mark>listo</mark></h2>
+  <p style="font-size:14px;margin-bottom:12px">Necesitás un plan pago de Claude (el de 20 USD alcanza) y la compu.</p>
+  <div class="card" style="margin-bottom:8px">
+    <p><b>Un solo archivo.</b> Lo subís una vez y Claude te guía en todo.</p>
+    <div class="row"><a class="btn" href="/taller-mi-negocio-k5h1/mi-negocio.zip" download>⬇️ Descargar mi-negocio.zip</a></div>
+    <p style="margin-top:14px">1. <b>No lo abras</b> ni lo descomprimas.<br>2. En Claude: «Configuración» → «Capacidades» → prendé «Crear y editar archivos».<br>3. A la izquierda: «Plugins» → «Agregar» → «Subir plugin» → elegí el zip.<br><span style="color:var(--mut);font-size:13px">¿No ves «Plugins»? «Personalizar» → «Skills» → «+» → subí el zip.</span><br>4. Abrí un chat nuevo y escribí:</p>
+    <div class="frase">Empecemos</div>
+    <div class="row" style="justify-content:center"><button onclick="copiar('Empecemos')">Copiar</button></div>
+    <p style="margin-top:12px;font-size:14px">Él hace el trabajo. Vos decidís, creás tus cuentas, escribís tus contraseñas y decís «sí» antes de publicar.</p>
+  </div>
+  <details><summary>Conectores: para que Claude haga por vos (opcional)</summary>
+    <p>Se agregan en «Customize / Personalizar» → «Conectores» → «Agregar conector personalizado». Pegás la dirección y tocás «Conectar». La contraseña la escribís vos en la página que se abre.</p>
+    <p><b>Impultienda</b> · solo planes Max o Unlimited de Impultienda. Sin él, pegás tu página a mano (la skill te guía).</p>
+    <div class="row"><button class="alt" onclick="copiar('https://mcp.impultienda.ar/mcp')">Copiar dirección de Impultienda</button></div>
+    <p><b>Meta (anuncios)</b> · está en prueba: puede que tu cuenta todavía no entre. No dejes que prenda campañas sin mirarlas vos.</p>
+    <div class="row"><button class="alt" onclick="copiar('https://mcp.facebook.com/ads')">Copiar dirección de Meta</button></div>
+    <p><b>Chrome</b> · Claude usa tu navegador. Es una extensión, no un conector. Gasta bastante más: usala solo si te trabás.</p>
+    <div class="row"><a class="btn alt" href="https://claude.com/chrome" target="_blank" rel="noopener">Instalar Claude en Chrome</a></div>
+  </details>
+  <details><summary>Que no se te acaben los mensajes</summary>
+    <p>✅ Elegí el modelo <b>Sonnet</b>.<br>✅ Un chat por paso: producto, portada, página, app.<br>✅ Creá un <b>Proyecto</b> y guardá ahí tu ficha, así no contás todo de nuevo.<br>✅ Pedí «cambiá solo esto», no «hacelo de nuevo».<br>✅ Juntá tus correcciones en un solo mensaje.<br>❌ No pidas 10 versiones de una.<br>❌ No uses Chrome para algo que son 3 clics tuyos.</p>
+    <div class="row"><button class="alt" id="ficha">Copiar mi ficha para el Proyecto</button></div>
+  </details>
+</section>
+
+<section>
+  <div class="eye">1 · Las ideas</div><h2>Lo que no te podés olvidar</h2>
+  <details><summary>Qué es un producto digital</summary><p>Algo que hacés una vez y se puede entregar muchas: una guía en PDF, plantillas, un plan de 21 días, un journal, una app.</p></details>
+  <details><summary>Se encuentra, no se inventa</summary><p>Si alguien paga anuncios hace semanas, hay gente comprando. Para empezar, buscá donde ya compran.</p></details>
+  <details><summary>Se vende un dolor o un deseo</summary><p>Nadie quiere «un PDF». Quiere dormir, ordenar su plata, dejar de gritar.</p></details>
+  <details><summary>Vuelta de rosca</summary><p>Lo mismo para otra persona o de otra forma. Planos de carpintería pueden ser juguetes para armar con tus hijos.</p></details>
+  <details><summary>Modelar no es copiar</summary><p>Aprendés la forma y escribís lo tuyo. Nunca textos, fotos ni testimonios de otra persona.</p></details>
+  <details><summary>La oferta</summary><p>Una persona, una promesa, un método con nombre, bonos que sacan excusas, garantía y precio de su país.</p></details>
+</section>
+
+<section>
+  <div class="eye">Tu idea</div><h2>En una <mark>frase</mark></h2>
+  <div class="card">Ayudo a <b>[quién]</b> que sufren <b>[problema]</b> a lograr <b>[resultado]</b> con <b>[formato]</b>.</div>
+</section>
+
+<section>
+  <div class="eye">2 · Buscar</div><h2>Tu ruleta de <mark>búsqueda</mark></h2>
+  <div class="card">
+    <div class="frase" id="frase">diario guiado ansiedad mujeres</div>
+    <div class="row" style="justify-content:center"><button id="spin">Otra frase</button><button class="alt" id="copiaf">Copiar</button><a class="btn alt" href="https://www.facebook.com/ads/library/" target="_blank" rel="noopener">Abrir la Biblioteca</a></div>
+    <p style="font-size:13px;color:var(--mut);margin-top:12px">Elegí tu país y «Todos los anuncios», y pegá la frase. Si sale poco, cambiá una sola palabra.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eye">3 · Medir</div><h2>¿Pasa o no pasa?</h2>
+  <div class="card">
+    <label>Días que lleva activo el anuncio (mirá «Empezó a circular»)<input id="d" type="number" min="0" inputmode="numeric"></label>
+    <label>Anuncios parecidos prendidos hoy<input id="a" type="number" min="0" inputmode="numeric"></label>
+    <label>Páginas distintas que venden lo mismo<input id="p" type="number" min="0" inputmode="numeric"></label>
+    <div class="lights"><div><i id="l0"></i>Días</div><div><i id="l1"></i>Anuncios</div><div><i id="l2"></i>Páginas</div></div>
+    <div class="verd" id="v">Escribí los números.</div>
+    <p style="font-size:13px;color:var(--mut)">Verde: 30 días o más, 20 anuncios o más, 3 páginas o más. Es una señal, no una garantía de venta.</p>
+  </div>
+</section>
+
+<section>
+  <div class="eye">4 · Construir</div><h2>Tus 5 mensajes para <mark>Claude</mark></h2>
+  <p style="font-size:14px;margin-bottom:12px">Tocá uno para copiarlo. Cambiá lo que está entre corchetes. Si responde flojo, decíselo y pedí otra vez.</p>
+  <div id="msgs"></div>
+</section>
+
+<section>
+  <div class="eye">Herramientas</div><h2>Solo <mark>Claude</mark> se paga</h2>
+  <p style="font-size:14px;margin-bottom:12px">Para empezar, lo único indispensable es Claude. Lo demás, después. Pedile: «hacelo con algo gratis» y busca la opción.</p>
+  <div class="row" style="margin:0 0 12px"><button class="alt" onclick="copiar('Creame estas imágenes con una herramienta gratis. Decime sus límites.')">Imágenes gratis</button><button class="alt" onclick="copiar('Poneme voz a este guion con una herramienta gratis. Decime sus límites.')">Voz gratis</button></div>
+  <details><summary>Lo que usamos nosotras (no es obligatorio)</summary><p><b>Claude:</b> pensar, escribir, páginas y app.<br><b>Gemini y Google Flow:</b> tomas cortas y fotos.<br><b>ChatGPT:</b> algunas imágenes.<br><b>ApiMart:</b> videos con una persona hecha con IA.<br><b>ElevenLabs:</b> voces y música.</p></details>
+</section>
+
+<section>
+  <div class="eye">5 · Seguir</div><h2>Tus próximos pasos</h2>
+  <div id="steps"></div>
+  <div class="row"><a class="btn" href="/taller-plan-30-dias/">🗓️ Mi plan de 30 días</a><a class="btn alt" href="https://www.facebook.com/ads/library/" target="_blank" rel="noopener">Biblioteca de anuncios</a></div>
+  <div class="card" style="margin-top:16px;text-align:center">Tu tienda en Impultienda<div class="row" style="justify-content:center"><a class="btn" href="https://impultienda.ar/register?ref=94926BCB" target="_blank" rel="noopener">Registrarme</a></div><p style="margin-top:12px">Código de descuento</p><div class="frase">ROMIMANIFIESTA</div><button class="alt" onclick="copiar('ROMIMANIFIESTA')">Copiar código</button><p style="font-size:12px;color:var(--mut);margin-top:10px">El botón es mi enlace de recomendación.</p></div>
+  <p style="margin-top:16px">La primera versión es para aprender. Si no vende, ya sabés algo que antes no sabías.</p>
+</section>
+</main>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1500)}
+function copiar(t){const plan=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();toast(r?'Copiado':'Mantené apretado y copiá')};try{navigator.clipboard.writeText(t).then(()=>toast('Copiado')).catch(plan)}catch(e){plan()}}
+const L=[['diario guiado','guía pdf','plan 21 días','plantillas','imprimible','kit'],['ansiedad','gritos hijos','ahorrar','dormir mejor','autoestima','orden en casa','emprender','duelo'],['mujeres','mamás','maestras','parejas','principiantes']];
+$('#spin').onclick=()=>{let n=0;const t=setInterval(()=>{$('#frase').textContent=L.map(l=>l[Math.random()*l.length|0]).join(' ');if(++n>9)clearInterval(t)},80)};
+$('#copiaf').onclick=()=>copiar($('#frase').textContent);
+$('#ficha').onclick=()=>copiar('MI FICHA\nQuién soy: \nA quién ayudo: \nQué problema tiene: \nMi producto: \nPrecio: \nColores y letras: \nCómo hablo: ');
+function medir(){const v=s=>$(s).value===''?null:+$(s).value;const d=v('#d'),a=v('#a'),p=v('#p');
+  const c=[d===null?null:d>=30?2:d>=14?1:0,a===null?null:a>=20?2:a>=10?1:0,p===null?null:p>=3?2:p==2?1:0];
+  c.forEach((x,i)=>$('#l'+i).className=x===null?'':'c'+x);
+  if(d===null||a===null){$('#v').textContent='Escribí los números.';return}
+  $('#v').textContent=c.every(x=>x===2)?'Señal fuerte: hay señal de que se vende.':((c[0]===2&&c[1]>=1)||(c[1]===2&&c[0]>=1))?(c[2]===0?'Señal media: una sola página puede ser suerte.':'Señal media: falta mirar más.'):'Todavía no alcanza. Buscá otro.'}
+['#d','#a','#p'].forEach(s=>$(s).addEventListener('input',medir));
+['Vi que se vende [producto] para [persona]. Haceme 5 preguntas, de a una, para armar mi versión.','Contame quién es la compradora: qué le duele, qué probó y qué le da desconfianza. Marcá lo que sea suposición.','Dame 3 vueltas de rosca para no copiar. No uses textos de nadie.','Armá la oferta: nombre, promesa, método, 3 bonos que saquen excusas y precio sugerido.','Escribí el índice y las primeras 3 páginas.']
+.forEach((t,i)=>{const b=document.createElement('button');b.className='msg';b.innerHTML='<b>'+(i+1)+'</b><span></span>';b.lastChild.textContent=t;b.onclick=()=>{b.classList.add('on');copiar(t)};$('#msgs').appendChild(b)});
+let hechos=[];try{hechos=JSON.parse(localStorage.getItem('guia-pasos')||'[]')}catch(e){}
+['Subir mi-negocio.zip y escribir «Empecemos»','Contarle a Claude a quién querés ayudar','Buscar en la Biblioteca y medir 3 productos','Elegir uno y su vuelta de rosca','Armar el producto con Claude','Portada y página de venta','Tienda, cobro y app','Publicar el primer carrusel']
+.forEach((t,i)=>{const b=document.createElement('button');b.className='step'+(hechos[i]?' on':'');b.innerHTML='<i></i><span></span>';b.lastChild.textContent=t;b.onclick=()=>{hechos[i]=b.classList.toggle('on');try{localStorage.setItem('guia-pasos',JSON.stringify(hechos))}catch(e){}};$('#steps').appendChild(b)});
+</script>
+</body>
+</html>
