@@ -178,29 +178,7 @@ html{scroll-behavior:smooth}
 .barra i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .8s cubic-bezier(.3,1.4,.5,1)}
 .juego{margin-top:14px;padding:20px 16px;text-align:center}
 .juego h3{font-size:27px;margin-top:6px}
-.animos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
-.animos button,.opc button{background:var(--card2);border:1px solid var(--line);border-radius:16px;color:var(--fg);cursor:pointer;font-family:var(--body);transition:transform .2s,border-color .2s}
-.animos button{font-size:11px;padding:10px 2px}
-.animos span{display:block;font-size:32px}
-.animos button:active,.opc button:active{transform:scale(.9)}
-.animos button.on{border-color:var(--oro);transform:scale(1.08);box-shadow:0 0 24px -6px rgba(230,192,106,.7)}
-.resp{margin:14px 0 0;font-size:15px;min-height:1.5em}
-.cartas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;perspective:800px}
-.carta{position:relative;height:150px;border:0;background:none;padding:0;cursor:pointer;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
-.carta span{position:absolute;inset:0;display:grid;place-items:center;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.carta .dorso{background:var(--grad);font-size:34px;color:#120a1c;animation:flota 3s ease-in-out infinite}
-.carta:nth-child(2) .dorso{animation-delay:.4s}.carta:nth-child(3) .dorso{animation-delay:.8s}
 @keyframes flota{50%{filter:brightness(1.18)}}
-.carta .cara{transform:rotateY(180deg);background:var(--card2);border:2px solid var(--oro);color:var(--fg);font:600 13px/1.35 var(--body);padding:8px}
-.carta.dada{transform:rotateY(180deg)}
-.opc{display:grid;gap:8px;margin-top:14px}
-.opc button{padding:14px;font-size:15px;text-align:left}
-.puntos{display:flex;gap:6px;justify-content:center;margin-top:12px}
-.puntos i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:all .3s}
-.puntos i.on{background:var(--oro);width:22px}
-.orbe{width:170px;height:170px;margin:16px auto 0;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;font:600 15px/1.3 var(--body);color:var(--fg);padding:20px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
- background:radial-gradient(circle,#231638 58%,transparent 59%),conic-gradient(#f0a3c4,#b49be8,#e6c06a var(--p,0%),#2c1d44 var(--p,0%));box-shadow:0 0 40px -8px rgba(180,155,232,.6)}
-.orbe.lista{background:var(--grad);color:#120a1c;animation:pop .8s cubic-bezier(.3,1.6,.5,1)}
 .destello{position:fixed;pointer-events:none;z-index:40;font-style:normal;line-height:1}
 .ver{opacity:0;transform:translateY(34px) scale(.97)}
 .card,.caja-top{transition:opacity .6s,transform .6s cubic-bezier(.2,.9,.3,1.2)}
@@ -244,7 +222,7 @@ html{scroll-behavior:smooth}
     <div class="barra"><i id="xpBarra"></i></div>
     <div class="muted" style="font-size:12px;margin-top:6px">Cada cosa que tocás y hacés te sube de nivel.</div>
   </div>
-  <nav class="nav" aria-label="Secciones"><a href="#hoy">🎥 Hoy</a><a class="caja" href="#pack">🔒 Mi caja</a><a href="#jugar">✨ Jugá</a><a href="#misRegalos">🎁 Regalos</a><a href="#idea">💡 Mi idea</a><a href="#tienda">🛒 Impultienda</a><a href="#camino">🌱 Misiones</a></nav>
+  <nav class="nav" aria-label="Secciones"><a href="#hoy">🎥 Hoy</a><a class="caja" href="#pack">🔒 Algo más</a><a href="#misRegalos">🎁 Regalos</a><a href="#idea">💡 Mi idea</a><a href="#tienda">🛒 Tienda</a><a href="#camino">🌱 Misiones</a></nav>
 
   <div class="card cuenta sec" id="hoy">
     <div class="eyebrow">Faltan para el taller intensivo</div>
@@ -271,34 +249,6 @@ html{scroll-behavior:smooth}
     <label><input type="checkbox"><span>Una carpeta «Mi negocio» en Documentos</span></label>
     <label><input type="checkbox"><span>El Zoom instalado (el link está arriba)</span></label>
     <label><input type="checkbox"><span>Tu idea anotada (armala más abajo 💡)</span></label>
-  </div>
-
-  <!--JUEGOS--><div class="sec" id="jugar">
-    <div class="card juego">
-      <div class="eyebrow">Tu momento</div>
-      <h3 id="aTit">¿Cómo llegás hoy?</h3>
-      <div class="animos" id="animos">
-        <button data-a="0"><span>🤩</span>con todo</button><button data-a="1"><span>😬</span>nerviosa</button><button data-a="2"><span>🤔</span>con dudas</button><button data-a="3"><span>😴</span>cansada</button>
-      </div>
-      <p class="resp" id="aResp" aria-live="polite"></p>
-    </div>
-    <div class="card juego">
-      <div class="eyebrow">🔮 Sacá tu carta</div>
-      <h3>Tocá una</h3>
-      <div class="cartas" id="cartas"></div>
-      <button class="cambiar" id="mezclar" hidden>🔁 mezclar otra vez</button>
-    </div>
-    <div class="card juego">
-      <div class="eyebrow">🎯 Test de 3 toques</div>
-      <h3 id="qTit"></h3>
-      <div class="opc" id="qOpc"></div>
-      <div class="puntos" id="qPuntos"><i></i><i></i><i></i></div>
-    </div>
-    <div class="card juego">
-      <div class="eyebrow">🌟 Prendé tu intención</div>
-      <h3>Dejá el dedo apretado</h3>
-      <button class="orbe" id="orbe">Mantené apretado</button>
-    </div>
   </div>
 
   <div class="card clase2">
@@ -332,15 +282,21 @@ html{scroll-behavior:smooth}
     <p style="margin:12px 0 0;line-height:1.9">🏪 Tu tienda y tu página de venta<br>💳 El cobro a tus clientas<br>📩 La entrega: les llega al mail<br>🎁 <b>45 días gratis</b> en Starter, Pro o Max<br>✨ <b>50 % en tu primer pago</b> con mi código</p>
     <div class="frase" style="text-align:center;font-size:22px;font-weight:700;letter-spacing:.08em;margin-top:12px">ROMIMANIFIESTA</div>
     <button class="b s" style="width:100%;margin-top:8px" onclick="navigator.clipboard.writeText('ROMIMANIFIESTA').then(()=>this.textContent='✅ Código copiado')">Copiar mi código</button>
-    <a class="b p" href="https://impultienda.ar/register?ref=94926BCB" target="_blank" rel="noopener" style="display:flex;margin-top:10px">Entrar a Impultienda →</a>
+    <a class="b p" href="https://impultienda.ar/register?ref=94926BCB" target="_blank" rel="noopener" style="display:flex;margin-top:10px">Entrar a la tienda →</a>
     <p class="muted" style="font-size:12px;margin:10px 0 0">El 50 % es por un solo pago, en plan mensual. La prueba pide tarjeta. El enlace es mi recomendación. Yo uso el plan Max (USD 100): es el que deja conectar Claude.</p>
   </div>
 
   <section class="caja-top sec" id="pack">
-    <div class="eyebrow"><span class="cand">🔒</span> Tu caja de herramientas</div>
+    <div class="eyebrow"><span class="cand">🔒</span> ¿Querés llevarte algo más?</div>
     <h2>De 0 a 100 completo</h2>
+    <p>El taller te enseña a crear tu app. Esto es para lo que viene después: <b>venderla</b>.</p>
+    <button class="b p" id="packVer" style="width:100%;margin-top:14px;font-size:16px;padding:15px" aria-expanded="false" aria-controls="packTodo" onclick="const d=document.getElementById('packTodo'),a=d.hidden;d.hidden=!a;this.setAttribute('aria-expanded',a);this.textContent=a?'Cerrar':'🔒 Tocá y mirá qué trae'">🔒 Tocá y mirá qué trae</button>
+  </section>
+
+  <div id="packTodo" hidden>
+  <section class="caja-top">
     <img src="../de-0-a-100-completo/pack.jpg" alt="La guía, mi cerebro y los carruseles" loading="lazy">
-    <p>El taller te enseña a crear tu app. Esto es para lo que viene después: venderla. Son 3 cosas que le pasás a tu Claude:</p>
+    <p>Son 3 cosas que le pasás a tu Claude:</p>
     <div class="mapa">
       <a href="#pGuia"><i>🗺️</i><span><b>De 0 a 100 por día</b>El camino: qué hacer, en qué orden.</span></a>
       <a href="#pCerebro"><i>🧠</i><span><b>Mi cerebro</b>Mi experiencia: para que Claude decida como yo.</span></a>
@@ -385,11 +341,13 @@ html{scroll-behavior:smooth}
   </article>
 
   <div class="card pagar">
-    <div class="eyebrow">Las 3 juntas</div>
-    <p class="muted" style="margin:8px 0 0">Guía US$ 37 + cerebro US$ 27 + carruseles US$ 7 = <s>US$ 71</s></p>
+    <div class="eyebrow">¿Por qué vale US$ 57?</div>
+    <p style="margin:12px 0 0;line-height:1.7;text-align:left">🗺️ <b>La guía · US$ 37</b><br>12 escalones, 22 habilidades para tu Claude, 9 videos cortos y 4 bonos.<br><br>🧠 <b>Mi cerebro · US$ 27</b><br>47 lecciones, 18 notas de método, 13 fichas de países y 9 plantillas.<br><br>📱 <b>Carruseles · US$ 7</b><br>30 ganchos y 8 formatos completos.</p>
+    <p class="muted" style="margin:12px 0 0">Por separado: <s>US$ 71</s>. Las 3 juntas:</p>
     <div class="precio">US$ 57</div>
     <a class="b p" href="https://productos.romimanfiesta.com/de-0-a-100-completo/" target="_blank" rel="noopener" style="display:flex;margin-top:14px;font-size:17px;padding:16px">🔓 Quiero desbloquearlo</a>
     <p class="muted" style="font-size:12px;margin:10px 0 0">Pago único. Te llega al mail. Claude y los anuncios se pagan aparte. No te aseguro ventas.</p>
+  </div>
   </div>
 
   <div class="card preg" id="preguntas">
@@ -449,7 +407,7 @@ const REGALOS=[
  ["📘","«Tu producto de cero»","Skill para Claude: de tu idea al PDF terminado","https://productos.romimanfiesta.com/taller-producto-de-cero-q7k2/",CLASE_HORA,"Se abre en la clase"],
  ["🛍️","Estructura de página de venta","Skill para Claude: tu página publicada con un enlace","https://productos.romimanfiesta.com/taller-pagina-de-venta-r9t3/",CLASE_HORA,"Se abre en la clase"],
  ["✨","«Tu app paso a paso»","Skill para Claude: tu clienta entra con su mail y ve lo que compró","https://productos.romimanfiesta.com/taller-app-paso-a-paso-w2n6/",CLASE_HORA,"Se abre en la clase"],
- ["🧠","Resumen completo de la clase","Tocá el botón, pegalo en Claude (Ctrl+V) y escribí «Empecemos». <a href='https://productos.romimanfiesta.com/taller-guia-s8d1/' target='_blank' rel='noopener' style='color:inherit;text-decoration:underline'>Ver el resumen</a>","claude",CLASE_HORA,"Se abre el día de la clase"],
+ ["🧠","Resumen completo de la clase","Mañana te paso el enlace: lo descargás y se lo pasás a tu Claude.","","2026-12-10T00:00:00-03:00","Se desbloquea mañana 🔒"],
  ["💬","Preguntas y respuestas en vivo","Clase 2, martes 15/12","#preguntas","",""]
 ];
 const ZOOM="https://us06web.zoom.us/j/85167089498?pwd=eqDB9txbomCooyZL2BUeC6kjZZaOBy.1";      /* ej: "https://zoom.us/j/..." */
@@ -694,39 +652,6 @@ $("#nOk").addEventListener("click",()=>{const v=$("#nIn").value.trim();if(!v){$(
 $("#nIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("#nOk").click()});
 $("#nCambiar").addEventListener("click",()=>{$("#nIn").value=yo;$("#nPedir").hidden=false;$("#nHola").hidden=true;$("#nIn").focus()});
 saludar(false);
-
-/* cómo llegás */
-const ANIMO=["esa energía se contagia. Abrí tu compu y dejá Claude listo 🔥","los nervios son ganas. No tenés que saber nada antes: vamos paso a paso 🤍","anotalas abajo en «Tus preguntas»: las leo para la clase 💌","vení igual, con algo rico al lado. Vos mirás y avanzás a tu ritmo ☕"];
-$("#animos").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#animos button").forEach(x=>x.classList.toggle("on",x===b));$("#aResp").textContent=con(ANIMO[+b.dataset.a]);sumo("animo")});
-
-/* cartas */
-const FRASES=["Hoy hacé una cosa chiquita. Esa cuenta.","Lo que viviste ayuda a alguien.","Primero que funcione, después que quede linda.","Preguntá todo: ninguna duda es tonta.","Tu versión uno no tiene que ser perfecta.","Elegí una persona y creá para ella.","Mostrale tu idea a alguien esta semana.","Guardá lo que aprendas hoy.","Un paso por día te lleva lejos."];
-function mezclar(){const f=[...FRASES].sort(()=>Math.random()-.5);$("#cartas").innerHTML=[0,1,2].map(i=>'<button class="carta" aria-label="Carta '+(i+1)+'"><span class="dorso" aria-hidden="true">✦</span><span class="cara">'+f[i]+'</span></button>').join("");$("#mezclar").hidden=true}
-$("#cartas").addEventListener("click",e=>{const c=e.target.closest(".carta");if(!c||c.classList.contains("dada"))return;c.classList.add("dada");$("#mezclar").hidden=false;sumo("carta")});
-$("#mezclar").addEventListener("click",mezclar);mezclar();
-
-/* test */
-const Q=[["¿Qué te sale más fácil?",["Escuchar y acompañar","Ordenar y planificar","Enseñar algo que sé"]],["¿Qué te piden las demás?",["Un consejo","Una lista o un plan","Que les muestre cómo"]],["¿Qué querés que logre ella?",["Sentirse mejor","Tener todo en orden","Aprender a hacerlo"]]];
-const TIPO=[["🤍 App de acompañamiento","Un diario guiado, una frase por día y un ejercicio corto."],["🗂️ App organizadora","Una lista, un plan por semana y casillas para tildar."],["🎓 App para aprender","Lecciones cortas, un paso por día y una barra de avance."]];
-let paso=0,votos=[0,0,0];
-function test(){const o=$("#qOpc");o.textContent="";document.querySelectorAll("#qPuntos i").forEach((p,i)=>p.classList.toggle("on",i===paso));
- if(paso<3){$("#qTit").textContent=Q[paso][0];Q[paso][1].forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{votos[i]++;paso++;test()};o.append(b)});return}
- const g=votos.indexOf(Math.max(...votos));$("#qTit").textContent=con("lo tuyo: "+TIPO[g][0]);
- const p=document.createElement("p");p.className="muted";p.style.margin="0";p.textContent=TIPO[g][1];
- const a=document.createElement("button");a.textContent="💡 Armar mi idea con esto";a.onclick=()=>$("#idea").scrollIntoView();
- const v=document.createElement("button");v.textContent="🔁 Hacerlo de nuevo";v.onclick=()=>{paso=0;votos=[0,0,0];test()};o.append(p,a,v);sumo("test");const r=o.getBoundingClientRect();chispas(innerWidth/2,r.top)}
-test();
-
-/* mantener apretado */
-const orbe=$("#orbe");let t0=0,anim=0;
-function carga(){const p=Math.min(1,(performance.now()-t0)/1600);orbe.style.setProperty("--p",p*100+"%");orbe.style.transform="scale("+(1+p*.14)+")";const r=orbe.getBoundingClientRect();if(Math.random()<.35)destello(r.left+r.width/2,r.top+r.height/2,2);
- if(p<1){anim=requestAnimationFrame(carga);return}
- t0=0;orbe.classList.add("lista");orbe.style.transform="";orbe.textContent=con("tu app ya empezó ✨");vibra(120);chispas(r.left+r.width/2,r.top+r.height/2);destello(r.left+r.width/2,r.top+r.height/2,30);sumo("orbe")}
-function suelta(){if(!t0)return;t0=0;cancelAnimationFrame(anim);orbe.style.setProperty("--p","0%");orbe.style.transform=""}
-const aprieta=()=>{if(t0||orbe.classList.contains("lista"))return;t0=performance.now();carga()};
-orbe.addEventListener("pointerdown",aprieta);["pointerup","pointerleave","pointercancel"].forEach(n=>orbe.addEventListener(n,suelta));
-orbe.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();aprieta()}});orbe.addEventListener("keyup",suelta);
-orbe.addEventListener("contextmenu",e=>e.preventDefault());
 
 /* toques en toda la app: destellos, candados que tiemblan y puntos */
 document.addEventListener("click",e=>{
