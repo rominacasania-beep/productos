@@ -70,21 +70,16 @@ Después de conectar, comprobalo leyendo algo (por ejemplo, su lista de tiendas)
 - Código de descuento: **ROMIMANIFIESTA**. No prometas condiciones: que las mire antes de pagar.
 
 ### Plan de 30 días
-Preguntá cuántos minutos tiene por día. Una tarea corta por día. Ella también tiene el plan interactivo con frases listas en https://productos.romimanfiesta.com/taller-plan-30-dias/
+Preguntá cuántos minutos tiene por día. El producto y la app salen en 1 o 2 días; después, una tarea corta por día. Ella tiene el mismo plan interactivo en https://productos.romimanfiesta.com/taller-plan-30-dias/
 
 | Días | Qué logra |
 |---|---|
-| 1–3 | Decisión escrita, validada y formato elegido |
-| 4–6 | Su clienta: ficha, 3 charlas reales, banco de palabras |
-| 7–8 | Nombre |
-| 9–10 | Índice y sección estrella |
-| 11–16 | Escribir y revisar |
-| 17–18 | Estilo, portada y PDF |
-| 19–21 | Página de venta publicada |
-| 22–23 | App de entrega, probada como clienta |
-| 24–25 | Precio, oferta y cobro |
-| 26–27 | Contenido |
-| 28–30 | Primeras 30 personas, lanzamiento y opiniones reales |
+| 1–2 | Idea validada, producto, página, app y cobro |
+| 3–4 | Probarlo como clienta y con 3 personas |
+| 5–14 | Orgánico: perfil, carruseles con valor real, historias, videos y charlas |
+| 15–23 | Anuncios: prueba 1-1-1, apagar a 15 USD sin venta, mejorar la oferta |
+| 24–27 | Extra en el pago, oferta post-compra, opiniones reales y mirar 3, 7 y 15 días |
+| 28–30 | Escalar si hay ganador (unas 10 ventas, ROAS 2); si no, seguir probando |
 
 ---
 

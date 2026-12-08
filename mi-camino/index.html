@@ -166,7 +166,7 @@ body.cerrada .puerta{display:flex}
   <div class="card clase2">
     <div class="eyebrow">Clase 2 · en vivo</div>
     <h3 style="font-size:28px;margin-top:6px">Preguntas y respuestas</h3>
-    <p class="muted" style="margin:6px 0 0">Martes 15 de diciembre · <span id="hora2">la hora te la aviso acá</span>. Una semana después, cuando ya empezaste a aplicar.</p>
+    <p class="muted" style="margin:6px 0 0">Martes 15 de diciembre · <span id="hora2">la hora te la aviso acá</span>. Una semana después, cuando ya empezaste a aplicar. El link del Zoom está dentro del evento del calendario.</p>
     <div style="margin-top:12px"><a class="b s" id="agendar2" target="_blank" rel="noopener">📅 Agendar la clase 2</a></div>
   </div>
 
@@ -219,7 +219,7 @@ const AVISOS=[
  ["🔗","7/12","¡Ya está el link del Zoom! Lo tenés acá abajo. La clase es el martes 8/12 a las 20 h de Uruguay. Sumate al calendario para que te avise."]
 ];
 const HORA="20 h (hora de Uruguay)";        /* ej: "20:00 (Uruguay)" */
-const HORA2="";       /* hora de la clase 2 (15/12) */
+const HORA2="20 h (hora de Uruguay)";    /* hora de la clase 2 (15/12) */
 /* Regalos: [icono, nombre, qué es, link, se abre (hora de Uruguay), texto mientras está cerrado]
    Sin fecha = abierto desde la compra. Sin link = «En preparación». */
 const CLASE_HORA="2026-12-08T20:00:00-03:00";
@@ -227,14 +227,13 @@ const REGALOS=[
  ["📲","App «Mi camino a la clase»","Es esta app: ya la tenés","#plan","",""],
  ["🧰","Kit de arranque","Instalá Claude, creá tu cuaderno y abrí tus cuentas","https://productos.romimanfiesta.com/taller-kit-arranque/","",""],
  ["🔎","Investigación de cliente ideal con IA","Encontrá lo que le duele a tu clienta y cómo lo dice","https://productos.romimanfiesta.com/taller-cliente-ideal/","",""],
- ["🗓️","Plan de acción de 30 días","Una tarea por día y 60 frases para Claude","https://productos.romimanfiesta.com/taller-plan-30-dias/","",""],
+ ["🗓️","Plan de acción de 30 días","Tu app en 2 días y después a vender: una tarea por día","https://productos.romimanfiesta.com/taller-plan-30-dias/","",""],
  ["🏷️","Kit Faceless","Vendé sin mostrarte: marca, logo, 30 días de contenido, plantillas y reels","https://productos.romimanfiesta.com/taller-kit-faceless-f2q7/",CLASE_HORA,"Se abre en la clase"],
  ["🙋‍♀️","Kit Marca Personal","Vendé con tu nombre: tu historia, 30 días de contenido, plantillas con tu foto y reels","https://productos.romimanfiesta.com/taller-kit-marca-personal-p8m3/",CLASE_HORA,"Se abre en la clase"],
  ["📘","«Tu producto de cero»","Skill para Claude: de tu idea al PDF terminado","https://productos.romimanfiesta.com/taller-producto-de-cero-q7k2/",CLASE_HORA,"Se abre en la clase"],
- ["🖼️","Kit de portadas y mockups","Skill para Claude: tu tapa y 4 mockups, sin Canva","https://productos.romimanfiesta.com/taller-portadas-mockups-m4x8/",CLASE_HORA,"Se abre en la clase"],
  ["🛍️","Estructura de página de venta","Skill para Claude: tu página publicada con un enlace","https://productos.romimanfiesta.com/taller-pagina-de-venta-r9t3/",CLASE_HORA,"Se abre en la clase"],
  ["✨","«Tu app paso a paso»","Skill para Claude: tu clienta entra con su mail y ve lo que compró","https://productos.romimanfiesta.com/taller-app-paso-a-paso-w2n6/",CLASE_HORA,"Se abre en la clase"],
- ["🧠","Resumen completo de la clase","La guía que lee tu Claude, lo de la clase y tus próximos pasos","https://productos.romimanfiesta.com/taller-guia-s8d1/",CLASE_HORA,"Se abre el día de la clase"],
+ ["🧠","Resumen completo de la clase","Tocá el botón, pegalo en Claude (Ctrl+V) y escribí «Empecemos». <a href='https://productos.romimanfiesta.com/taller-guia-s8d1/' target='_blank' rel='noopener' style='color:inherit;text-decoration:underline'>Ver el resumen</a>","claude",CLASE_HORA,"Se abre el día de la clase"],
  ["💬","Preguntas y respuestas en vivo","Clase 2, martes 15/12","#preguntas","",""]
 ];
 const ZOOM="https://us06web.zoom.us/j/85167089498?pwd=eqDB9txbomCooyZL2BUeC6kjZZaOBy.1";      /* ej: "https://zoom.us/j/..." */
@@ -387,10 +386,15 @@ $("#avisos").innerHTML=AVISOS.map((a,i)=>'<div class="aviso'+(i===AVISOS.length-
 $("#zoom").innerHTML=ZOOM?'<div class="eyebrow">Link de la clase</div><a class="b p" style="margin-top:10px" href="'+ZOOM+'" target="_blank" rel="noopener">🎥 Entrar al Zoom</a>':'<div style="font-size:26px" aria-hidden="true">🎥</div><div style="font-weight:600;margin-top:4px">El link del Zoom aparece acá</div><div class="muted">antes de la clase del 8 de diciembre</div>';
 if(HORA)$("#hora").textContent=HORA;
 if(HORA2)$("#hora2").textContent=HORA2;
-$("#agendar2").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Clase 2 · Preguntas y respuestas con Romi")+"&dates=20261215/20261216&details="+encodeURIComponent("Clase en vivo. El link está en tu app: "+location.href);
+$("#agendar2").href="https://calendar.app.google/iYZrk9SCEzyfYikK6";
 $("#regalos").innerHTML=REGALOS.map(r=>{const ab=ROMI||!r[4]||Date.now()>=Date.parse(r[4]);
  return '<div class="rg"><span class="ic">'+(ab?r[0]:'<span class="cand">🔒</span>')+'</span><div class="tx"><b>'+r[1]+'</b><span>'+r[2]+'</span></div>'+
- (!ab?'<span class="pronto">'+r[5]+'</span>':r[3]?'<a class="b p" href="'+r[3]+'"'+(r[3][0]==="#"?'':' target="_blank" rel="noopener"')+'>'+(r[3][0]==="#"?'Ir':'Abrir')+'</a>':'<span class="pronto">En preparación</span>')+'</div>'}).join("");
+ (!ab?'<span class="pronto">'+r[5]+'</span>':r[3]==="claude"?'<a class="b p" id="pasarClaude" href="https://claude.ai/new" target="_blank" rel="noopener">Pasar a Claude</a>':r[3]?'<a class="b p" href="'+r[3]+'"'+(r[3][0]==="#"?'':' target="_blank" rel="noopener"')+'>'+(r[3][0]==="#"?'Ir':'Abrir')+'</a>':'<span class="pronto">En preparación</span>')+'</div>'}).join("");
+/* La guía va al portapapeles y se abre Claude: ella solo pega */
+let GUIA="";fetch("/taller-guia-s8d1/guia-para-tu-claude.md").then(r=>r.ok?r.text():"").then(t=>GUIA=t).catch(()=>{});
+$("#regalos").addEventListener("click",e=>{const a=e.target.closest("#pasarClaude");if(!a)return;
+ if(!GUIA||!navigator.clipboard){a.href="/taller-guia-s8d1/";return}
+ navigator.clipboard.writeText(GUIA).then(()=>aviso("¡Copiado! Pegalo en Claude y escribí «Empecemos»")).catch(()=>location.href="/taller-guia-s8d1/")});
 $("#pqEnviar").addEventListener("click",async ev=>{const q=$("#pqQ").value.trim(),e=$("#pqE").value.trim(),n=$("#pqN").value.trim(),err=$("#pqErr");err.textContent="";
  if(q.length<5){err.textContent="Escribí tu pregunta primero";return}
  if(e&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){err.textContent="Revisá tu mail";return}
