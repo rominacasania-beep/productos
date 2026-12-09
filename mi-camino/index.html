@@ -238,7 +238,7 @@ html{scroll-behavior:smooth}
 .pasos i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-content:center;font-style:normal;background:var(--grad);color:#120a1c;font-weight:700}
 .rreg2{background:#e6c06a!important}
 [hidden]{display:none!important}
-.rpin{position:relative}.rpinreg{position:absolute;right:-8px;top:-10px;font-size:17px;animation:rflota 2s ease-in-out infinite}
+.rlw{position:relative}.rlreg{position:absolute;right:-5px;top:-9px;font-size:16px;filter:drop-shadow(0 0 6px rgba(230,192,106,.9))}.rpin{position:relative}.rpinreg{position:absolute;right:-6px;top:-12px;z-index:3;font-size:19px;filter:drop-shadow(0 0 6px rgba(230,192,106,.9));animation:rflota 2s ease-in-out infinite}
 </style>
 </head>
 <body class="cerrada">
@@ -354,7 +354,7 @@ html{scroll-behavior:smooth}
     <div class="eyebrow">💬 Grupo del reto</div>
     <p class="muted" style="margin:6px 0 0">Cada día llega ahí el aviso del día. Si aún no entraste, es por acá:</p>
     <div id="avisos" hidden></div>
-    <div class="zoom" id="zoom"></div>
+    <div class="zoom" id="zoom" hidden></div>
     <a class="b p" href="https://chat.whatsapp.com/L9cO5yG1E147sLXuD3cN7n?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener" style="display:flex;margin-top:10px">💬 Entrar al grupo de WhatsApp</a>
   </div>
 
@@ -364,7 +364,6 @@ html{scroll-behavior:smooth}
     <label><input type="checkbox"><span>Compu cargada (la clase se hace desde la compu)</span></label>
     <label><input type="checkbox"><span>Claude de escritorio abierto y con tu cuenta</span></label>
     <label><input type="checkbox"><span>Una carpeta «Mi negocio» en Documentos</span></label>
-    <label><input type="checkbox"><span>El Zoom instalado (el link está arriba)</span></label>
     <label><input type="checkbox"><span>Tu idea anotada (armala más abajo 💡)</span></label>
   </div>
 
@@ -898,7 +897,7 @@ function pintar(){
  const s=S(),h=hoyI(),n=s.size;
  Q("#rNl").textContent=n;Q("#rPct").textContent=Math.round(n/6*100)+"%";Q("#rBar").style.width=Math.max(4,n/6*100)+"%";
  Q("#rNivel").textContent=NIV[Math.min(4,Math.floor(n/6*4.99))];
- Q("#rLlaves").innerHTML=DIAS.map((d,i)=>'<div class="rllave'+(s.has(i)?' on':'')+'">'+(s.has(i)?'🗝️':'🔒')+'</div>').join("");
+ Q("#rLlaves").innerHTML=DIAS.map((d,i)=>'<div class="rlw"><div class="rllave'+(s.has(i)?' on':'')+'">'+(s.has(i)?'🗝️':'🔒')+'</div>'+(d.reg?'<span class="rlreg">🎁</span>':'')+'</div>').join("");
  const d=DIAS[Math.max(0,Math.min(h,5))];
  Q("#rHoy").innerHTML=h<0?'<div class="eyebrow">Empieza el 9 de diciembre</div><h3 style="font-size:26px;margin-top:6px">Preparate 🤍</h3>':h>5?'<div class="eyebrow">El reto terminó</div><h3 style="font-size:26px;margin-top:6px">Te esperan los cofres</h3><p class="muted">Repasá lo que te falta en el camino.</p>':'<div class="eyebrow">Hoy · '+d.n+'</div><h3 style="font-size:28px;margin:6px 0 0">'+d.e+' '+d.t+'</h3><div class="rgancho">'+d.gan+'</div><a class="b p" style="width:100%;margin-top:12px" href="#rCamino">Ir a mi tarea de hoy</a>';
  Q("#rCamino").innerHTML=DIAS.map((d,i)=>{const ab=i<=h,hc=s.has(i),hoy=i===h;
