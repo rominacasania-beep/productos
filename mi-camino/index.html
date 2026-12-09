@@ -936,10 +936,12 @@ pintar();
 <script>
 (function(){
 const A=document.querySelector(".app"),T=document.querySelector("#tabs");
-const R=[["#rNivelCard,#rHoy,#irReto,.avisos,.clase2,#preguntas,.final,#nombre,#como,.romi,.eyebrow,.hola,p.muted","inicio"],["#reto","reto"],["#clase","clase"],["#skills","skills"],["#misRegalos,#idea,#tienda,#pack,#packTodo,#candado","bonos"]];
+const R=[["#rNivelCard,#rHoy,#irReto,.avisos,.clase2,#preguntas,.final,#nombre,#como,.romi,.eyebrow,.hola,p.muted","inicio"],["#reto","reto"],["#clase","clase"],["#skills","skills"],["#misRegalos,#idea,#tienda,#pack,#packTodo","bonos"]];
 let cur="inicio";
 [...A.children].forEach(el=>{if(el===T)return;for(const[sel,t]of R)if(el.matches(sel)){cur=t;break}
  el.dataset.tab=cur});
+/* el candado (lo que todavía no compró) se ve SIEMPRE, abajo de todas las pestañas */
+const CD=document.getElementById("candado");if(CD){CD.removeAttribute("data-tab");CD.style.margin="22px 0 8px";A.appendChild(CD)}
 function ir(t,sc){cur=t;A.querySelectorAll("[data-tab]").forEach(e=>e.classList.toggle("on",e.dataset.tab===t));T.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.t===t));if(sc!==false)T.scrollIntoView({block:"start"})}
 T.addEventListener("click",e=>{const a=e.target.closest("a[data-t]");if(a)ir(a.dataset.t)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ir]");if(b)ir(b.dataset.ir);const l=e.target.closest('a[href^="#"]');if(l&&l.getAttribute("href").length>1){const t=document.querySelector(l.getAttribute("href"));const x=t&&t.closest("[data-tab]");if(x&&!x.classList.contains("on")){ir(x.dataset.tab,false);setTimeout(()=>t.scrollIntoView(),50)}}});
