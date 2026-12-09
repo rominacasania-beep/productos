@@ -184,9 +184,25 @@ html{scroll-behavior:smooth}
 .card,.caja-top{transition:opacity .6s,transform .6s cubic-bezier(.2,.9,.3,1.2)}
 .tiembla{animation:tiembla .45s}
 @keyframes tiembla{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.waPop{position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,5,18,.82);backdrop-filter:blur(6px)}
+.waPop.on{display:flex}
+.waPop .cj{max-width:380px;width:100%;text-align:center;padding:28px 22px;border-radius:24px;background:linear-gradient(160deg,#2d1a47,#231638);border:1px solid var(--oro);box-shadow:0 0 60px rgba(230,192,106,.35);animation:waIn .5s cubic-bezier(.2,1.4,.4,1)}
+.waPop h2{font-family:"Cormorant Garamond",serif;font-size:34px;margin:6px 0 8px;line-height:1.05}
+.waPop .em{font-size:46px;animation:waPulso 1.6s infinite}
+.waPop .x{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+@keyframes waIn{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:none}}
+@keyframes waPulso{50%{transform:scale(1.18) rotate(-6deg)}}
 </style>
 </head>
 <body class="cerrada">
+<div class="waPop" id="waPop" role="dialog" aria-modal="true" aria-labelledby="waT"><div class="cj">
+  <div class="em">🎁</div>
+  <div class="eyebrow">Empieza hoy · 9 de diciembre</div>
+  <h2 id="waT">Reto: creá tu app y tu web</h2>
+  <p class="muted" style="margin:0 0 16px">6 días, un paso por día, y el lunes tenés tu app y tu web lista. Cada día te llega por el grupo de WhatsApp.</p>
+  <a class="b p" id="waGo" href="https://chat.whatsapp.com/L9cO5yG1E147sLXuD3cN7n?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener" style="display:flex">💬 Unirme al grupo del reto</a>
+  <button class="x" id="waX">Ya estoy en el grupo</button>
+</div></div>
 <canvas id="cielo" aria-hidden="true"></canvas>
 <div class="puerta" id="puerta">
   <div class="card preg">
@@ -240,6 +256,7 @@ html{scroll-behavior:smooth}
     <div class="eyebrow">🔔 Sala de avisos</div>
     <div id="avisos"></div>
     <div class="zoom" id="zoom"></div>
+    <a class="b p" href="https://chat.whatsapp.com/L9cO5yG1E147sLXuD3cN7n?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener" style="display:flex;margin-top:10px">💬 Entrar al grupo de WhatsApp</a>
   </div>
 
   <div class="card regalos chk" id="lista">
@@ -510,7 +527,12 @@ const CLASE="2026-12-08";
 const ROMI=new URLSearchParams(location.search).has("romi8");if(ROMI)$("#modoRomi").hidden=false;
 // Puerta: entra solo con el mail de la compra (lo confirma el worker). Queda guardado en el celu.
 const MKEY="taller-mail";let miMail="";try{miMail=localStorage.getItem(MKEY)||""}catch(e){}
-const abrirPuerta=m=>{document.body.classList.remove("cerrada");if(m&&$("#pqE"))$("#pqE").value=m};
+const abrirPuerta=m=>{document.body.classList.remove("cerrada");if(m&&$("#pqE"))$("#pqE").value=m;waPop()};
+function waPop(){let ok=0;try{ok=localStorage.getItem("wa-reto-ok")}catch(e){}
+ if(ok||new Intl.DateTimeFormat("en-CA",{timeZone:"America/Montevideo"}).format(new Date())>"2026-12-10")return;
+ const p=document.getElementById("waPop");p.classList.add("on");
+ const cerrar=()=>{p.classList.remove("on");try{localStorage.setItem("wa-reto-ok","1")}catch(e){}};
+ document.getElementById("waX").onclick=cerrar;document.getElementById("waGo").addEventListener("click",()=>setTimeout(cerrar,400))}
 if(ROMI||miMail)abrirPuerta(miMail);
 $("#pmEntrar").addEventListener("click",async()=>{const e=$("#pmE").value.trim().toLowerCase(),err=$("#pmErr"),b=$("#pmEntrar");err.textContent="";
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){err.textContent="Revisá tu mail 💜";return}
