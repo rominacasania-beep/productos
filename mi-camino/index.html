@@ -237,6 +237,7 @@ html{scroll-behavior:smooth}
 .pasos{display:grid;gap:10px;margin-top:12px}.pasos div{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px}
 .pasos i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-content:center;font-style:normal;background:var(--grad);color:#120a1c;font-weight:700}
 .rreg2{background:#e6c06a!important}
+[hidden]{display:none!important}
 </style>
 </head>
 <body class="cerrada">
@@ -263,7 +264,6 @@ html{scroll-behavior:smooth}
 <div class="app">
   <div class="eyebrow">De la idea a tu app · Taller intensivo</div>
   <div class="hola" style="margin-top:6px">Hola, <span class="g" id="quien">futura creadora</span> 🤍</div>
-  <p class="muted" style="margin:4px 0 0">Tu lugar está confirmado. Todo lo de la clase te llega acá.</p>
   <div class="romi" id="modoRomi" hidden>👀 Modo Romi: ves todos los días y todos los regalos abiertos. Las compradoras los ven por fecha.</div>
   <!--NOMBRE--><div class="card nombre" id="nombre">
     <div id="nPedir">
@@ -278,6 +278,14 @@ html{scroll-behavior:smooth}
       <button class="cambiar" id="nCambiar">cambiar mi nombre</button>
     </div>
   </div>
+    <div class="card" id="rNivelCard" style="padding:18px;margin-top:14px">
+      <div class="fila"><span>✨ Tu nivel: <b id="rNivel">Semilla</b></span><b id="rPct">0%</b></div>
+      <div class="rbar"><i id="rBar"></i></div>
+      <div class="rllaves" id="rLlaves"></div>
+      <p class="muted" style="text-align:center;font-size:12px;margin:10px 0 0"><span id="rNl">0</span> de 6 llaves 🗝️</p>
+    </div>
+    <div class="card" id="rHoy" style="padding:18px;margin-top:14px"></div>
+    <button class="b p" id="irReto" style="width:100%;margin-top:10px" data-ir="reto">🎯 Ver todos los días y regalitos</button>
   <div class="card" id="como" style="padding:18px;margin-top:14px">
     <div class="eyebrow">Cómo funciona</div>
     <h3 style="font-size:26px;margin:6px 0 0">3 pasos y listo</h3>
@@ -300,13 +308,6 @@ html{scroll-behavior:smooth}
     <div class="eyebrow">Reto · 9 al 14 de diciembre</div>
     <h2 style="margin-top:6px">Creá tu <span class="g">app y web</span></h2>
     <p class="muted" style="margin:6px 0 0">Una tarea por día. Cada día que cumplís destraba algo nuevo.</p>
-    <div class="card" style="padding:18px;margin-top:14px">
-      <div class="fila"><span>✨ Tu nivel: <b id="rNivel">Semilla</b></span><b id="rPct">0%</b></div>
-      <div class="rbar"><i id="rBar"></i></div>
-      <div class="rllaves" id="rLlaves"></div>
-      <p class="muted" style="text-align:center;font-size:12px;margin:10px 0 0"><span id="rNl">0</span> de 6 llaves 🗝️</p>
-    </div>
-    <div class="card" id="rHoy" style="padding:18px;margin-top:14px"></div>
     <div id="rCamino" style="margin-top:16px"></div>
     <h3 style="font-size:26px;margin:10px 0 0">🎁 Cofres</h3>
     <p class="muted" style="margin:4px 0 0">Se abren cuando cumplís lo que dice cada uno.</p>
@@ -349,8 +350,9 @@ html{scroll-behavior:smooth}
   </div>
 
   <div class="card avisos">
-    <div class="eyebrow">🔔 Sala de avisos</div>
-    <div id="avisos"></div>
+    <div class="eyebrow">💬 Grupo del reto</div>
+    <p class="muted" style="margin:6px 0 0">Cada día llega ahí el aviso del día. Si aún no entraste, es por acá:</p>
+    <div id="avisos" hidden></div>
     <div class="zoom" id="zoom"></div>
     <a class="b p" href="https://chat.whatsapp.com/L9cO5yG1E147sLXuD3cN7n?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener" style="display:flex;margin-top:10px">💬 Entrar al grupo de WhatsApp</a>
   </div>
@@ -466,7 +468,7 @@ html{scroll-behavior:smooth}
   </div>
   </div>
 
-  <div class="card preg" id="preguntas">
+  <div class="card preg" id="preguntas" hidden>
     <div class="eyebrow">📨 Tus preguntas para Romi</div>
     <p class="muted" style="margin:6px 0 0">Mandame todas las dudas que te vayan surgiendo. Las respondo en vivo en las clases.</p>
     <input id="pqN" placeholder="Tu nombre" maxlength="40" autocomplete="given-name">
@@ -800,20 +802,19 @@ if(!quieto&&"IntersectionObserver"in window){const ob=new IntersectionObserver(e
 (function(){
 const Q=s=>document.querySelector(s);
 const DIAS=[
- {f:"2026-12-09",n:"Mié 9",e:"🧰",t:"Dejá tu Claude listo",gan:"Tu Claude queda con todo instalado en 10 minutos",
-  desc:[{n:"⬇️ Instalador (día 1)",u:"reto/dia-1-instalador.md"},{n:"⬇️ Las skills (zip)",u:"https://productos.romimanfiesta.com/taller-mi-negocio-k5h1/mi-negocio.zip"},{n:"⬇️ La guía",u:"https://productos.romimanfiesta.com/taller-guia-s8d1/guia-para-tu-claude.md"}],
-  prueba:"Escribí qué instalaste (skills, Chrome, proyecto…)",
-  msg:`Hola Claude. Soy alumna del taller «De la idea a tu app» y hoy empieza mi reto «Creá tu app y tu web». Quiero que me dejes todo listo, de a un paso por vez: explicame cada paso en una línea simple, esperá mi «listo» y recién ahí seguí.
+ {f:"2026-12-09",n:"Mié 9",e:"🧰",t:"Deja tu Claude listo",gan:"Tu Claude queda con todo instalado en 10 minutos",
+  desc:[{n:"⬇️ 1 · El instalador",u:"reto/dia-1-instalador.md"},{n:"⬇️ 2 · Las skills (zip)",u:"https://productos.romimanfiesta.com/taller-mi-negocio-k5h1/mi-negocio.zip"},{n:"⬇️ 3 · La guía",u:"https://productos.romimanfiesta.com/taller-guia-s8d1/guia-para-tu-claude.md"}],
+  prueba:"Escribe qué instalaste (skills, guía, Chrome…)",
+  msg:`Hola Claude. Soy alumna del taller «De la idea a tu app». Hoy quiero dejarte listo para trabajar conmigo. Ve de un paso a la vez: explícame cada paso en una línea simple, espera mi «listo» y recién entonces sigue.
 
-Reglas para toda esta conversación (guardalas): 1) ahorrá mis tokens: respuestas cortas y cambios puntuales, nunca rehacer todo; 2) antes de algo que gaste mucho, avisame y proponeme una opción más barata; 3) español rioplatense, simple; 4) nunca me pidas contraseñas.
+Reglas para esta y todas nuestras conversaciones (guárdalas): 1) ahorra mis tokens: respuestas cortas y cambios puntuales, nunca rehagas todo; 2) antes de algo que gaste mucho, avísame y proponme una opción más barata; 3) español neutro y simple, sin tecnicismos; 4) nunca me pidas contraseñas.
 
-Paso 1: explicame cómo crear un Proyecto en Claude llamado «Mi reto app y web» y subirle los dos archivos que bajé (skills mi-negocio.zip y guia-para-tu-claude.md).
-Paso 2: ayudame a instalar la skill «mi-negocio» (si estoy en Code: descargá https://productos.romimanfiesta.com/taller-mi-negocio-k5h1/mi-negocio.zip, descomprimila en la carpeta de skills y verificá; si estoy en el chat: Configuración → Capacidades → Skills → subir el zip).
-Paso 3: leé la guía y resumime en 5 líneas cómo vas a trabajar conmigo.
-Paso 4: guiame para instalar la extensión «Claude in Chrome» (Chrome Web Store) y conectarla.
-Paso 5: explicame qué es la pestaña Code y ayudame a abrir una carpeta «mi-reto»: de ahora en más hacemos mis archivos ahí, porque gasta menos.
-Paso 6: preguntame de a una: tema de mi app, para quién es, colores y estilo, y nombre del proyecto (si no sé, proponeme 5). Guardalo en mi-ficha.md.
-Al final decime «Listo, tu Claude está preparado» y qué hago mañana.`},
+Te subí 3 archivos: este instalador, las skills (mi-negocio.zip) y la guía (guia-para-tu-claude.md).
+Paso 1: ayúdame a instalar la skill «mi-negocio» con el zip (Configuración → Capacidades → Skills → subir el zip) y confirma «skill instalada ✅».
+Paso 2: lee la guía y resúmela en 5 líneas para que yo sepa que la tienes.
+Paso 3: guíame para instalar la extensión «Claude in Chrome» desde la Chrome Web Store y conectarla.
+Paso 4: hazme UNA sola pregunta: «cuéntame en pocas palabras qué haces o qué te gustaría hacer». Guarda mi respuesta como memoria sobre mí. No me preguntes nada más (ni nombre, ni colores, ni la app): eso es para mañana.
+Cierra con «Listo, tu Claude está preparado» y dime que mañana creamos mi app.`},
  {f:"2026-12-10",n:"Jue 10",e:"📱",t:"Creá tu app",gan:"En una tarde tenés una app con tus colores",
   prueba:"El nombre de tu app y qué hace",
   reg:{n:"Banco de pedidos mágicos",d:"Frases listas para pedirle cambios a tu app sin gastar de más."},
@@ -899,7 +900,7 @@ function pintar(){
  Q("#rHoy").innerHTML=h<0?'<div class="eyebrow">Empieza el 9 de diciembre</div><h3 style="font-size:26px;margin-top:6px">Preparate 🤍</h3>':h>5?'<div class="eyebrow">El reto terminó</div><h3 style="font-size:26px;margin-top:6px">Te esperan los cofres</h3><p class="muted">Repasá lo que te falta en el camino.</p>':'<div class="eyebrow">Hoy · '+d.n+'</div><h3 style="font-size:28px;margin:6px 0 0">'+d.e+' '+d.t+'</h3><div class="rgancho">'+d.gan+'</div><a class="b p" style="width:100%;margin-top:12px" href="#rCamino">Ir a mi tarea de hoy</a>';
  Q("#rCamino").innerHTML=DIAS.map((d,i)=>{const ab=i<=h,hc=s.has(i),hoy=i===h;
   return '<div class="rnodo'+(hc?' hecho':'')+(hoy?' hoy abre':'')+(ab?'':' lock')+'" data-i="'+i+'"><div class="rpin">'+(hc?'✓':ab?d.e:'🔒')+'</div><div class="rdc"><div style="display:flex;justify-content:space-between;gap:8px"><h3>Día '+(i+1)+'</h3>'+(hoy&&!hc?'<span class="rtag">hoy</span>':'')+(hc?'<span class="rtag" style="background:#6fdcb0">hecho</span>':'')+(!hc&&(d.reg||d.desc)?'<span class="rtag rreg2">🎁</span>':'')+'</div><div class="f">'+d.n+(ab?'':' · se abre a las 00:00')+'</div><div style="font-weight:500;font-size:15px;margin-top:2px">'+d.e+' '+d.t+'</div><div class="rgancho">'+d.gan+'</div>'+(d.reg?'<div style="font-size:12px;margin-top:6px;color:#e6c06a">🎁 Regalito: '+d.reg.n+'</div>':d.desc?'<div style="font-size:12px;margin-top:6px;color:#e6c06a">🎁 Regalito: instalador + skills + guía</div>':'')+
-  (ab?'<div class="rdet">'+(d.desc?'<div class="eyebrow" style="margin-top:6px">Paso 1 · Bajá esto</div><div class="rdesc">'+d.desc.map(x=>'<a class="b s" href="'+x.u+'" target="_blank" rel="noopener">'+x.n+'</a>').join('')+'</div>':'')+'<div class="eyebrow" style="margin-top:10px">'+(d.desc?'Paso 2 · ':'')+'Copiá y pegá en tu Claude</div><div class="rfrase">'+esc(d.msg)+'</div><button class="b s" style="width:100%;margin-top:8px" data-c="'+i+'">Copiar el mensaje</button>'+(d.reg?'<div class="rreg">🎁 <b>Regalo de este día:</b> «'+d.reg.n+'». Se abre cuando lo terminás.</div>':'')+(hc?'<div class="rreg" style="border-color:#6fdcb0">✅ Lo que hiciste: <b>'+esc(st.prueba[i]||'')+'</b></div><button class="b s" style="width:100%;margin-top:8px" data-h="'+i+'">Desmarcar</button>':'<div class="eyebrow" style="margin-top:12px">Para marcar el día, contanos:</div><input class="rin" id="rp'+i+'" placeholder="'+esc(d.prueba)+'" maxlength="300"><button class="b p" style="width:100%;margin-top:10px" data-h="'+i+'">¡Listo, lo hice! ✅</button>')+'</div>':'')+'</div></div>'}).join("");
+  (ab?'<div class="rdet">'+(d.desc?'<div class="eyebrow" style="margin-top:6px">Paso 1 · Descarga estos 3 archivos</div><p class="muted" style="margin:4px 0 8px;font-size:13px">Después los subes a tu Claude (arrástralos al chat) y pegas el mensaje del paso 2.</p><div class="rdesc">'+d.desc.map(x=>'<a class="b s" href="'+x.u+'" target="_blank" rel="noopener">'+x.n+'</a>').join('')+'</div>':'')+'<div class="eyebrow" style="margin-top:10px">'+(d.desc?'Paso 2 · ':'')+'Copiá y pegá en tu Claude</div><div class="rfrase">'+esc(d.msg)+'</div><button class="b s" style="width:100%;margin-top:8px" data-c="'+i+'">Copiar el mensaje</button>'+(d.reg?'<div class="rreg">🎁 <b>Regalo de este día:</b> «'+d.reg.n+'». Se abre cuando lo terminás.</div>':'')+(hc?'<div class="rreg" style="border-color:#6fdcb0">✅ Lo que hiciste: <b>'+esc(st.prueba[i]||'')+'</b></div><button class="b s" style="width:100%;margin-top:8px" data-h="'+i+'">Desmarcar</button>':'<div class="eyebrow" style="margin-top:12px">Para marcar el día, contanos:</div><input class="rin" id="rp'+i+'" placeholder="'+esc(d.prueba)+'" maxlength="300"><button class="b p" style="width:100%;margin-top:10px" data-h="'+i+'">¡Listo, lo hice! ✅</button>')+'</div>':'')+'</div></div>'}).join("");
  Q("#rCofres").innerHTML=COFRES.map(c=>{const ab=c.ok(s,st);return '<div class="rcofre '+(ab?'abierto':'cerrado')+'" data-cf="'+c.id+'"><div class="ic">'+(ab?c.ic:'🔒')+'</div><div><b>'+c.n+'</b><span>'+(ab?'Abierto · tocá para ver':'<span class="rreq">'+c.req+'</span>')+'</span></div></div>'}).join("");
 }
 Q("#rCamino").addEventListener("click",e=>{
@@ -933,7 +934,7 @@ pintar();
 <script>
 (function(){
 const A=document.querySelector(".app"),T=document.querySelector("#tabs");
-const R=[[".avisos,.clase2,#preguntas,.final,#nombre,#como,.romi,.eyebrow,.hola,p.muted","inicio"],["#reto","reto"],["#clase","clase"],["#skills","skills"],["#misRegalos,#idea,#tienda,#pack,#packTodo,#candado","bonos"]];
+const R=[["#rNivelCard,#rHoy,#irReto,.avisos,.clase2,#preguntas,.final,#nombre,#como,.romi,.eyebrow,.hola,p.muted","inicio"],["#reto","reto"],["#clase","clase"],["#skills","skills"],["#misRegalos,#idea,#tienda,#pack,#packTodo,#candado","bonos"]];
 let cur="inicio";
 [...A.children].forEach(el=>{if(el===T)return;for(const[sel,t]of R)if(el.matches(sel)){cur=t;break}
  el.dataset.tab=cur});
