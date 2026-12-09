@@ -192,6 +192,46 @@ html{scroll-behavior:smooth}
 .waPop .x{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 @keyframes waIn{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:none}}
 @keyframes waPulso{50%{transform:scale(1.18) rotate(-6deg)}}
+
+/* ===== RETO ===== */
+.rsec{margin-top:18px}.rsec h2{font-size:32px}
+.rbar{height:12px;border-radius:9px;background:var(--card2,#1a1029);margin-top:8px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.rbar i{display:block;height:100%;width:4%;background:linear-gradient(100deg,#f0a3c4,#b49be8 50%,#e6c06a);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.rllaves{display:flex;gap:8px;margin-top:12px;justify-content:center}
+.rllave{width:42px;height:42px;border-radius:50%;display:grid;place-content:center;font-size:20px;background:#1a1029;border:1px dashed rgba(255,255,255,.2);filter:grayscale(1);opacity:.5;transition:.4s}
+.rllave.on{filter:none;opacity:1;border:1px solid #e6c06a;box-shadow:0 0 18px -4px rgba(230,192,106,.7);animation:rgiro 3s ease-in-out infinite}
+@keyframes rgiro{50%{transform:rotate(14deg) scale(1.12)}}
+.rnodo{display:flex;gap:14px;position:relative;padding-bottom:16px}
+.rnodo:not(:last-child):before{content:"";position:absolute;left:23px;top:50px;bottom:-2px;width:2px;background:rgba(255,255,255,.12)}
+.rnodo.hecho:not(:last-child):before{background:linear-gradient(#f0a3c4,#e6c06a)}
+.rpin{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-content:center;font-size:21px;background:#1a1029;border:2px solid rgba(255,255,255,.14);z-index:1;animation:rflota 3.4s ease-in-out infinite}
+@keyframes rflota{50%{transform:translateY(-4px) rotate(-4deg)}}
+.rnodo.lock .rpin{animation:none}
+.rnodo.hoy .rpin{border-color:#e6c06a;box-shadow:0 0 24px -4px rgba(230,192,106,.7)}
+.rnodo.hecho .rpin{background:linear-gradient(135deg,#f0a3c4,#e6c06a);border:0;color:#120a1c}
+.rdc{flex:1;min-width:0;background:var(--card,#231638);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:14px 16px}
+.rnodo.lock .rdc{opacity:.55}
+.rdc h3{font-size:22px;margin:0}.rdc .f{font-size:11px;color:#b9aed0}
+.rgancho{font-size:12px;color:#b49be8;font-style:italic;margin-top:2px}
+.rdet{display:none;margin-top:10px}.rnodo.abre .rdet{display:block}
+.rfrase{background:#1a1029;border:1px dashed #b49be8;border-radius:14px;padding:12px;font-size:13px;white-space:pre-wrap;margin-top:8px;max-height:170px;overflow:auto}
+.rreg{margin-top:12px;border-radius:16px;padding:12px;background:linear-gradient(135deg,rgba(240,163,196,.12),rgba(230,192,106,.12));border:1px solid rgba(230,192,106,.4);font-size:13px}
+.rreg b{color:#e6c06a}
+.rtag{font-size:11px;padding:2px 9px;border-radius:99px;background:#f0a3c4;color:#120a1c;font-weight:600}
+.rdesc{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.rdesc a{flex:1;min-width:130px;font-size:12px;padding:10px 12px}
+.rin{width:100%;margin-top:10px;background:#1a1029;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;color:inherit;font:300 14px Poppins,system-ui,sans-serif}
+.rcofre{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:#1a1029;border:1px solid rgba(255,255,255,.1);margin-top:10px;cursor:pointer}
+.rcofre .ic{font-size:28px}.rcofre.cerrado .ic{filter:grayscale(1);opacity:.6}
+.rcofre.abierto{border-color:#6fdcb0}.rcofre.abierto .ic{animation:rsalta 1.6s ease-in-out infinite}
+@keyframes rsalta{50%{transform:translateY(-5px) scale(1.12)}}
+.rcofre b{display:block;font-weight:600}.rcofre span{font-size:12px;color:#b9aed0}.rreq{color:#e6c06a!important}
+.rmod{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;place-content:center;z-index:98;padding:20px;overflow:auto}
+.rmod.on{display:grid}.rmod .card{max-width:440px;margin:0}
+.rdip{border:2px solid transparent;background:linear-gradient(#231638,#231638) padding-box,linear-gradient(100deg,#f0a3c4,#b49be8,#e6c06a) border-box;border-radius:20px;padding:26px 16px;text-align:center}
+.rcand{border:1px dashed #e6c06a;border-radius:20px;padding:14px;margin-top:10px;background:linear-gradient(135deg,rgba(230,192,106,.08),rgba(240,163,196,.08))}
+.rcand .ic{font-size:30px;display:inline-block;animation:rflota 3s ease-in-out infinite}
+.rlock{animation:rtiembla .4s}@keyframes rtiembla{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.fila{display:flex;justify-content:space-between;gap:8px;font-size:14px}
 </style>
 </head>
 <body class="cerrada">
@@ -233,12 +273,50 @@ html{scroll-behavior:smooth}
       <button class="cambiar" id="nCambiar">cambiar mi nombre</button>
     </div>
   </div>
-  <div class="card brillo">
+  <div class="card brillo" hidden>
     <div class="fila"><span>✨ Tu brillo: <b id="xpNivel">Semilla</b></span><b id="xpNum">0%</b></div>
     <div class="barra"><i id="xpBarra"></i></div>
     <div class="muted" style="font-size:12px;margin-top:6px">Cada cosa que tocás y hacés te sube de nivel.</div>
   </div>
-  <nav class="nav" aria-label="Secciones"><a class="caja" href="#pack">🔒 Algo más</a><a href="#misRegalos">🎁 Regalos</a><a href="#idea">💡 Mi idea</a><a href="#tienda">🛒 Tienda</a></nav>
+  <nav class="nav" aria-label="Secciones"><a href="#reto">🎯 Reto</a><a href="#clase">🎥 Clase</a><a href="#skills">🧩 Skills</a><a class="caja" href="#pack">🔒 Algo más</a><a href="#misRegalos">🎁 Bonos</a><a href="#idea">💡 Mi idea</a><a href="#tienda">🛒 Tienda</a></nav>
+
+
+  <div id="reto" class="rsec sec">
+    <div class="eyebrow">Reto · 9 al 14 de diciembre</div>
+    <h2 style="margin-top:6px">Creá tu <span class="g">app y web</span></h2>
+    <p class="muted" style="margin:6px 0 0">Una tarea por día. Cada día que cumplís destraba algo nuevo.</p>
+    <div class="card" style="padding:18px;margin-top:14px">
+      <div class="fila"><span>✨ Tu nivel: <b id="rNivel">Semilla</b></span><b id="rPct">0%</b></div>
+      <div class="rbar"><i id="rBar"></i></div>
+      <div class="rllaves" id="rLlaves"></div>
+      <p class="muted" style="text-align:center;font-size:12px;margin:10px 0 0"><span id="rNl">0</span> de 6 llaves 🗝️</p>
+    </div>
+    <div class="card" id="rHoy" style="padding:18px;margin-top:14px"></div>
+    <div id="rCamino" style="margin-top:16px"></div>
+    <h3 style="font-size:26px;margin:10px 0 0">🎁 Cofres</h3>
+    <p class="muted" style="margin:4px 0 0">Se abren cuando cumplís lo que dice cada uno.</p>
+    <div id="rCofres"></div>
+  </div>
+
+  <div class="card sec" id="clase" style="padding:18px;margin-top:18px">
+    <div class="eyebrow">Clase grabada</div>
+    <h3 style="font-size:26px;margin:6px 0 0">Clase 1 · De la idea a tu app</h3>
+    <p class="muted" style="margin:6px 0 12px">Verla de nuevo cuando quieras, con la presentación.</p>
+    <a class="b p" style="width:100%" href="https://productos.romimanfiesta.com/masterclass/" target="_blank" rel="noopener">🎥 Ver la clase</a>
+    <span class="b s" style="width:100%;margin-top:8px;opacity:.6">📑 Presentación · se suma hoy</span>
+  </div>
+
+  <div class="card sec" id="skills" style="padding:18px;margin-top:14px">
+    <div class="eyebrow">Skills y guía</div>
+    <h3 style="font-size:26px;margin:6px 0 0">Todo para tu Claude</h3>
+    <div class="rdesc">
+      <a class="b s" href="https://productos.romimanfiesta.com/taller-mi-negocio-k5h1/mi-negocio.zip" target="_blank" rel="noopener">⬇️ Skills (zip)</a>
+      <a class="b s" href="https://productos.romimanfiesta.com/taller-guia-s8d1/guia-para-tu-claude.md" target="_blank" rel="noopener">⬇️ La guía</a>
+      <a class="b s" href="https://productos.romimanfiesta.com/taller-mi-negocio-k5h1/" target="_blank" rel="noopener">📖 Cómo instalar</a>
+      <a class="b s" href="https://productos.romimanfiesta.com/taller-plan-30-dias/" target="_blank" rel="noopener">🗓️ Plan de 30 días</a>
+    </div>
+    <p class="muted" style="font-size:12px;margin:10px 0 0">La guía es el «manual de instrucciones» que tu Claude lee para trabajar con vos. Lo más fácil: hacé el Día 1 y él lo instala todo.</p>
+  </div>
 
   <div hidden><!--clase 1 ya pasó-->
   <div class="card cuenta sec" id="hoy">
@@ -396,10 +474,14 @@ html{scroll-behavior:smooth}
   <div id="plan"></div>
   </div>
 
+  <div class="card" style="padding:18px"><div class="eyebrow">🔒 Todavía no lo tenés</div>
+    <div class="rcand"><div style="display:flex;gap:12px;align-items:center"><span class="ic">🚀</span><div><b>🔒 De 0 a 100 completo</b><div class="muted" style="font-size:12px">El pack de 3: el camino entero, día por día, de la idea a las ventas.</div></div></div>
+    <a class="b p" style="width:100%;margin-top:10px" href="https://productos.romimanfiesta.com/de-0-a-100-completo/" target="_blank" rel="noopener">🔓 Quiero desbloquearlo</a></div></div>
+
   <div class="card final">
     <div style="font-size:34px" aria-hidden="true">🎁</div>
-    <h3 style="font-size:26px;margin-top:4px">Martes 15/12</h3>
-    <p class="muted" style="margin:6px 0 0">Preguntas y respuestas en vivo, después de aplicar una semana. Andá anotando tus dudas.</p>
+    <h3 style="font-size:26px;margin-top:4px">Martes 15/12 · Clase 2</h3>
+    <p class="muted" style="margin:6px 0 0">Preguntas y respuestas en vivo. Llevá tu app y tu web hechas.</p>
   </div>
 </div>
 
@@ -407,6 +489,7 @@ html{scroll-behavior:smooth}
   <button class="b p" id="btnAnclar">📲 Poner en mi pantalla de inicio</button>
   <div class="hoja" id="hoja"><b style="font-weight:600;color:var(--fg)">En iPhone:</b> tocá el botón de compartir (el cuadrado con la flecha) y elegí «Agregar a inicio».<br><b style="font-weight:600;color:var(--fg)">En Android:</b> tocá los tres puntos y elegí «Agregar a la pantalla principal».</div>
 </div>
+<div class="rmod" id="rMod"><div class="card" id="rModC" style="padding:20px;text-align:center"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -697,6 +780,130 @@ $("#lista").addEventListener("change",e=>{if(!e.target.checked)return;sumo("l"+[
 if(!quieto&&"IntersectionObserver"in window){const ob=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.remove("ver");ob.unobserve(x.target)}}),{rootMargin:"0px 0px -30px"});
  document.querySelectorAll(".app .card,.app .caja-top").forEach(c=>{if(c.getBoundingClientRect().top>innerHeight){c.classList.add("ver");ob.observe(c)}})}
 })();
+</script>
+<script>
+(function(){
+const Q=s=>document.querySelector(s);
+const DIAS=[
+ {f:"2026-12-09",n:"Mié 9",e:"🧰",t:"Dejá tu Claude listo",gan:"Tu Claude queda con todo instalado en 10 minutos",
+  desc:[{n:"⬇️ Instalador (día 1)",u:"reto/dia-1-instalador.md"},{n:"⬇️ Las skills (zip)",u:"https://productos.romimanfiesta.com/taller-mi-negocio-k5h1/mi-negocio.zip"},{n:"⬇️ La guía",u:"https://productos.romimanfiesta.com/taller-guia-s8d1/guia-para-tu-claude.md"}],
+  prueba:"Escribí qué instalaste (skills, Chrome, proyecto…)",
+  msg:`Hola Claude. Soy alumna del taller «De la idea a tu app» y hoy empieza mi reto «Creá tu app y tu web». Quiero que me dejes todo listo, de a un paso por vez: explicame cada paso en una línea simple, esperá mi «listo» y recién ahí seguí.
+
+Reglas para toda esta conversación (guardalas): 1) ahorrá mis tokens: respuestas cortas y cambios puntuales, nunca rehacer todo; 2) antes de algo que gaste mucho, avisame y proponeme una opción más barata; 3) español rioplatense, simple; 4) nunca me pidas contraseñas.
+
+Paso 1: explicame cómo crear un Proyecto en Claude llamado «Mi reto app y web» y subirle los dos archivos que bajé (skills mi-negocio.zip y guia-para-tu-claude.md).
+Paso 2: ayudame a instalar la skill «mi-negocio» (si estoy en Code: descargá https://productos.romimanfiesta.com/taller-mi-negocio-k5h1/mi-negocio.zip, descomprimila en la carpeta de skills y verificá; si estoy en el chat: Configuración → Capacidades → Skills → subir el zip).
+Paso 3: leé la guía y resumime en 5 líneas cómo vas a trabajar conmigo.
+Paso 4: guiame para instalar la extensión «Claude in Chrome» (Chrome Web Store) y conectarla.
+Paso 5: explicame qué es la pestaña Code y ayudame a abrir una carpeta «mi-reto»: de ahora en más hacemos mis archivos ahí, porque gasta menos.
+Paso 6: preguntame de a una: tema de mi app, para quién es, colores y estilo, y nombre del proyecto (si no sé, proponeme 5). Guardalo en mi-ficha.md.
+Al final decime «Listo, tu Claude está preparado» y qué hago mañana.`},
+ {f:"2026-12-10",n:"Jue 10",e:"📱",t:"Creá tu app",gan:"En una tarde tenés una app con tus colores",
+  prueba:"El nombre de tu app y qué hace",
+  reg:{n:"Banco de pedidos mágicos",d:"Frases listas para pedirle cambios a tu app sin gastar de más."},
+  msg:`Quiero que me ayudes a crear una app sumamente interactiva sobre [ESCRIBÍ ACÁ TU TEMA]. Que sea estilo juego: que tenga niveles o pasos que se desbloquean, una barra de progreso, premios, mucho movimiento (destellos, animaciones suaves al tocar), botones que respondan y cosas para completar. Nada plano ni aburrido.
+
+Usá mi ficha y mi guía si las tenés (colores, estilo, para quién es). Hacela en UN solo archivo HTML, pensada para celular, con un diseño cuidado y profesional. Hacela de a una pantalla por vez y mostrámela antes de seguir. Después vamos a alojarla en un artefacto de Claude publicado, para tener un link que pueda compartir.
+
+Ahorrá mis tokens: cambios puntuales, no rehagas todo. Si falta información, preguntame de a una cosa.`},
+ {f:"2026-12-11",n:"Vie 11",e:"🌐",t:"Creá tu web",gan:"Una web que se ve bien en el celular",
+  prueba:"El nombre de tu web y para quién es",
+  reg:{n:"El Revisor",d:"Pegás tu web y tu Claude la revisa como una experta."},
+  msg:`Ahora quiero que me ayudes a crear la web de [ESCRIBÍ ACÁ DE QUÉ ES TU WEB]. Es una página que presenta mi app y mi proyecto, para que la gente entienda rápido qué hago y entre a mi app.
+
+Tiene que ser interactiva y llamativa: movimiento suave, secciones que aparecen al bajar, botón claro para entrar a mi app, y pensada para celular primero. Usá los mismos colores, letra y estilo de mi app para que se vea todo de la misma marca. UN solo archivo HTML.
+
+Escribí los textos en mi voz, cálidos y simples. No inventes testimonios, cifras ni promesas. Mostrámela por partes y esperá mi OK. Después vamos a alojarla gratis en GitHub Pages, con tu guía paso a paso.
+
+Ahorrá mis tokens: cambios puntuales, no rehagas todo.`},
+ {f:"2026-12-12",n:"Sáb 12",e:"🚀",t:"Publicá tu app y tu web",gan:"Tu app y tu web online, con link para compartir",
+  prueba:"Pegá el link de tu app o de tu web (https://…)",
+  reg:{n:"Mi app en el celu",d:"Cómo ponerla como ícono en la pantalla de inicio."},
+  msg:`Hoy quiero publicar. Primero mi app: publicala como artefacto de Claude (botón Publish) y decime cómo obtener el link público para compartir. Después mi web: guiame paso a paso, con palabras simples y de a un paso por vez, para subirla gratis a GitHub Pages (crear la cuenta, el repositorio, subir el archivo index.html y activar Pages). Si tengo Claude in Chrome conectado, hacé los clics vos y pedime solo lo que tengo que escribir yo (contraseñas). Al final, probá que ambos links abran bien en celular y dámelos para pegar en la app del reto.`},
+ {f:"2026-12-13",n:"Dom 13",e:"🛒",t:"Opcional: tu tienda",gan:"Si querés, abrí tu tienda con 45 días gratis",
+  prueba:"Link de tu tienda, o escribí «no por ahora»",
+  msg:`Quiero ver si me conviene abrir una tienda en Impultienda para vender algo relacionado con mi app. Explicame en simple qué es y qué necesito. Si me conviene, guiame de a un paso por vez para abrirla con mi código ROMIMANIFIESTA (45 días gratis + 50 % de descuento) y entrar desde https://impultienda.ar/register?ref=94926BCB . Si no me conviene todavía, decímelo con honestidad y qué haría en su lugar.`},
+ {f:"2026-12-14",n:"Lun 14",e:"🏁",t:"Revisá qué falta",gan:"Un mapa de lo que falta, con 3 prioridades",
+  prueba:"Las 3 prioridades que te dio Claude",
+  reg:{n:"Mis próximas 10 apps",d:"10 ideas de apps para tu tema, cada una con su pedido listo."},
+  msg:`Hagamos el cierre del reto. Armame una tabla simple con lo que ya está hecho (app, web, publicación, tienda) y lo que falta. Revisá mi app y mi web contra mi guía: celular, textos, errores, que se vean de la misma marca. Decime las 3 prioridades para llegar bien a la clase del martes 15/12, en orden, y qué pedido exacto hago para cada una.`}
+];
+const COFRES=[
+ {id:"c1",ic:"🎨",n:"Banco de pedidos mágicos",req:"Terminá el día 2",ok:s=>s.has(1)},
+ {id:"c2",ic:"🔍",n:"El Revisor",req:"Terminá el día 3",ok:s=>s.has(2)},
+ {id:"c3",ic:"📲",n:"Mi app en el celu",req:"Terminá el día 4",ok:s=>s.has(3)},
+ {id:"c4",ic:"📸",n:"Mi link guardado",req:"Pegá el link de tu app o tu web (día 4)",ok:(s,st)=>!!st.link},
+ {id:"c5",ic:"💌",n:"Tu historia",req:"Terminá 5 días y pegá tu link: contá tu resultado",ok:(s,st)=>s.size>=5&&!!st.link},
+ {id:"c6",ic:"👑",n:"Cofre final: 10 apps + diploma",req:"Dejá tu historia y terminá los 6 días",ok:(s,st)=>s.size>=6&&!!st.hist}
+];
+const TXT={
+ c1:`Copiá estos pedidos y usalos tal cual con tu app:
+• Cambiá solo los colores a [colores]; no toques nada más.
+• Hacé el título más grande y centrado.
+• Agregá un destello suave cuando se completa un paso.
+• Poné una barra de progreso arriba.
+• Agregá un botón «Compartir» al final.
+• Achicá las letras en celular, que no se corten.
+• Sumá un premio sorpresa al terminar el último nivel.
+• Cambiá solo el texto de esta pantalla, el resto igual.
+• Mostrame primero el cambio en una línea antes de hacerlo.
+• Revisá que no haya texto cortado en celular.`,
+ c2:`Pegale esto a tu Claude junto con tu web (o el link):
+«Revisá mi web como una experta en páginas: 1) cómo se ve en celular; 2) textos confusos o con errores; 3) botones que no se entienden; 4) qué sacar y qué agregar. Dame una lista corta, ordenada por importancia, con el pedido exacto para arreglar cada cosa. No cambies nada hasta que yo diga sí.»`,
+ c3:`Para tener tu app como ícono en el celu:
+• iPhone: abrí el link en Safari → botón compartir → «Agregar a inicio».
+• Android: abrí el link en Chrome → tres puntos → «Agregar a la pantalla principal».
+Mandales este mismo paso a tus clientas junto con tu link.`,
+ c6:`Pegale esto a tu Claude:
+«Con mi ficha y mi app, dame 10 ideas de apps interactivas para mi tema. Para cada una: nombre, qué hace en una línea y el pedido listo para pegar que empieza con “Quiero que me ayudes a crear una app sumamente interactiva sobre…”.»`
+};
+const NIV=["Semilla","Brote","Chispa","Estrella","Creadora"];
+const PEND_U="https://cumple-romi.diario21.workers.dev/api/preguntas";
+let st={prueba:{},hechos:[],link:"",hist:""};try{st=Object.assign(st,JSON.parse(localStorage.getItem("reto-v1")||"{}"))}catch(e){}
+const S=()=>new Set(st.hechos),guardar=()=>{try{localStorage.setItem("reto-v1",JSON.stringify(st))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hoyI=()=>{if(typeof ROMI!=="undefined"&&ROMI)return 5;const h=hoyUY();let i=-1;DIAS.forEach((d,k)=>{if(d.f<=h)i=k});return i};
+function copiar(t){navigator.clipboard?.writeText(t).then(()=>aviso("Mensaje copiado. Pegalo en tu Claude 🤍"),()=>aviso("Mantené apretado para copiar"))}
+function pintar(){
+ const s=S(),h=hoyI(),n=s.size;
+ Q("#rNl").textContent=n;Q("#rPct").textContent=Math.round(n/6*100)+"%";Q("#rBar").style.width=Math.max(4,n/6*100)+"%";
+ Q("#rNivel").textContent=NIV[Math.min(4,Math.floor(n/6*4.99))];
+ Q("#rLlaves").innerHTML=DIAS.map((d,i)=>'<div class="rllave'+(s.has(i)?' on':'')+'">'+(s.has(i)?'🗝️':'🔒')+'</div>').join("");
+ const d=DIAS[Math.max(0,Math.min(h,5))];
+ Q("#rHoy").innerHTML=h<0?'<div class="eyebrow">Empieza el 9 de diciembre</div><h3 style="font-size:26px;margin-top:6px">Preparate 🤍</h3>':h>5?'<div class="eyebrow">El reto terminó</div><h3 style="font-size:26px;margin-top:6px">Te esperan los cofres</h3><p class="muted">Repasá lo que te falta en el camino.</p>':'<div class="eyebrow">Hoy · '+d.n+'</div><h3 style="font-size:28px;margin:6px 0 0">'+d.e+' '+d.t+'</h3><div class="rgancho">'+d.gan+'</div><a class="b p" style="width:100%;margin-top:12px" href="#rCamino">Ir a mi tarea de hoy</a>';
+ Q("#rCamino").innerHTML=DIAS.map((d,i)=>{const ab=i<=h,hc=s.has(i),hoy=i===h;
+  return '<div class="rnodo'+(hc?' hecho':'')+(hoy?' hoy abre':'')+(ab?'':' lock')+'" data-i="'+i+'"><div class="rpin">'+(hc?'✓':ab?d.e:'🔒')+'</div><div class="rdc"><div style="display:flex;justify-content:space-between;gap:8px"><h3>Día '+(i+1)+'</h3>'+(hoy&&!hc?'<span class="rtag">hoy</span>':'')+(hc?'<span class="rtag" style="background:#6fdcb0">hecho</span>':'')+'</div><div class="f">'+d.n+(ab?'':' · se abre a las 00:00')+'</div><div style="font-weight:500;font-size:15px;margin-top:2px">'+d.e+' '+d.t+'</div><div class="rgancho">'+d.gan+'</div>'+
+  (ab?'<div class="rdet">'+(d.desc?'<div class="eyebrow" style="margin-top:6px">Paso 1 · Bajá esto</div><div class="rdesc">'+d.desc.map(x=>'<a class="b s" href="'+x.u+'" target="_blank" rel="noopener">'+x.n+'</a>').join('')+'</div>':'')+'<div class="eyebrow" style="margin-top:10px">'+(d.desc?'Paso 2 · ':'')+'Copiá y pegá en tu Claude</div><div class="rfrase">'+esc(d.msg)+'</div><button class="b s" style="width:100%;margin-top:8px" data-c="'+i+'">Copiar el mensaje</button>'+(d.reg?'<div class="rreg">🎁 <b>Regalo de este día:</b> «'+d.reg.n+'». Se abre cuando lo terminás.</div>':'')+(hc?'<div class="rreg" style="border-color:#6fdcb0">✅ Lo que hiciste: <b>'+esc(st.prueba[i]||'')+'</b></div><button class="b s" style="width:100%;margin-top:8px" data-h="'+i+'">Desmarcar</button>':'<div class="eyebrow" style="margin-top:12px">Para marcar el día, contanos:</div><input class="rin" id="rp'+i+'" placeholder="'+esc(d.prueba)+'" maxlength="300"><button class="b p" style="width:100%;margin-top:10px" data-h="'+i+'">¡Listo, lo hice! ✅</button>')+'</div>':'')+'</div></div>'}).join("");
+ Q("#rCofres").innerHTML=COFRES.map(c=>{const ab=c.ok(s,st);return '<div class="rcofre '+(ab?'abierto':'cerrado')+'" data-cf="'+c.id+'"><div class="ic">'+(ab?c.ic:'🔒')+'</div><div><b>'+c.n+'</b><span>'+(ab?'Abierto · tocá para ver':'<span class="rreq">'+c.req+'</span>')+'</span></div></div>'}).join("");
+}
+Q("#rCamino").addEventListener("click",e=>{
+ const c=e.target.closest("[data-c]");if(c){copiar(DIAS[+c.dataset.c].msg);return}
+ const hb=e.target.closest("[data-h]");if(hb){const i=+hb.dataset.h,s=S();
+  if(s.has(i)){st.hechos=st.hechos.filter(x=>x!==i)}else{const v=((Q("#rp"+i)||{}).value||"").trim();if(v.length<3){aviso("Escribí lo que hiciste para marcarlo 🤍");return}
+   st.prueba[i]=v;if((i===3||i===4)&&/^https?:/.test(v))st.link=st.link||v;st.hechos.push(i);chispas(e.clientX,e.clientY);aviso("¡Llave conseguida! 🗝️");if(DIAS[i].reg)setTimeout(()=>aviso("🎁 Se abrió «"+DIAS[i].reg.n+"»"),2300)}
+  guardar();pintar();return}
+ const lk=e.target.closest(".rnodo.lock");if(lk){lk.classList.remove("rlock");void lk.offsetWidth;lk.classList.add("rlock");aviso("🔒 Se abre a las 00:00 de ese día");return}
+ const n=e.target.closest(".rnodo");if(n&&!e.target.closest("a,input,button,.rfrase"))n.classList.toggle("abre")});
+const M=Q("#rMod"),MC=Q("#rModC");
+Q("#rCofres").addEventListener("click",e=>{const el=e.target.closest(".rcofre");if(!el)return;const c=COFRES.find(x=>x.id===el.dataset.cf),s=S();
+ if(!c.ok(s,st)){el.animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:250});aviso("🔒 "+c.req);return}
+ let h="";
+ if(c.id==="c4")h='<h3 style="font-size:26px">'+c.ic+' '+c.n+'</h3><p class="muted">Tu link guardado para el reto.</p><input class="rin" id="rLk" placeholder="https://…" value="'+esc(st.link)+'"><button class="b p" style="width:100%;margin-top:10px" id="rGl">Guardar mi link</button>';
+ else if(c.id==="c5")h='<h3 style="font-size:26px">💌 Tu historia</h3><p class="muted">Contame cómo llegaste y qué lograste. Con tu permiso, la comparto. A cambio, se abre el cofre final.</p><textarea class="rin" id="rHs" rows="5" maxlength="1200" placeholder="Antes de este reto yo… ahora…">'+esc(st.hist)+'</textarea><button class="b p" style="width:100%;margin-top:10px" id="rGh">Enviar mi historia</button>';
+ else if(c.id==="c6")h='<div class="rdip"><div class="eyebrow">Diploma</div><h2 style="font-size:34px;margin:8px 0">'+esc((typeof yo!=="undefined"&&yo)||"Tu nombre")+'</h2><p class="muted">Creó su app y su web en 6 días con Claude.</p><div style="font-size:34px">👑</div></div><div class="rfrase" style="text-align:left;max-height:none">'+esc(TXT.c6)+'</div><button class="b s" style="width:100%;margin-top:8px" id="rCop" data-t="c6">Copiar el pedido</button>';
+ else h='<h3 style="font-size:26px">'+c.ic+' '+c.n+'</h3><div class="rfrase" style="text-align:left;max-height:none">'+esc(TXT[c.id])+'</div><button class="b s" style="width:100%;margin-top:8px" id="rCop" data-t="'+c.id+'">Copiar</button>';
+ MC.innerHTML=h+'<button class="b s" style="width:100%;margin-top:10px" id="rCer">Cerrar</button>';M.classList.add("on");chispas(e.clientX,e.clientY)});
+M.addEventListener("click",async e=>{const t=e.target;
+ if(t.id==="rMod"||t.id==="rCer")M.classList.remove("on");
+ if(t.id==="rCop")copiar(TXT[t.dataset.t]);
+ if(t.id==="rGl"){st.link=Q("#rLk").value.trim();guardar();M.classList.remove("on");pintar();aviso("¡Guardado! 📸")}
+ if(t.id==="rGh"){const v=Q("#rHs").value.trim();if(v.length<10){aviso("Contame un poquito más 🤍");return}
+  st.hist=v;guardar();M.classList.remove("on");pintar();aviso("¡Gracias! 💌 Se abrió el cofre final");
+  try{const em=(typeof miMail!=="undefined"&&miMail)||"";fetch(PEND_U,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({n:(typeof yo!=="undefined"&&yo)||"Alumna",e:em,q:"[TESTIMONIO DEL RETO] "+v})})}catch(x){}}});
+pintar();
+})();
+
 </script>
 </body>
 </html>
