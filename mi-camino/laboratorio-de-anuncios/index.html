@@ -73,7 +73,7 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:20px 0 50px}
 <nav><div class="w" id="nv"><a href="#criterio" class="on">El criterio</a><a href="#galeria">Los 12 anuncios</a><a href="#guia">Qué estilo para qué idea</a><a href="#herr">Qué se usó</a><a href="#pedido">Tu pedido</a><a href="#control">Controles</a><a href="#cierre">Cierre</a></div></nav>
 
 <main class="w">
-<div class="ojo rv"><b>Ojo:</b> <b>Tazarina</b> es un producto inventado para esta demostración: una guía digital de 24 recetas para hacer café en casa. No existe, no se vende y no es de nadie del grupo. Sirve para ver los estilos sin mezclarlos con un producto real. Los videos de ejemplo tienen voz: tocá el play y subí el volumen.</div>
+<div class="ojo rv"><b>Ojo:</b> <b>Tazarina</b> es un producto inventado para esta demostración: una guía digital de 24 recetas para hacer café en casa. No existe, no se vende y no es de nadie del grupo. Sirve para ver los estilos sin mezclarlos con un producto real. </div>
 
 <section id="criterio"><div class="k">El criterio</div><h2>Primero la idea, después el método</h2>
 <p class="lead rv">Si todas las piezas de una tanda tienen el mismo formato, el mismo ritmo y el mismo ángulo, no estás probando nada: estás pagando doce veces por el mismo anuncio. El error más común es elegir el estilo por costumbre. Se elige al revés: primero qué querés decir, después la forma que mejor lo cuenta.</p>
@@ -104,24 +104,24 @@ footer{text-align:center;color:var(--mu);font-size:12px;padding:20px 0 50px}
 </tbody></table></div></section>
 
 <section id="herr"><div class="k">Lo que se usó de verdad</div><h2>Sin costo de video, no sin herramientas</h2>
-<p class="lead rv">«Gratis» acá quiere decir que no se pagó ningún generador de video: todo el movimiento sale de código. Pero sí se usaron otras herramientas, y vos no necesitás ninguna para empezar: <b>los ángulos, los estilos y los guiones los hace tu Claude en el chat</b>. Las herramientas de abajo son para producir el video terminado.</p>
+<p class="lead rv">«Gratis» acá quiere decir que no se pagó ningún generador de video: todo el movimiento sale de código que corre en un servidor. Pero sí se usaron estas herramientas:</p>
 <div class="her">
-<div class="card rv"><span class="pill">Lo tenés</span><h3>Claude</h3><p>Escribe el código de cada animación, arma el guion y revisa la hoja de cuadros.</p></div>
-<div class="card rv"><span class="pill">Opcional · de pago</span><h3>Voz con IA</h3><p>Se usó ElevenLabs para 8 voces distintas (2.708 caracteres en total, una parte chica de un plan mensual). Si no querés pagar voz, elegí estilos sin voz: 01 y 12.</p></div>
-<div class="card rv"><span class="pill">Opcional · cuota de plan</span><h3>Fotos con IA</h3><p>8 fotos con ChatGPT para los dos estilos que las necesitan (02 y 03). Los otros 10 no usan ninguna imagen generada.</p></div>
-<div class="card rv"><span class="pill">Opcional · técnico</span><h3>Un servidor para el render</h3><p>Donde corre la animación. Sin placa de video, tardó entre menos de un minuto y 28 minutos por pieza. Preguntale a tu Claude qué opción te conviene y cuánto cuesta <b>antes</b> de empezar.</p></div>
+<div class="card rv"><h3>Claude</h3><p>Escribe el código de cada animación, arma el guion y revisa la hoja de cuadros.</p></div>
+<div class="card rv"><h3>ElevenLabs (plan)</h3><p>Las 8 voces. En total se enviaron 2.708 caracteres de texto, una parte chica de un plan mensual.</p></div>
+<div class="card rv"><h3>ChatGPT (cuota del plan)</h3><p>8 fotos para los dos estilos que las necesitan (02 y 03). Los otros 10 no usan ninguna imagen generada.</p></div>
+<div class="card rv"><h3>Un servidor (VPS)</h3><p>Donde corre el render. Sin placa de video: entre menos de un minuto y 28 minutos por pieza, medidos con el servidor compartido, así que no son velocidades limpias.</p></div>
 </div>
-<div class="ojo rv">La tapa y las páginas del producto se armaron en HTML: no las dibuja una IA, así se ven derechas y con los datos legibles. La música de los 12 está compuesta por código: no hay samples ni temas de otros. Casi todas las herramientas de animación son de código abierto; antes de usar una, leé su licencia.</div></section>
+<div class="ojo rv">La tapa y las páginas del producto se armaron en HTML: no las dibuja una IA, así se ven derechas y con los datos legibles. La música de los 12 está compuesta y sintetizada por código. No hay samples ni temas de otros. Casi todas las herramientas de animación son de código abierto (MIT, Apache o AGPL). GSAP, que usa la 03, tiene licencia propia. Antes de usar una, leé su licencia: algunas guías de estilo permiten hacer videos, incluso comerciales, pero no pasarle la guía a otros.</div></section>
 
 <section id="pedido"><div class="k">Para tu Claude</div><h2>El pedido para copiar</h2>
-<p class="lead rv">Pegalo en tu Claude con tu producto. Pide primero las ideas y recién después el método, para no caer siempre en el mismo formato. Los puntos 1 a 3 los resuelve en el chat, sin costo.</p>
+<p class="lead rv">Pegalo en Claude Code con tu producto. Pide primero las ideas y recién después el método, para no caer siempre en el mismo formato.</p>
 <div class="ped rv" id="ped"></div>
 <button class="btn" id="cop">📋 Copiar el pedido</button></section>
 
 <section id="control"><div class="k">Antes de cargar</div><h2>Lo que se revisó en cada video</h2>
 <div class="ck rv"><span>🎞️</span><div><b>Hoja de cuadros.</b> Cada pieza se miró entera, con un detector que compara cada cuadro con sus vecinos para encontrar cuadros sueltos, textos pisados y objetos que aparecen en el aire.</div></div>
 <div class="ck rv"><span>👂</span><div><b>Lo que se ve coincide con lo que dice la voz.</b> Si dice «14 gramos», la balanza marca 14 recién cuando el último grano quedó quieto.</div></div>
-<div class="ck rv"><span>🔊</span><div><b>Volumen medido</b> (entre -14 y -16,5 LUFS), música bien por debajo de la voz y efectos sin «pop» ni campanitas.</div></div>
+<div class="ck rv"><span>🔊</span><div><b>Volumen medido</b> (entre -14 y -16,5 LUFS), música entre 10 y 16 dB por debajo de la voz, y efectos sin «pop» ni campanitas.</div></div>
 <div class="ck rv"><span>📚</span><div><b>Los datos contra la fuente.</b> Lo que no tenía fuente se sacó, aunque sonara bien.</div></div>
 <div class="ck rv"><span>🕵️</span><div><b>Una auditoría hecha por otro agente.</b> Varios volvieron a producción y se rehicieron antes de quedar aprobados.</div></div></section>
 
@@ -154,15 +154,15 @@ const PEDIDO=`Quiero una tanda de anuncios en video 9:16 para mi producto: [PROD
 
 2. Método. Para cada ángulo, compará al menos tres estilos y elegí el que mejor lo cuenta: titular a pantalla completa, foto con profundidad 2.5D, pantalla dividida, demo con reloj, plano técnico, clase animada, física 3D, mapa de recorrido, historieta, juego con cuenta regresiva, libro desplegable, cine mudo u otro. Decime por qué elegiste ese. El costo no decide.
 
-3. Variedad. Antes de producir, revisá la tanda entera: ningún par de piezas puede compartir estilo y ángulo. Paleta, letra y ritmo propios en cada una.
+3. Variedad. Antes de producir, revisá la tanda entera: ningún par de piezas puede compartir estilo y ángulo. Paleta, letra, ritmo y voz propios en cada una.
 
-4. Producción. Movimiento hecho por código (sin generadores pagos de video). El producto se arma en HTML, derecho y legible. Música sintetizada o libre. 15 a 25 s, textos en zona segura. Si usás una guía de estilo o una plantilla de otro, leé su licencia y tomá la técnica, no sus textos, personajes, imágenes ni música.
+4. Producción. Movimiento hecho por código (sin generadores pagos de video). El producto se arma en HTML, derecho y legible. Música sintetizada o libre. Una voz distinta por pieza, con el acento del país. 15 a 25 s, textos en zona segura, -14 a -16 LUFS. Si usás una guía de estilo o una plantilla de otro, leé su licencia y tomá la técnica, no sus textos, personajes, imágenes ni música.
 
-5. Datos. Usá solo lo que dice mi producto. Nada de testimonios ni resultados inventados, ni precio en el anuncio.
+5. Datos. Usá solo lo que dice mi producto. Nada de testimonios ni resultados inventados, ni precio en el anuncio, ni rótulos de IA.
 
-6. Control. Antes de mostrármelas: revisá cada pieza cuadro a cuadro y comparala con el guion. Lo flojo se rehace o queda afuera.
+6. Control. Antes de mostrármelas: hoja de cuadros de cada pieza mirada entera, transcripción del audio comparada con el guion, y que la revise otro agente distinto del que la hizo. Lo flojo se rehace o queda afuera.
 
-Antes de producir, decime qué herramientas y cuentas necesito (voz, imágenes, servidor) y qué cuesta cada una. No gastes nada sin mi OK.
+Antes de producir, decime qué herramientas y cuentas necesito (voz, imágenes, servidor) y qué cuesta cada una.
 
 Empezá por el punto 1 y esperá mi OK antes de producir.`;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
