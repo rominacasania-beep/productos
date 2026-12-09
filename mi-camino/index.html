@@ -881,7 +881,7 @@ Ahorrá mis tokens: cambios puntuales, no rehagas todo.`},
   msg:`Quiero ver si me conviene abrir una tienda en Impultienda para vender algo relacionado con mi app. Explicame en simple qué es y qué necesito. Si me conviene, guiame de a un paso por vez para abrirla con mi código ROMIMANIFIESTA (45 días gratis + 50 % de descuento) y entrar desde https://impultienda.ar/register?ref=94926BCB . Si no me conviene todavía, decímelo con honestidad y qué haría en su lugar.`},
  {f:"2026-12-14",n:"Lun 14",e:"🏁",t:"Revisá qué falta",gan:"⏱ Aprox. 20 minutos · Un mapa de lo que falta, con 3 prioridades",
   prueba:"Las 3 prioridades que te dio Claude",
-  reg:{n:"Laboratorio de anuncios en video + 10 apps",d:"12 estilos de anuncio en video con su pedido para tu Claude. Se abre cuando terminás los 6 días y nos contás cómo te fue (video, mensaje o en el grupo)."},
+  reg:{n:"Laboratorio de anuncios en video",d:"12 estilos de anuncio en video, cada uno con su pedido para tu Claude. Se abre cuando terminás los 6 días y nos mandás tu video o mensaje (con captura)."},
   msg:`Hagamos el cierre del reto. Armame una tabla simple con lo que ya está hecho (app, web, publicación, tienda) y lo que falta. Revisá mi app y mi web contra mi guía: celular, textos, errores, que se vean de la misma marca. Decime las 3 prioridades para llegar bien a la clase del martes 15/12, en orden, y qué pedido exacto hago para cada una.`}
 ];
 const COFRES=[
@@ -890,7 +890,7 @@ const COFRES=[
  {id:"c3",ic:"📲",n:"Mi app en el celu",req:"Terminá el día 4",ok:s=>s.has(3)},
  {id:"c4",ic:"📸",n:"Mi link guardado",req:"Pegá el link de tu app o tu web (día 4)",ok:(s,st)=>!!st.link},
  {id:"c5",ic:"💌",n:"Tu historia",req:"Terminá 5 días y pegá tu link: contá tu resultado",ok:(s,st)=>s.size>=5&&!!st.link},
- {id:"c6",ic:"👑",n:"Cofre final: laboratorio de anuncios + 10 apps + diploma",req:"Terminá los 6 días, mandá tu video o mensaje y subí la captura",ok:(s,st)=>s.size>=6&&!!st.cap}
+ {id:"c6",ic:"👑",n:"Cofre final: laboratorio de anuncios en video + diploma",req:"Terminá los 6 días, mandá tu video o mensaje y subí la captura",ok:(s,st)=>s.size>=6&&!!st.cap}
 ];
 const TXT={
  c1:`10 POTENCIADORES: copiá uno por vez y pegalo en tu Claude junto con tu app. Después de cada uno, probá y pedí ajustes.
