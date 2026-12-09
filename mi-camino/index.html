@@ -229,7 +229,7 @@ html{scroll-behavior:smooth}
     </div>
     <div id="nHola" hidden>
       <div class="saludo" id="nSaludo"></div>
-      <p class="muted" style="margin:10px 0 0">Este es tu espacio. Hoy a las 20 h creás tu app 🤍</p>
+      <p class="muted" style="margin:10px 0 0">Este es tu espacio. Tu reto de 6 días empezó hoy 🤍</p>
       <button class="cambiar" id="nCambiar">cambiar mi nombre</button>
     </div>
   </div>
@@ -238,8 +238,9 @@ html{scroll-behavior:smooth}
     <div class="barra"><i id="xpBarra"></i></div>
     <div class="muted" style="font-size:12px;margin-top:6px">Cada cosa que tocás y hacés te sube de nivel.</div>
   </div>
-  <nav class="nav" aria-label="Secciones"><a href="#hoy">🎥 Hoy</a><a class="caja" href="#pack">🔒 Algo más</a><a href="#misRegalos">🎁 Regalos</a><a href="#idea">💡 Mi idea</a><a href="#tienda">🛒 Tienda</a><a href="#camino">🌱 Misiones</a></nav>
+  <nav class="nav" aria-label="Secciones"><a class="caja" href="#pack">🔒 Algo más</a><a href="#misRegalos">🎁 Regalos</a><a href="#idea">💡 Mi idea</a><a href="#tienda">🛒 Tienda</a></nav>
 
+  <div hidden><!--clase 1 ya pasó-->
   <div class="card cuenta sec" id="hoy">
     <div class="eyebrow">Faltan para el taller intensivo</div>
     <div class="ring">
@@ -252,6 +253,8 @@ html{scroll-behavior:smooth}
     <p class="muted" style="font-size:12px;margin:8px 0 0">Tu calendario te avisa con una notificación antes de que empiece.</p>
   </div>
 
+  </div>
+
   <div class="card avisos">
     <div class="eyebrow">🔔 Sala de avisos</div>
     <div id="avisos"></div>
@@ -259,6 +262,7 @@ html{scroll-behavior:smooth}
     <a class="b p" href="https://chat.whatsapp.com/L9cO5yG1E147sLXuD3cN7n?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener" style="display:flex;margin-top:10px">💬 Entrar al grupo de WhatsApp</a>
   </div>
 
+  <div hidden>
   <div class="card regalos chk" id="lista">
     <div class="eyebrow">✅ Antes de las 20 h</div>
     <label><input type="checkbox"><span>Compu cargada (la clase se hace desde la compu)</span></label>
@@ -266,6 +270,8 @@ html{scroll-behavior:smooth}
     <label><input type="checkbox"><span>Una carpeta «Mi negocio» en Documentos</span></label>
     <label><input type="checkbox"><span>El Zoom instalado (el link está arriba)</span></label>
     <label><input type="checkbox"><span>Tu idea anotada (armala más abajo 💡)</span></label>
+  </div>
+
   </div>
 
   <div class="card clase2">
@@ -377,6 +383,7 @@ html{scroll-behavior:smooth}
     <button class="b p" id="pqEnviar" style="width:100%">Enviar mi pregunta</button>
   </div>
 
+  <div hidden>
   <div class="stats">
     <div class="card stat"><b id="sHechas">0</b><small>misiones hechas</small></div>
     <div class="card stat"><b><span class="fuego" aria-hidden="true">🔥</span><span id="sRacha">0</span></b><small>días seguidos</small></div>
@@ -387,6 +394,7 @@ html{scroll-behavior:smooth}
   <p class="muted" style="margin:6px 0 0">Estas misiones son para que llegues preparada: con las herramientas listas, Claude conociéndote y tus temas investigados. Qué vas a vender lo decidimos en la clase.</p>
   <p class="muted" style="margin:4px 0 0" id="planTxt"></p>
   <div id="plan"></div>
+  </div>
 
   <div class="card final">
     <div style="font-size:34px" aria-hidden="true">🎁</div>
@@ -527,7 +535,7 @@ const CLASE="2026-12-08";
 const ROMI=new URLSearchParams(location.search).has("romi8");if(ROMI)$("#modoRomi").hidden=false;
 // Puerta: entra solo con el mail de la compra (lo confirma el worker). Queda guardado en el celu.
 const MKEY="taller-mail";let miMail="";try{miMail=localStorage.getItem(MKEY)||""}catch(e){}
-const abrirPuerta=m=>{document.body.classList.remove("cerrada");if(m&&$("#pqE"))$("#pqE").value=m;waPop()};
+const abrirPuerta=m=>{document.body.classList.remove("cerrada");if(m&&$("#pqE")){$("#pqE").value=m;$("#pqE").hidden=true}waPop()};
 function waPop(){let ok=0;try{ok=localStorage.getItem("wa-reto-ok")}catch(e){}
  if(ok||new Intl.DateTimeFormat("en-CA",{timeZone:"America/Montevideo"}).format(new Date())>"2026-12-10")return;
  const p=document.getElementById("waPop");p.classList.add("on");
@@ -592,7 +600,7 @@ let GUIA="";fetch("/taller-guia-s8d1/guia-para-tu-claude.md").then(r=>r.ok?r.tex
 $("#regalos").addEventListener("click",e=>{const a=e.target.closest("#pasarClaude");if(!a)return;
  if(!GUIA||!navigator.clipboard){a.href="/taller-guia-s8d1/";return}
  navigator.clipboard.writeText(GUIA).then(()=>aviso("¡Copiado! Pegalo en Claude y escribí «Empecemos»")).catch(()=>location.href="/taller-guia-s8d1/")});
-$("#pqEnviar").addEventListener("click",async ev=>{const q=$("#pqQ").value.trim(),e=$("#pqE").value.trim(),n=$("#pqN").value.trim(),err=$("#pqErr");err.textContent="";
+$("#pqEnviar").addEventListener("click",async ev=>{const q=$("#pqQ").value.trim(),e=($("#pqE").value.trim()||miMail),n=($("#pqN").value.trim()||yo),err=$("#pqErr");err.textContent="";
  if(q.length<5){err.textContent="Escribí tu pregunta primero";return}
  if(e&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){err.textContent="Revisá tu mail";return}
  const b=$("#pqEnviar");b.disabled=true;b.textContent="Enviando…";
@@ -669,7 +677,7 @@ function saludar(fiesta){
  if(!yo)return;
  const h=$("#nSaludo");h.textContent="";h.setAttribute("aria-label","Hola, "+yo);
  let i=0;("¡Hola, "+yo+"!").split(" ").forEach((p,j)=>{if(j)h.append(" ");const w=document.createElement("span");w.style.whiteSpace="nowrap";for(const c of p){const l=document.createElement("span");l.className="l g";l.textContent=c;l.style.animationDelay=(i++*.05)+"s";w.append(l)}h.append(w)});
- if($("#pqN")&&!$("#pqN").value)$("#pqN").value=yo;
+ if($("#pqN")&&!$("#pqN").value&&yo){$("#pqN").value=yo;$("#pqN").hidden=true}
  if(fiesta){const r=$("#nombre").getBoundingClientRect();[0,250,500].forEach((t,k)=>setTimeout(()=>{chispas(innerWidth*[.5,.2,.8][k],r.top+60);destello(innerWidth*[.5,.8,.2][k],r.top+90,14)},t));vibra(60)}}
 $("#nOk").addEventListener("click",()=>{const v=$("#nIn").value.trim();if(!v){$("#nIn").focus();aviso("Escribí tu nombre 🤍");return}yo=v.charAt(0).toUpperCase()+v.slice(1);pon("taller-nombre",yo);$("#nIn").blur();saludar(true);sumo("nombre")});
 $("#nIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("#nOk").click()});
