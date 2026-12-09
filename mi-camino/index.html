@@ -232,6 +232,11 @@ html{scroll-behavior:smooth}
 .rcand .ic{font-size:30px;display:inline-block;animation:rflota 3s ease-in-out infinite}
 .rlock{animation:rtiembla .4s}@keyframes rtiembla{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
 .fila{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.app>[data-tab]:not(.on){display:none!important}
+.nav a{cursor:pointer}.nav a.on{background:var(--grad);color:#120a1c;border-color:transparent;font-weight:600}
+.pasos{display:grid;gap:10px;margin-top:12px}.pasos div{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px}
+.pasos i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-content:center;font-style:normal;background:var(--grad);color:#120a1c;font-weight:700}
+.rreg2{background:#e6c06a!important}
 </style>
 </head>
 <body class="cerrada">
@@ -273,12 +278,22 @@ html{scroll-behavior:smooth}
       <button class="cambiar" id="nCambiar">cambiar mi nombre</button>
     </div>
   </div>
+  <div class="card" id="como" style="padding:18px;margin-top:14px">
+    <div class="eyebrow">Cómo funciona</div>
+    <h3 style="font-size:26px;margin:6px 0 0">3 pasos y listo</h3>
+    <div class="pasos">
+      <div><i>1</i><span><b>Cada día</b> se abre una tarea nueva en la pestaña <b>🎯 Reto</b> (también te llega por WhatsApp).</span></div>
+      <div><i>2</i><span><b>Copiás el mensaje</b>, lo pegás en tu Claude y hacés la tarea.</span></div>
+      <div><i>3</i><span><b>Escribís qué hiciste</b> y ganás una llave 🗝️ y regalitos 🎁.</span></div>
+    </div>
+    <button class="b p" style="width:100%;margin-top:14px" data-ir="reto">🎯 Ir a mi reto</button>
+  </div>
   <div class="card brillo" hidden>
     <div class="fila"><span>✨ Tu brillo: <b id="xpNivel">Semilla</b></span><b id="xpNum">0%</b></div>
     <div class="barra"><i id="xpBarra"></i></div>
     <div class="muted" style="font-size:12px;margin-top:6px">Cada cosa que tocás y hacés te sube de nivel.</div>
   </div>
-  <nav class="nav" aria-label="Secciones"><a href="#reto">🎯 Reto</a><a href="#clase">🎥 Clase</a><a href="#skills">🧩 Skills</a><a class="caja" href="#pack">🔒 Algo más</a><a href="#misRegalos">🎁 Bonos</a><a href="#idea">💡 Mi idea</a><a href="#tienda">🛒 Tienda</a></nav>
+  <nav class="nav" aria-label="Secciones" id="tabs"><a data-t="inicio">🏠 Inicio</a><a data-t="reto">🎯 Reto</a><a data-t="clase">🎥 Clase</a><a data-t="skills">🧩 Skills</a><a data-t="bonos">🎁 Bonos</a></nav>
 
 
   <div id="reto" class="rsec sec">
@@ -474,7 +489,7 @@ html{scroll-behavior:smooth}
   <div id="plan"></div>
   </div>
 
-  <div class="card" style="padding:18px"><div class="eyebrow">🔒 Todavía no lo tenés</div>
+  <div class="card" id="candado" style="padding:18px"><div class="eyebrow">🔒 Todavía no lo tenés</div>
     <div class="rcand"><div style="display:flex;gap:12px;align-items:center"><span class="ic">🚀</span><div><b>🔒 De 0 a 100 completo</b><div class="muted" style="font-size:12px">El pack de 3: el camino entero, día por día, de la idea a las ventas.</div></div></div>
     <a class="b p" style="width:100%;margin-top:10px" href="https://productos.romimanfiesta.com/de-0-a-100-completo/" target="_blank" rel="noopener">🔓 Quiero desbloquearlo</a></div></div>
 
@@ -855,6 +870,16 @@ const TXT={
 • iPhone: abrí el link en Safari → botón compartir → «Agregar a inicio».
 • Android: abrí el link en Chrome → tres puntos → «Agregar a la pantalla principal».
 Mandales este mismo paso a tus clientas junto con tu link.`,
+ c5a:`Frases para presentar tu app (copialas y cambiá lo que va entre corchetes):
+• «Hace una semana no tenía [tu app]. Hoy la tengo, la hice yo con Claude.»
+• «Creé [nombre de tu app] para [para quién]: te ayuda a [qué logra].»
+• «Si yo pude armar mi app y mi web en 6 días, vos también.»
+• «Entrá a probarla y contame qué te pareció: [tu link].»
+• «Mi app es [tema]. Está pensada para que [resultado], paso a paso.»`,
+ c5b:`COFRE ESTRELLA · 7 historias para lanzar tu app
+Pegale esto a tu Claude:
+«Armame 7 historias de Instagram para lanzar mi app [nombre]. 1) Mi cara: por qué la hice. 2) Para quién es. 3) Un video mostrando la app. 4) Un resultado o paso que ya podés hacer. 5) Pregunta o encuesta. 6) Cómo entrar (link). 7) Recordatorio. Para cada una: qué muestro, qué digo y el texto en pantalla. Voz cálida y simple, sin promesas exageradas.»
+Y mandame tu video: si me das tu OK, te comparto en mi cuenta 🤍`,
  c6:`Pegale esto a tu Claude:
 «Con mi ficha y mi app, dame 10 ideas de apps interactivas para mi tema. Para cada una: nombre, qué hace en una línea y el pedido listo para pegar que empieza con “Quiero que me ayudes a crear una app sumamente interactiva sobre…”.»`
 };
@@ -873,7 +898,7 @@ function pintar(){
  const d=DIAS[Math.max(0,Math.min(h,5))];
  Q("#rHoy").innerHTML=h<0?'<div class="eyebrow">Empieza el 9 de diciembre</div><h3 style="font-size:26px;margin-top:6px">Preparate 🤍</h3>':h>5?'<div class="eyebrow">El reto terminó</div><h3 style="font-size:26px;margin-top:6px">Te esperan los cofres</h3><p class="muted">Repasá lo que te falta en el camino.</p>':'<div class="eyebrow">Hoy · '+d.n+'</div><h3 style="font-size:28px;margin:6px 0 0">'+d.e+' '+d.t+'</h3><div class="rgancho">'+d.gan+'</div><a class="b p" style="width:100%;margin-top:12px" href="#rCamino">Ir a mi tarea de hoy</a>';
  Q("#rCamino").innerHTML=DIAS.map((d,i)=>{const ab=i<=h,hc=s.has(i),hoy=i===h;
-  return '<div class="rnodo'+(hc?' hecho':'')+(hoy?' hoy abre':'')+(ab?'':' lock')+'" data-i="'+i+'"><div class="rpin">'+(hc?'✓':ab?d.e:'🔒')+'</div><div class="rdc"><div style="display:flex;justify-content:space-between;gap:8px"><h3>Día '+(i+1)+'</h3>'+(hoy&&!hc?'<span class="rtag">hoy</span>':'')+(hc?'<span class="rtag" style="background:#6fdcb0">hecho</span>':'')+'</div><div class="f">'+d.n+(ab?'':' · se abre a las 00:00')+'</div><div style="font-weight:500;font-size:15px;margin-top:2px">'+d.e+' '+d.t+'</div><div class="rgancho">'+d.gan+'</div>'+
+  return '<div class="rnodo'+(hc?' hecho':'')+(hoy?' hoy abre':'')+(ab?'':' lock')+'" data-i="'+i+'"><div class="rpin">'+(hc?'✓':ab?d.e:'🔒')+'</div><div class="rdc"><div style="display:flex;justify-content:space-between;gap:8px"><h3>Día '+(i+1)+'</h3>'+(hoy&&!hc?'<span class="rtag">hoy</span>':'')+(hc?'<span class="rtag" style="background:#6fdcb0">hecho</span>':'')+(!hc&&(d.reg||d.desc)?'<span class="rtag rreg2">🎁</span>':'')+'</div><div class="f">'+d.n+(ab?'':' · se abre a las 00:00')+'</div><div style="font-weight:500;font-size:15px;margin-top:2px">'+d.e+' '+d.t+'</div><div class="rgancho">'+d.gan+'</div>'+(d.reg?'<div style="font-size:12px;margin-top:6px;color:#e6c06a">🎁 Regalito: '+d.reg.n+'</div>':d.desc?'<div style="font-size:12px;margin-top:6px;color:#e6c06a">🎁 Regalito: instalador + skills + guía</div>':'')+
   (ab?'<div class="rdet">'+(d.desc?'<div class="eyebrow" style="margin-top:6px">Paso 1 · Bajá esto</div><div class="rdesc">'+d.desc.map(x=>'<a class="b s" href="'+x.u+'" target="_blank" rel="noopener">'+x.n+'</a>').join('')+'</div>':'')+'<div class="eyebrow" style="margin-top:10px">'+(d.desc?'Paso 2 · ':'')+'Copiá y pegá en tu Claude</div><div class="rfrase">'+esc(d.msg)+'</div><button class="b s" style="width:100%;margin-top:8px" data-c="'+i+'">Copiar el mensaje</button>'+(d.reg?'<div class="rreg">🎁 <b>Regalo de este día:</b> «'+d.reg.n+'». Se abre cuando lo terminás.</div>':'')+(hc?'<div class="rreg" style="border-color:#6fdcb0">✅ Lo que hiciste: <b>'+esc(st.prueba[i]||'')+'</b></div><button class="b s" style="width:100%;margin-top:8px" data-h="'+i+'">Desmarcar</button>':'<div class="eyebrow" style="margin-top:12px">Para marcar el día, contanos:</div><input class="rin" id="rp'+i+'" placeholder="'+esc(d.prueba)+'" maxlength="300"><button class="b p" style="width:100%;margin-top:10px" data-h="'+i+'">¡Listo, lo hice! ✅</button>')+'</div>':'')+'</div></div>'}).join("");
  Q("#rCofres").innerHTML=COFRES.map(c=>{const ab=c.ok(s,st);return '<div class="rcofre '+(ab?'abierto':'cerrado')+'" data-cf="'+c.id+'"><div class="ic">'+(ab?c.ic:'🔒')+'</div><div><b>'+c.n+'</b><span>'+(ab?'Abierto · tocá para ver':'<span class="rreq">'+c.req+'</span>')+'</span></div></div>'}).join("");
 }
@@ -890,7 +915,7 @@ Q("#rCofres").addEventListener("click",e=>{const el=e.target.closest(".rcofre");
  if(!c.ok(s,st)){el.animate([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:250});aviso("🔒 "+c.req);return}
  let h="";
  if(c.id==="c4")h='<h3 style="font-size:26px">'+c.ic+' '+c.n+'</h3><p class="muted">Tu link guardado para el reto.</p><input class="rin" id="rLk" placeholder="https://…" value="'+esc(st.link)+'"><button class="b p" style="width:100%;margin-top:10px" id="rGl">Guardar mi link</button>';
- else if(c.id==="c5")h='<h3 style="font-size:26px">💌 Tu historia</h3><p class="muted">Contame cómo llegaste y qué lograste. Con tu permiso, la comparto. A cambio, se abre el cofre final.</p><textarea class="rin" id="rHs" rows="5" maxlength="1200" placeholder="Antes de este reto yo… ahora…">'+esc(st.hist)+'</textarea><button class="b p" style="width:100%;margin-top:10px" id="rGh">Enviar mi historia</button>';
+ else if(c.id==="c5")h='<h3 style="font-size:26px">💌 Tu historia</h3><p class="muted">Contame cómo llegaste y qué lograste. Con tu permiso, la comparto. </p><div class="rreg" style="text-align:left">✍️ <b>Si lo escribís</b>: «Frases para lanzar tu app» (regalito).<br>🎬 <b>Si además mandás un video</b> contando cómo te sentiste y mostrando tu app: «Cofre estrella» (7 historias listas para lanzar tu app) + que te comparta en mi cuenta (con tu OK).</div><textarea class="rin" id="rHs" rows="4" maxlength="1200" placeholder="Antes de este reto yo… ahora…">'+esc(st.hist)+'</textarea><input class="rin" id="rVd" placeholder="🎬 Link de tu video (opcional): Drive, YouTube, Instagram…" value="'+esc(st.vid||"")+'"><button class="b p" style="width:100%;margin-top:10px" id="rGh">Enviar mi historia</button>'+(st.hist?'<div class="rfrase" style="text-align:left;max-height:none">'+esc(TXT.c5a)+'</div>':'')+(st.vid?'<div class="rfrase" style="text-align:left;max-height:none">'+esc(TXT.c5b)+'</div>':'');
  else if(c.id==="c6")h='<div class="rdip"><div class="eyebrow">Diploma</div><h2 style="font-size:34px;margin:8px 0">'+esc((typeof yo!=="undefined"&&yo)||"Tu nombre")+'</h2><p class="muted">Creó su app y su web en 6 días con Claude.</p><div style="font-size:34px">👑</div></div><div class="rfrase" style="text-align:left;max-height:none">'+esc(TXT.c6)+'</div><button class="b s" style="width:100%;margin-top:8px" id="rCop" data-t="c6">Copiar el pedido</button>';
  else h='<h3 style="font-size:26px">'+c.ic+' '+c.n+'</h3><div class="rfrase" style="text-align:left;max-height:none">'+esc(TXT[c.id])+'</div><button class="b s" style="width:100%;margin-top:8px" id="rCop" data-t="'+c.id+'">Copiar</button>';
  MC.innerHTML=h+'<button class="b s" style="width:100%;margin-top:10px" id="rCer">Cerrar</button>';M.classList.add("on");chispas(e.clientX,e.clientY)});
@@ -899,11 +924,24 @@ M.addEventListener("click",async e=>{const t=e.target;
  if(t.id==="rCop")copiar(TXT[t.dataset.t]);
  if(t.id==="rGl"){st.link=Q("#rLk").value.trim();guardar();M.classList.remove("on");pintar();aviso("¡Guardado! 📸")}
  if(t.id==="rGh"){const v=Q("#rHs").value.trim();if(v.length<10){aviso("Contame un poquito más 🤍");return}
-  st.hist=v;guardar();M.classList.remove("on");pintar();aviso("¡Gracias! 💌 Se abrió el cofre final");
-  try{const em=(typeof miMail!=="undefined"&&miMail)||"";fetch(PEND_U,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({n:(typeof yo!=="undefined"&&yo)||"Alumna",e:em,q:"[TESTIMONIO DEL RETO] "+v})})}catch(x){}}});
+  st.hist=v;st.vid=((Q("#rVd")||{}).value||"").trim();guardar();M.classList.remove("on");pintar();aviso(st.vid?"¡Gracias! 🎬 Se abrió el Cofre estrella":"¡Gracias! 💌 Se abrió tu regalito");
+  try{const em=(typeof miMail!=="undefined"&&miMail)||"";fetch(PEND_U,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({n:(typeof yo!=="undefined"&&yo)||"Alumna",e:em,q:"[TESTIMONIO DEL RETO] "+v+(st.vid?" | VIDEO: "+st.vid:"")})})}catch(x){}}});
 pintar();
 })();
 
+</script>
+<script>
+(function(){
+const A=document.querySelector(".app"),T=document.querySelector("#tabs");
+const R=[[".avisos,.clase2,#preguntas,.final,#nombre,#como,.romi,.eyebrow,.hola,p.muted","inicio"],["#reto","reto"],["#clase","clase"],["#skills","skills"],["#misRegalos,#idea,#tienda,#pack,#packTodo,#candado","bonos"]];
+let cur="inicio";
+[...A.children].forEach(el=>{if(el===T)return;for(const[sel,t]of R)if(el.matches(sel)){cur=t;break}
+ el.dataset.tab=cur});
+function ir(t,sc){cur=t;A.querySelectorAll("[data-tab]").forEach(e=>e.classList.toggle("on",e.dataset.tab===t));T.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.dataset.t===t));if(sc!==false)T.scrollIntoView({block:"start"})}
+T.addEventListener("click",e=>{const a=e.target.closest("a[data-t]");if(a)ir(a.dataset.t)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ir]");if(b)ir(b.dataset.ir);const l=e.target.closest('a[href^="#"]');if(l&&l.getAttribute("href").length>1){const t=document.querySelector(l.getAttribute("href"));const x=t&&t.closest("[data-tab]");if(x&&!x.classList.contains("on")){ir(x.dataset.tab,false);setTimeout(()=>t.scrollIntoView(),50)}}});
+ir("inicio",false);
+})();
 </script>
 </body>
 </html>
