@@ -322,17 +322,18 @@ html{scroll-behavior:smooth}
     <div id="vids"></div>
     <script>
     (function(){
-     var V=[["🎥","Clase 1 · parte 1 de 4","clase1-parte0"],["🎥","Clase 1 · parte 2 de 4","clase1-parte1"],["🎥","Clase 1 · parte 3 de 4","clase1-parte2"],["🎥","Clase 1 · parte 4 de 4","clase1-parte3"],["🎁","Bonus A · Meta: campañas 1-1-1 y 1-5-1 (3:35)","bonus-a-meta"],["🎁","Bonus B · Segundo cerebro (2:05)","bonus-b-segundo-cerebro"],["🎁","Bonus C · Post-compra (0:36)","bonus-c-postcompra"]];
+     var V=[["Clase 1 · parte 1 de 4","clase1-parte0","Romi cuenta su historia (del primer diario a más de 100.000 USD), cómo elegir tu idea, mirar lo que ya se vende en la Biblioteca de anuncios y por qué una app con candados entrega tu producto."],["Clase 1 · parte 2 de 4","clase1-parte1","Post-compra para subir el ticket, en qué idioma empezar, cuándo apagar un anuncio y cómo pedirle a Claude que busque y modele un producto que ya se vende."],["Clase 1 · parte 3 de 4","clase1-parte2","Demo en vivo: copiar la estructura de una web, tienda en Impultienda con Claude, dominio, alojar la web en GitHub, garantía y estrategia de Meta."],["Clase 1 · parte 4 de 4","clase1-parte3","Texto del anuncio, tutoriales de Impultienda y métodos de pago, ideas para llevarlo más lejos, preguntas y el grupo de WhatsApp."]];
      var m="";try{m=localStorage.getItem("taller-mail")||""}catch(e){}
      var box=document.getElementById("vids");
      V.forEach(function(v){
-      var d=document.createElement("div");d.style.cssText="margin-top:8px";
-      var b=document.createElement("button");b.className="b p";b.style.cssText="width:100%;text-align:left";b.textContent=v[0]+" "+v[1];
-      d.appendChild(b);
+      var d=document.createElement("div");d.style.cssText="margin-top:10px";
+      var b=document.createElement("button");b.className="b p";b.style.cssText="width:100%;text-align:left";b.textContent="🎥 "+v[0];
+      var p=document.createElement("p");p.className="muted";p.style.cssText="margin:6px 2px 0;font-size:13px";p.textContent=v[2];
+      d.appendChild(b);d.appendChild(p);
       b.onclick=function(){
        if(d.querySelector("video")){return}
        var x=document.createElement("video");x.controls=true;x.playsInline=true;x.preload="metadata";x.style.cssText="width:100%;margin-top:8px;border-radius:12px;background:#000";
-       x.src="https://cumple-romi.diario21.workers.dev/v/taller/"+v[2]+".mp4?e="+encodeURIComponent(m);
+       x.src="https://cumple-romi.diario21.workers.dev/v/taller/"+v[1]+".mp4?e="+encodeURIComponent(m);
        x.onerror=function(){x.replaceWith(Object.assign(document.createElement("p"),{className:"muted",textContent:"No se pudo abrir. Entrá de nuevo con el mail de tu compra."}))};
        d.appendChild(x);x.play().catch(function(){});
       };
@@ -340,7 +341,7 @@ html{scroll-behavior:smooth}
      });
     })();
     </script>
-    <span class="b s" style="width:100%;margin-top:8px;opacity:.6">📑 Presentación · se suma hoy</span>
+    <a class="b s" style="width:100%;margin-top:12px;display:block;text-align:center;text-decoration:none" href="presentacion/" target="_blank" rel="noopener">📑 Presentación de la clase</a>
   </div>
 
   <div class="card sec" id="skills" style="padding:18px;margin-top:14px">
@@ -553,7 +554,7 @@ const REGALOS=[
  ["📘","«Tu producto de cero»","Skill para Claude: de tu idea al PDF terminado","https://productos.romimanfiesta.com/taller-producto-de-cero-q7k2/",CLASE_HORA,"Se abre en la clase"],
  ["🛍️","Estructura de página de venta","Skill para Claude: tu página publicada con un enlace","https://productos.romimanfiesta.com/taller-pagina-de-venta-r9t3/",CLASE_HORA,"Se abre en la clase"],
  ["✨","«Tu app paso a paso»","Skill para Claude: tu clienta entra con su mail y ve lo que compró","https://productos.romimanfiesta.com/taller-app-paso-a-paso-w2n6/",CLASE_HORA,"Se abre en la clase"],
- ["🧠","Resumen completo de la clase","Mañana te paso el enlace: lo descargás y se lo pasás a tu Claude.","","2026-12-10T00:00:00-03:00","Se desbloquea mañana 🔒"],
+ ["🧠","Resumen completo de la clase","Descargalo y pasáselo a tu Claude: te arma un artefact de toda la clase.","https://productos.romimanfiesta.com/mi-camino/resumen-clase-1.md","2026-12-08T00:00:00-03:00","Disponible"],
  ["💬","Preguntas y respuestas en vivo","Clase 2, martes 15/12","#preguntas","",""]
 ];
 const ZOOM="";      /* ej: "https://zoom.us/j/..." */
