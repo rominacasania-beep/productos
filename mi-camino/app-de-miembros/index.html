@@ -1,0 +1,235 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>La app de tus compradoras · Guía + skill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bo:#6e1e2e;--bo2:#8d2a3f;--ro:#ebc9c9;--ro2:#f6dcdc;--cr:#f6efe6;--tx:#3a1a22;--mu:#7a5a60}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cr);color:var(--tx);font:300 16px/1.6 Poppins,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Playfair Display",serif;margin:0;line-height:1.1}
+.w{max-width:880px;margin:0 auto;padding:0 18px}
+.hero{background:linear-gradient(160deg,var(--bo),#4a1220);color:var(--cr);padding:42px 0 56px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(235,201,201,.28),transparent 65%);animation:flota 9s ease-in-out infinite}
+.hero:before{width:380px;height:380px;right:-90px;top:-80px}.hero:after{width:260px;height:260px;left:-70px;bottom:-90px;animation-delay:-4s}
+@keyframes flota{50%{transform:translate(-22px,24px) scale(1.08)}}
+.eb{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ro);font-weight:500}
+.hero h1{font-size:clamp(34px,7vw,56px);margin:10px 0 12px;font-weight:800}.hero h1 em{color:var(--ro);font-weight:600}
+.hero p{max-width:560px;color:#f0dede;margin:0 0 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{background:rgba(235,201,201,.16);border:1px solid rgba(235,201,201,.35);padding:5px 12px;border-radius:99px;font-size:13px}
+.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;position:relative;z-index:1}
+@media(max-width:720px){.hg{grid-template-columns:1fr}}
+.cel{width:250px;margin:0 auto;background:#1c0a10;border-radius:34px;padding:9px;box-shadow:0 24px 60px rgba(0,0,0,.45);transform:rotate(2deg)}
+.pant{background:var(--cr);border-radius:26px;height:430px;overflow:hidden;position:relative;color:var(--tx)}
+.sc{position:absolute;inset:0;padding:26px 16px 16px;opacity:0;transform:translateX(30px);transition:.45s;pointer-events:none;overflow:auto}
+.sc.on{opacity:1;transform:none;pointer-events:auto}
+.sc h4{font:700 21px "Playfair Display",serif;margin:6px 0 4px;color:var(--bo)}
+.sc small{color:var(--mu);font-size:12px}
+.ms{display:flex;gap:8px;align-items:center;font-weight:500;font-size:12px;color:var(--bo)}.ms i{width:24px;height:24px;border-radius:50%;background:var(--bo);color:var(--cr);display:grid;place-items:center;font-style:normal;font-size:10px}
+.inp{width:100%;margin-top:12px;padding:10px;border:1.5px solid var(--ro);border-radius:12px;background:#fff;font:400 13px Poppins;color:var(--tx)}
+.bt{display:block;width:100%;margin-top:10px;padding:11px;border:0;border-radius:99px;background:var(--bo);color:var(--cr);font:500 13px Poppins;cursor:pointer;transition:.2s}.bt:hover{transform:scale(1.03);background:var(--bo2)}
+.it{background:#fff;border:1px solid var(--ro);border-radius:14px;padding:10px 12px;margin-top:9px;display:flex;justify-content:space-between;align-items:center;font-size:13px;cursor:pointer;transition:.2s}.it:hover{transform:translateX(4px)}
+.it b{display:block;font-weight:500}.it span{font-size:11px;color:var(--mu)}
+.it.lk{background:var(--ro2)}.it .pr{font-weight:600;color:var(--bo);font-size:12px}
+.paso{display:flex;gap:6px;justify-content:center;margin-top:16px;position:relative;z-index:1;flex-wrap:wrap}
+.paso button{background:rgba(235,201,201,.15);color:var(--cr);border:1px solid rgba(235,201,201,.4);border-radius:99px;padding:6px 13px;font:400 12px Poppins;cursor:pointer}.paso button.on{background:var(--ro);color:var(--bo);font-weight:600}
+nav{position:sticky;top:0;z-index:20;background:rgba(246,239,230,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ro)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}nav .w::-webkit-scrollbar{display:none}
+nav button{white-space:nowrap;border:1px solid var(--ro);background:#fff;color:var(--bo);border-radius:99px;padding:7px 14px;font:500 13px Poppins;cursor:pointer;transition:.2s}
+nav button:hover{background:var(--ro2)}nav button.on{background:var(--bo);color:var(--cr);border-color:var(--bo)}
+.tab{display:none;padding:34px 0 60px;animation:ent .45s}.tab.on{display:block}
+@keyframes ent{from{opacity:0;transform:translateY(14px)}}
+.tab h2{font-size:clamp(28px,5vw,40px);color:var(--bo);margin-bottom:8px}
+.lead{color:var(--mu);max-width:640px;margin:0 0 22px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--ro);border-radius:20px;padding:18px;transition:.25s}.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(110,30,46,.12)}
+.card h3{font-size:21px;color:var(--bo);margin-bottom:6px}.card .ic{font-size:28px}
+.sw{display:inline-flex;background:#fff;border:1px solid var(--ro);border-radius:99px;padding:4px;margin-bottom:16px}
+.sw button{border:0;background:none;padding:8px 16px;border-radius:99px;font:500 13px Poppins;color:var(--bo);cursor:pointer}.sw button.on{background:var(--bo);color:var(--cr)}
+.fl{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.nd{flex:1;min-width:130px;background:#fff;border:2px solid var(--ro);border-radius:18px;padding:14px 10px;text-align:center;cursor:pointer;font-size:13px;transition:.25s}
+.nd:hover,.nd.on{border-color:var(--bo);transform:translateY(-3px);background:var(--ro2)}.nd .e{font-size:26px;display:block}
+.nd b{display:block;font-weight:600;color:var(--bo)}
+.ar{align-self:center;color:var(--bo);font-size:22px;padding:0 4px;animation:pul 1.4s infinite}@keyframes pul{50%{transform:translateX(5px)}}
+@media(max-width:640px){.ar{width:100%;text-align:center;transform:rotate(90deg);padding:2px 0}}
+.dt{margin-top:14px;background:var(--bo);color:var(--cr);border-radius:18px;padding:16px 18px;min-height:76px;font-size:15px}
+.regla{margin-top:14px;border-left:4px solid var(--bo);background:var(--ro2);padding:12px 16px;border-radius:0 14px 14px 0}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--ro);font-size:14px}
+th{background:var(--bo);color:var(--cr);text-align:left;padding:10px 14px;font-weight:500}td{padding:10px 14px;border-top:1px solid var(--ro)}tr:hover td{background:var(--ro2)}
+.ya{background:var(--ro);color:var(--bo);font-size:11px;padding:2px 9px;border-radius:99px;font-weight:600}
+.pg{height:10px;background:var(--ro);border-radius:99px;overflow:hidden;margin:0 0 16px}.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bo),var(--bo2));transition:.5s}
+.pasoA{background:#fff;border:1px solid var(--ro);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.pasoA summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:12px;align-items:center;font-weight:500}.pasoA summary::-webkit-details-marker{display:none}
+.pasoA .n{width:34px;height:34px;border-radius:50%;background:var(--ro);color:var(--bo);display:grid;place-items:center;font-weight:600;flex:none;transition:.3s}
+.pasoA.hecho .n{background:var(--bo);color:var(--cr)}.pasoA .cb{margin-left:auto;accent-color:var(--bo);width:20px;height:20px}
+.pasoA .cu{padding:0 18px 16px 62px}
+pre{background:#2a0d15;color:#f6dcdc;padding:14px;border-radius:14px;overflow:auto;font:13px/1.5 Consolas,monospace;margin:10px 0;position:relative;white-space:pre-wrap}
+.cp{position:absolute;right:8px;top:8px;background:var(--ro);color:var(--bo);border:0;border-radius:99px;padding:4px 12px;font:600 11px Poppins;cursor:pointer}
+code{background:var(--ro2);padding:1px 6px;border-radius:6px;font-size:13px}pre code{background:none;padding:0}
+.nota{background:var(--ro2);border-radius:14px;padding:11px 14px;margin:10px 0;font-size:14px}
+.ok{border-left:4px solid var(--bo)}.no{border-left:4px solid #b4543a;background:#fbe9e2}
+label{display:block;font-weight:500;font-size:13px;margin:12px 0 4px;color:var(--bo)}
+.f{width:100%;padding:11px 13px;border:1.5px solid var(--ro);border-radius:12px;background:#fff;font:300 15px Poppins;color:var(--tx)}.f:focus{outline:2px solid var(--bo);border-color:var(--bo)}
+.fr{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin-top:8px}@media(max-width:600px){.fr{grid-template-columns:1fr 1fr}.fr input:first-child{grid-column:1/-1}}
+.btn{display:inline-block;background:var(--bo);color:var(--cr);border:0;border-radius:99px;padding:12px 22px;font:500 14px Poppins;cursor:pointer;text-decoration:none;transition:.2s}.btn:hover{transform:scale(1.04);background:var(--bo2)}
+.btn.s{background:#fff;color:var(--bo);border:1.5px solid var(--bo)}
+.x{background:none;border:0;color:var(--bo);font-size:20px;cursor:pointer}
+.tg{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.ck{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--ro);border-radius:14px;padding:11px 14px;margin-bottom:8px;cursor:pointer;transition:.2s}.ck:hover{background:var(--ro2)}
+.ck input{accent-color:var(--bo);width:20px;height:20px}.ck.d span{text-decoration:line-through;color:var(--mu)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--bo);color:var(--cr);padding:11px 20px;border-radius:99px;transition:.35s;z-index:99;font-weight:500;font-size:14px}.toast.on{transform:translate(-50%,0)}
+.sk{background:linear-gradient(150deg,var(--bo),#4a1220);color:var(--cr);border-radius:26px;padding:26px;margin-bottom:18px}.sk h3{color:var(--cr);font-size:28px}.sk p{color:#f0dede}
+footer{text-align:center;padding:30px;color:var(--mu);font-size:13px}
+</style></head><body>
+<header class="hero"><div class="w hg"><div>
+<div class="eb">Regalo del día 1 · App de miembros</div>
+<h1>Tu producto, <em>instalado</em> en el celu de tu compradora</h1>
+<p>Una app que entra con el mail de su compra, le muestra lo que compró y, con candado y precio, lo que todavía no tiene. Sin App Store, sin Google Play y sin programador.</p>
+<div class="chips"><span>📲 Se instala desde un link</span><span>🔑 Entra solo con su mail</span><span>🔓 Se abre sola con cada venta</span></div>
+<div class="chips"><span>☁️ Cloudflare</span><span>🎁 Incluye la skill para tu Claude</span></div>
+</div>
+<div><div class="cel"><div class="pant" id="pant">
+<div class="sc on" data-s="0"><div class="ms"><i>TM</i> Tu marca</div><h4>Entrá a tu programa</h4><small>Escribí el mail con el que hiciste tu pedido.</small><input class="inp" value="maria.lopez@gmail.com"><button class="bt" onclick="demo(1)">Entrar</button><small style="display:block;text-align:center;margin-top:8px">Sin contraseña. Solo tu mail.</small></div>
+<div class="sc" data-s="1"><div class="ms"><i>TM</i> Tu marca</div><h4>Hola, María 🤍</h4><small>Esto es todo lo tuyo.</small>
+<div class="it"><div><b>Guía principal</b><span>PDF · 84 páginas</span></div><span class="pr">Abrir</span></div>
+<div class="it"><div><b>🎁 Plan semanal</b><span>Para imprimir</span></div><span class="pr">Abrir</span></div>
+<div class="it lk" onclick="demo(2)"><div><b>🔒 Pack avanzado</b><span>40 plantillas más</span></div><span class="pr">17,99 USD</span></div>
+<div class="it lk" onclick="demo(2)"><div><b>🔒 Clases en video</b><span>12 clases cortas</span></div><span class="pr">24,99 USD</span></div></div>
+<div class="sc" data-s="2"><small style="cursor:pointer;color:var(--bo)" onclick="demo(1)">‹ Volver</small><h4>🔒 Pack avanzado</h4><small>Para cuando terminás la guía y querés más.</small>
+<div class="it"><b>40 plantillas nuevas</b></div><div class="it"><b>Para imprimir y para el celu</b></div><div class="it"><b>Acceso para siempre</b></div>
+<button class="bt" onclick="demo(3)">Quiero el pack · 17,99 USD</button><small style="display:block;text-align:center;margin-top:8px">Garantía de 14 días.</small></div>
+<div class="sc" data-s="3" style="text-align:center"><div style="font-size:54px;margin-top:50px">🔓</div><h4>¡Se abrió solo!</h4><small>Volvió del checkout y el Pack avanzado ya está en «Lo tuyo». Sin mails, sin esperar.</small><button class="bt" onclick="demo(1)">Ver lo mío</button></div>
+</div></div>
+<div class="paso"><button class="on" onclick="demo(0)">1 · Entra</button><button onclick="demo(1)">2 · Ve lo suyo</button><button onclick="demo(2)">3 · Candado</button><button onclick="demo(3)">4 · Se abre sola</button></div></div></div></header>
+
+<nav><div class="w" id="nv"></div></nav>
+<main class="w">
+
+<section class="tab" id="t-por"><h2>Por qué una app y no solo el PDF</h2>
+<p class="lead">Técnicamente es una <b>PWA</b>: una página web que el celular deja instalar como app, con tu ícono. No pasa por tiendas, no espera aprobación y la actualizás cuando quieras.</p>
+<div class="g3"><div class="card"><div class="ic">💌</div><h3>Llega más claro</h3>Entra con su mail y ve todo en un solo lugar. Menos «no me llegó» y menos cobros que después no reconoce.</div>
+<div class="card"><div class="ic">📱</div><h3>Vive en su celu</h3>Queda instalada con tu marca. Cada vez que la abre te vuelve a ver: es un post-compra que dura semanas, no minutos.</div>
+<div class="card"><div class="ic">🛍️</div><h3>Vende adentro</h3>Lo que no compró aparece con candado y precio. Un toque la lleva al checkout y, cuando vuelve, se abre sola.</div></div>
+<div class="nota ok" style="margin-top:18px">💡 En nuestras apps, el mail de bienvenida con el botón «Entrá a tu app» es lo que hace que las compradoras entren. La entrega por app funciona.</div></section>
+
+<section class="tab" id="t-con"><h2>Cómo se conecta</h2>
+<p class="lead">Dos caminos y una regla. Tocá cada pieza para ver qué hace.</p>
+<div class="sw"><button class="on" data-f="v">💰 Cuando compran</button><button data-f="e">🔑 Cuando entran</button></div>
+<div class="fl" id="fl"></div><div class="dt" id="dt">Tocá una pieza 👆</div>
+<div class="regla">🛡️ <b>La regla:</b> el celular nunca toca tu lista de compradoras ni tus claves. Todo pasa por el <b>Worker</b> de Cloudflare. Un reembolso o contracargo le saca el acceso a lo que devolvió.</div></section>
+
+<section class="tab" id="t-pie"><h2>Qué vas a usar y cuánto cuesta</h2><p class="lead">Todo en Cloudflare, con el plan gratis para empezar.</p>
+<table><tr><th>Pieza</th><th>Qué hace</th><th>Costo</th></tr>
+<tr><td><b>Worker</b></td><td>El cerebro: sirve la app y responde «entrar» y «webhook».</td><td>Gratis para empezar</td></tr>
+<tr><td><b>KV</b></td><td>Tu base de compradoras: mail → productos.</td><td>Gratis para empezar</td></tr>
+<tr><td><b>Assets</b></td><td>La app que se ve (HTML, ícono, manifest).</td><td>Gratis</td></tr>
+<tr><td><b>R2</b> <span class="ya">opcional</span></td><td>Tus PDF y videos pagos, entregados solo a quien compró.</td><td>Un tope gratis; después, centavos</td></tr>
+<tr><td><b>Tu checkout</b></td><td>Avisa cada venta, reembolso y contracargo (webhook).</td><td><span class="ya">Ya lo tenés</span></td></tr>
+<tr><td><b>Brevo</b> <span class="ya">opcional</span></td><td>El mail de bienvenida con el botón para entrar.</td><td>Plan gratis con tope diario</td></tr>
+<tr><td><b>Tu Claude</b></td><td>Arma todo. Con la skill y las conexiones de Impultienda y Meta.</td><td><span class="ya">Ya lo tenés</span></td></tr></table>
+<div class="nota">☁️ Acá <b>no hace falta planilla de Google ni Netlify</b>: con Cloudflare es una sola cuenta y un solo comando para publicar.</div></section>
+
+<section class="tab" id="t-pas"><h2>Paso a paso</h2><p class="lead">Marcá cada paso cuando lo termines: tu avance queda guardado. <b>Tu Claude hace lo técnico</b>; vos creás cuentas, escribís claves y decís «sí».</p>
+<div class="pg"><i id="pgb"></i></div><div id="pasos"></div></section>
+
+<section class="tab" id="t-ven"><h2>Cómo vende la app sin molestar</h2>
+<div class="g3"><div class="card"><div class="ic">🔒</div><h3>Candado, precio y mini página</h3>Lo que no compró aparece cerrado con su precio. Al tocarlo, una mini página dice qué trae y un botón la lleva al checkout.</div>
+<div class="card"><div class="ic">💲</div><h3>Adentro cuesta más</h3>El descuento era el premio por decidir en el momento. Si adentro lo ponés más barato, le enseñás a esperar.</div>
+<div class="card"><div class="ic">👀</div><h3>Mostrá lo de atrás</h3>Si ya dijo que no, no repitas la misma oferta con otro botón: mostrale cuántas clases o plantillas hay y una muestra real.</div>
+<div class="card"><div class="ic">✨</div><h3>Al volver, se abre sola</h3>Cuando vuelve del checkout la app consulta de nuevo y desbloquea lo nuevo. Sin mails.</div>
+<div class="card"><div class="ic">🎯</div><h3>Una oferta destacada, con tope</h3>Desde la 3.ª visita, máximo 3 veces y no más de una cada 48 h.</div>
+<div class="card"><div class="ic">🤝</div><h3>Botones que invitan</h3>«Quiero el pack», «Ver qué trae». Garantía a la vista. Nada de urgencia falsa.</div></div></section>
+
+<section class="tab" id="t-seg"><h2>Lo que no se negocia</h2>
+<div class="nota no">🚫 <b>Nunca</b> subas a un repositorio público: README con claves, <code>.env</code>, tokens ni el código del servidor. Vimos una app ajena con el token publicado: cualquiera leía su lista de compradoras.</div>
+<div class="g3" style="margin-top:12px"><div class="card"><h3>🔐 Las claves no pasan por el chat</h3>Las escribís vos en la terminal (<code>wrangler secret put</code>) o en el panel de Cloudflare.</div>
+<div class="card"><h3>📵 El celu no habla con KV</h3>Siempre pasa por el Worker, que es el único con acceso.</div>
+<div class="card"><h3>🧱 Tope de consultas</h3>Que nadie pueda probar mails al azar: unas pocas consultas cada 10 minutos por conexión.</div>
+<div class="card"><h3>🗄️ Contenido pago en R2</h3>El Worker lo entrega solo a quien compró ese producto.</div>
+<div class="card"><h3>🏠 Tus datos son tuyos</h3>La lista de compradoras queda en tu cuenta. Lo que la app guarde (avance, notas) queda en su teléfono.</div>
+<div class="card"><h3>🤖 Si sumás IA</h3>Que se presente como asistente, nunca como persona, y con tope de mensajes por día.</div></div></section>
+
+<section class="tab" id="t-err"><h2>Errores que ya cometimos</h2><p class="lead">Para que no los pagues vos. Tocá para ver el detalle.</p><div id="errs"></div></section>
+
+<section class="tab" id="t-ped"><h2>Armá tu pedido</h2>
+<p class="lead">Completá esto y te genero el pedido para pegarle a tu Claude (ya con la skill instalada). Todo queda en tu navegador.</p>
+<label>Nombre de tu producto o programa</label><input class="f" id="pn" placeholder="Ej: Journal de manifestación">
+<label>Tu checkout</label><select class="f" id="pp"><option>Impultienda</option><option>Shopify</option><option>Hotmart</option><option>Otra plataforma</option></select>
+<label>Tus colores y tu estilo</label><input class="f" id="pc" placeholder="Ej: bordó, rosa empolvado y crema · letras elegantes · cálido">
+<label>Tus productos <small style="color:var(--mu)">(nombre · precio en la página · precio dentro de la app, más alto)</small></label>
+<div id="prs"></div><button class="btn s" id="add" style="margin-top:10px">＋ Agregar producto</button>
+<div class="tg"><button class="btn" id="gen">✨ Generar mi pedido</button></div>
+<pre id="out" style="display:none"><button class="cp" data-c="out">Copiar</button><code id="outc"></code></pre></section>
+
+<section class="tab" id="t-chk"><h2>Antes de mandarla a tus compradoras</h2><div class="pg"><i id="cgb"></i></div><div id="cks"></div><button class="btn s" id="cr">Desmarcar todo</button></section>
+
+<section class="tab" id="t-ski"><h2>🎁 Tu skill para Claude</h2>
+<div class="sk"><h3>app-de-miembros</h3><p>Es la guía de esta página convertida en una skill: tu Claude se la sabe de memoria (código del Worker, pasos, seguridad y errores) y te la arma paso a paso, con tus colores y tus productos. Usa la conexión de Impultienda para leer tus productos y ventas.</p>
+<div class="tg"><a class="btn" style="background:var(--ro);color:var(--bo)" href="app-de-miembros.zip" download>⬇️ Bajar la skill (zip)</a><a class="btn s" style="background:none;color:var(--cr);border-color:var(--ro)" href="SKILL.md" download>⬇️ Solo el texto (.md)</a></div></div>
+<div class="card"><h3>Cómo se la subís a tu Claude</h3><ol style="margin:8px 0 0 18px;padding:0"><li>Bajá el <b>zip</b> (no lo abras).</li><li>En Claude: <b>Configuración → Capacidades → Skills → Subir</b> y elegí el zip.</li><li>Abrí un chat nuevo y pegá el pedido de la pestaña <b>«Armá tu pedido»</b>.</li></ol>
+<div class="nota ok">Si Claude no te deja subir skills, pegale el <b>.md</b> en el chat y decile: «Seguí esta guía para armar mi app de miembros».</div></div></section>
+</main><footer>Guía para alumnas · App de miembros con Cloudflare</footer><div class="toast" id="ts"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const aviso=m=>{const t=$("#ts");t.textContent=m;t.classList.add("on");clearTimeout(aviso.h);aviso.h=setTimeout(()=>t.classList.remove("on"),2200)};
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const copiar=t=>{const f=()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();aviso("¡Copiado! 📋")};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>aviso("¡Copiado! 📋")).catch(f):f()};
+function demo(n){$$(".sc").forEach(e=>e.classList.toggle("on",+e.dataset.s===n));$$(".paso button").forEach((b,i)=>b.classList.toggle("on",i===n))}
+const TABS=[["por","Por qué"],["con","Cómo se conecta"],["pie","Las piezas"],["pas","Paso a paso"],["ven","Vender adentro"],["seg","Seguridad"],["err","Errores"],["ped","Armá tu pedido"],["chk","Checklist"],["ski","🎁 Tu skill"]];
+$("#nv").innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join("");
+function ir(k,scroll){$$(".tab").forEach(e=>e.classList.toggle("on",e.id==="t-"+k));$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===k));LS("amp-tab",k);if(scroll)window.scrollTo({top:$("nav").offsetTop-1,behavior:"smooth"})}
+$("#nv").onclick=e=>{const b=e.target.closest("button");if(b)ir(b.dataset.t,true)};
+const FL={v:[["🛒","Tu checkout","Alguien paga. Tu plataforma (Impultienda, Shopify…) avisa por webhook: «orden aprobada»."],["🧠","Worker /webhook","Revisa que el aviso traiga tu clave secreta, ve qué productos son de esta app y no anota dos veces la misma orden."],["🗃️","KV","Guarda mail → lista de productos. Si es un reembolso o contracargo, saca ese producto."]],
+e:[["📱","La app","La compradora escribe su mail. El celu solo manda el mail y recibe solo lo suyo."],["🧠","Worker /entrar","Cuenta cuántos intentos hizo esa conexión (tope), busca el mail en KV y devuelve únicamente sus productos."],["🔓","Lo suyo + candados","La app muestra lo comprado, y con candado y precio lo demás. Al volver del checkout, consulta de nuevo."]]};
+let fk="v";
+function flujo(k){fk=k;$("#fl").innerHTML=FL[k].map((n,i)=>`<div class="nd" data-i="${i}"><span class="e">${n[0]}</span><b>${n[1]}</b></div>`).join('<div class="ar">➜</div>');$("#dt").textContent="Tocá una pieza 👆";$$(".sw button").forEach(b=>b.classList.toggle("on",b.dataset.f===k))}
+$(".sw").onclick=e=>{const b=e.target.closest("button");if(b)flujo(b.dataset.f)};
+$("#fl").onclick=e=>{const n=e.target.closest(".nd");if(!n)return;$$(".nd").forEach(x=>x.classList.remove("on"));n.classList.add("on");$("#dt").textContent=FL[fk][n.dataset.i][2]};
+flujo("v");
+const CODE_W='const PRODUCTOS = { "ID_PRODUCTO_1": "principal", "ID_PRODUCTO_2": "pack" };\n// …el resto del Worker lo escribe tu Claude con la skill';
+const PASOS=[
+["Ordená lo que va adentro","Hacé la lista: producto principal, regalos y lo que vendés después (bumps, upsells, downsells: eso va con candado). Cada cosa = un producto de tu tienda con su <b>ID</b> y su <b>link de checkout</b>. Anotá el precio en la página y el precio dentro de la app (<b>más alto</b>).<div class='nota ok'>🤖 Tu Claude los saca solo con la conexión de Impultienda: pedile «listame mis productos con ID y link».</div>"],
+["Creá tu cuenta de Cloudflare","Es gratis. Después tu Claude te guía para abrir la terminal y escribir <code>npx wrangler login</code>: se abre el navegador y vos aprobás. <b>Nunca</b> le des contraseñas a Claude."],
+["Armá la app que se ve","Una carpeta <code>public</code> con HTML, CSS y JS, más <b>manifest</b>, <b>service worker</b> e íconos de 192 y 512 px para que se pueda instalar. Pantallas mínimas: entrar con el mail, lo suyo, los candados con su mini página y cómo instalarla.<div class='nota ok'>🎨 Con <b>tus</b> colores y tus letras, con movimiento y detalles lindos. Decile a Claude cómo es tu marca.</div>"],
+["Creá tu base (KV)","Un solo comando: <code>npx wrangler kv namespace create MIEMBROS</code>. Es tu lista de compradoras: mail → productos. Vive en <b>tu</b> cuenta."],
+["El Worker: el cerebro","Dos puertas: <b>/api/entrar</b> (la app pregunta qué compró ese mail, con tope de intentos) y <b>/api/webhook</b> (el checkout avisa ventas y reembolsos). Tu Claude lo escribe; vos solo le das los IDs de tus productos.<pre><button class='cp' data-t='w'>Copiar</button><code>"+esc(CODE_W)+"</code></pre>"],
+["Tu clave secreta","Inventá una clave larga y al azar (40 caracteres) y guardala con <code>npx wrangler secret put WEBHOOK_KEY</code>. <b>La escribís vos en la terminal, nunca por el chat.</b>"],
+["Publicá","<code>npx wrangler deploy</code>. Te da tu dirección. Antes, Claude comprueba que el nombre no exista ya en tu cuenta para no pisar otra app. Juntá los cambios y publicá una vez por tanda."],
+["Conectá el webhook","En tu checkout: Webhooks → Agregar. URL: <code>https://tu-app.workers.dev/api/webhook?k=TU_CLAVE</code>. Eventos: orden aprobada, reembolso y contracargo.<div class='nota ok'>🔎 Los campos del aviso cambian según la plataforma. Pedile a Claude que mire una venta real (con Impultienda: «mostrame cómo llega una venta») y ajuste el código a eso.</div>"],
+["Contenido pago (opcional)","Subí tus PDF y videos a <b>R2</b>. El Worker los entrega solo si ese mail compró ese producto. Para video, con soporte de adelantar."],
+["Llevala a tus compradoras","Botón <b>«Entrá a tu app»</b> en la página de gracias y mail de bienvenida con 3 pasos. <b>Primera línea:</b> «No la busques en App Store ni en Google Play: se instala desde este botón.» <br><br>📱 <b>Android:</b> Chrome → ⋮ → Instalar app.<br>🍎 <b>iPhone:</b> Safari → Compartir → Agregar a inicio.<br>📷 <b>Desde Instagram:</b> ⋯ → Abrir en el navegador."],
+["Probala antes de mandarla","Botón «Probar» del webhook → aparece el mail en KV. Entrá con ese mail y recorré todo. Tocá cada candado. Probá con un mail que no compró (no debe entrar). Instalala en un Android y un iPhone de verdad. Borrá las claves de prueba."]];
+const hp=LS("amp-pasos")||[];
+$("#pasos").innerHTML=PASOS.map((p,i)=>`<details class="pasoA${hp.includes(i)?' hecho':''}"><summary><span class="n">${i+1}</span>${p[0]}<input type="checkbox" class="cb" data-i="${i}" ${hp.includes(i)?'checked':''}></summary><div class="cu">${p[1]}</div></details>`).join("");
+function pg(){const n=$$(".cb:checked").length;$("#pgb").style.width=n/PASOS.length*100+"%";return n}
+$("#pasos").addEventListener("change",e=>{if(!e.target.classList.contains("cb"))return;e.target.closest("details").classList.toggle("hecho",e.target.checked);LS("amp-pasos",$$(".cb:checked").map(x=>+x.dataset.i));if(pg()===PASOS.length)aviso("🎉 ¡Terminaste todos los pasos!")});
+$("#pasos").addEventListener("click",e=>{if(e.target.classList.contains("cb")){e.stopPropagation();return}const b=e.target.closest(".cp");if(b){e.preventDefault();copiar(CODE_W)}},true);
+pg();
+const ERR=[["Se cambió una clave y el Worker seguía igual","Después de <code>wrangler secret put</code> hay que volver a publicar con <code>wrangler deploy</code>."],["Compradoras sin acceso por un producto olvidado","Si un solo Worker recibe el webhook de toda tu cuenta, la lista <code>PRODUCTOS</code> tiene que llevar los productos de <b>todas</b> las apps que comparten ese aviso."],["La buscaron en la tienda del celu","No la encontraron y pensaron que no existía. Desde entonces, la primera línea del mail aclara que no está en App Store ni Google Play."],["Esperábamos el nombre y no llegaba","Algunas plataformas no mandan el nombre en el webhook. Diseñá el saludo para que quede bien sin nombre."],["El mail de bienvenida no salía en todas las ventas","El evento de la plataforma no siempre se dispara. Mandalo por la API de Brevo desde el mismo Worker que anota la venta."],["Pisamos otra app","El nombre del Worker es único en tu cuenta. Comprobá que no exista antes de publicar."],["Un PDF pesado se come el cupo","La transferencia también se mide. Partí los PDF grandes o dejá que tu plataforma siga entregándolos y usá la app para lo demás."],["Subimos un README con la clave","Al público va solo <code>public/</code>. Las claves viven únicamente en los secretos de Cloudflare."]];
+$("#errs").innerHTML=ERR.map(e=>`<details class="pasoA"><summary><span class="n">!</span>${e[0]}</summary><div class="cu">${e[1]}</div></details>`).join("");
+function fila(a,b,c){const d=document.createElement("div");d.className="fr";d.innerHTML=`<input class="f" placeholder="Nombre del producto" value="${esc(a||"").replace(/"/g,"&quot;")}"><input class="f" placeholder="Precio página" value="${esc(b||"").replace(/"/g,"&quot;")}"><input class="f" placeholder="Precio en la app" value="${esc(c||"").replace(/"/g,"&quot;")}"><button class="x" title="Quitar">✕</button>`;$("#prs").appendChild(d)}
+const G=LS("amp-ped")||{};$("#pn").value=G.n||"";$("#pp").value=G.p||"Impultienda";$("#pc").value=G.c||"";(G.r&&G.r.length?G.r:[["","",""],["","",""]]).forEach(r=>fila(...r));
+$("#add").onclick=()=>fila();$("#prs").onclick=e=>{if(e.target.classList.contains("x"))e.target.parentNode.remove()};
+$("#gen").onclick=()=>{const r=$$("#prs .fr").map(f=>[...f.querySelectorAll("input")].map(i=>i.value.trim())).filter(x=>x[0]);const n=$("#pn").value.trim()||"[NOMBRE DEL PRODUCTO]",p=$("#pp").value,c=$("#pc").value.trim()||"[mis colores y mi estilo]";LS("amp-ped",{n:$("#pn").value,p,c:$("#pc").value,r});
+const L=r.length?r.map((x,i)=>`${i+1}. ${x[0]} · precio en la página: ${x[1]||"?"} · precio dentro de la app (más alto): ${x[2]||"?"}`).join("\n"):"[LISTA: usá la conexión de Impultienda para listar mis productos con ID y link de checkout]";
+const t=`Usá la skill «app-de-miembros» para armarme la app de miembros de mi producto «${n}» como una PWA en Cloudflare (Worker + KV), con mi checkout ${p}.
+
+Cómo tiene que funcionar:
+- La compradora entra solo con el mail de su pedido, sin contraseña.
+- Ve lo que compró (PDF, videos, regalos) y, con candado y precio, lo que no compró. Cada candado abre una mini página con lo que trae y un botón a su checkout.
+- Al volver del checkout, lo nuevo se desbloquea solo.
+- Se instala en Android, iPhone y desde el navegador de Instagram, con instrucciones para cada uno.
+
+Mi marca (usala en TODO el diseño): ${c}. Quiero que se vea linda, con movimiento y detalles, nada plana.
+
+Mis productos (nombre · precio en la página · precio dentro de la app, que es más alto):
+${L}
+
+Reglas: andá de a un paso, esperá mi «listo». Los pasos que solo puedo hacer yo (crear la cuenta de Cloudflare, aprobar el login, escribir la clave secreta, cargar el webhook en mi checkout) decímelos claros. Las claves las escribo yo, nunca por el chat. Antes de publicar, comprobá que el nombre del Worker no exista ya en mi cuenta. Probalo todo con una compra de prueba y dame el paso a paso de lo que me toca.`;
+$("#outc").textContent=t;$("#out").style.display="block";$("#out").scrollIntoView({behavior:"smooth",block:"center"});aviso("✨ Listo, copialo y pegáselo a tu Claude")};
+document.addEventListener("click",e=>{if(e.target.closest("[data-c]"))copiar($("#outc").textContent)});
+const CK=["Se instala en un Android real","Se instala en un iPhone real, desde Safari","Desde Instagram explica cómo abrirla en el navegador","Una venta de prueba aparece en KV","Con ese mail entro y veo lo comprado","Con un mail que no compró, no entro","Cada candado abre su checkout con el precio correcto","El precio adentro es más alto que en la página","Al volver del checkout, lo nuevo se abre solo","Ningún token ni código del servidor está publicado","El mail dice que no está en App Store ni Google Play","La página de gracias tiene el botón «Entrá a tu app»","Borré las claves de prueba"];
+let hc=LS("amp-ck")||[];
+function pck(){$("#cks").innerHTML=CK.map((c,i)=>`<label class="ck${hc.includes(i)?' d':''}"><input type="checkbox" data-i="${i}" ${hc.includes(i)?'checked':''}><span>${c}</span></label>`).join("");$("#cgb").style.width=hc.length/CK.length*100+"%"}
+$("#cks").onchange=e=>{const i=+e.target.dataset.i;hc=e.target.checked?[...hc,i]:hc.filter(x=>x!==i);LS("amp-ck",hc);pck();if(hc.length===CK.length)aviso("🎉 ¡Lista para tus compradoras!")};
+$("#cr").onclick=()=>{hc=[];LS("amp-ck",hc);pck()};pck();
+const t0=LS("amp-tab");ir(TABS.some(t=>t[0]===t0)?t0:"por",false);
+</script></body></html>
