@@ -318,8 +318,28 @@ html{scroll-behavior:smooth}
   <div class="card sec" id="clase" style="padding:18px;margin-top:18px">
     <div class="eyebrow">Clase grabada</div>
     <h3 style="font-size:26px;margin:6px 0 0">Clase 1 · De la idea a tu app</h3>
-    <p class="muted" style="margin:6px 0 12px">Verla de nuevo cuando quieras, con la presentación.</p>
-    <span class="b s" style="width:100%;opacity:.6">🎥 La clase recortada se suma hoy</span>
+    <p class="muted" style="margin:6px 0 12px">Verla de nuevo cuando quieras. Está recortada: solo lo que te sirve.</p>
+    <div id="vids"></div>
+    <script>
+    (function(){
+     var V=[["🎥","Clase 1 · parte 1 de 4","clase1-parte0"],["🎥","Clase 1 · parte 2 de 4","clase1-parte1"],["🎥","Clase 1 · parte 3 de 4","clase1-parte2"],["🎥","Clase 1 · parte 4 de 4","clase1-parte3"],["🎁","Bonus A · Meta: campañas 1-1-1 y 1-5-1 (3:35)","bonus-a-meta"],["🎁","Bonus B · Segundo cerebro (2:05)","bonus-b-segundo-cerebro"],["🎁","Bonus C · Post-compra (0:36)","bonus-c-postcompra"]];
+     var m="";try{m=localStorage.getItem("taller-mail")||""}catch(e){}
+     var box=document.getElementById("vids");
+     V.forEach(function(v){
+      var d=document.createElement("div");d.style.cssText="margin-top:8px";
+      var b=document.createElement("button");b.className="b p";b.style.cssText="width:100%;text-align:left";b.textContent=v[0]+" "+v[1];
+      d.appendChild(b);
+      b.onclick=function(){
+       if(d.querySelector("video")){return}
+       var x=document.createElement("video");x.controls=true;x.playsInline=true;x.preload="metadata";x.style.cssText="width:100%;margin-top:8px;border-radius:12px;background:#000";
+       x.src="https://cumple-romi.diario21.workers.dev/v/taller/"+v[2]+".mp4?e="+encodeURIComponent(m);
+       x.onerror=function(){x.replaceWith(Object.assign(document.createElement("p"),{className:"muted",textContent:"No se pudo abrir. Entrá de nuevo con el mail de tu compra."}))};
+       d.appendChild(x);x.play().catch(function(){});
+      };
+      box.appendChild(d);
+     });
+    })();
+    </script>
     <span class="b s" style="width:100%;margin-top:8px;opacity:.6">📑 Presentación · se suma hoy</span>
   </div>
 
