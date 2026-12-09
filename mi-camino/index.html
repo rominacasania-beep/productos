@@ -343,6 +343,14 @@ html{scroll-behavior:smooth}
     })();
     </script>
     <a class="b s" style="width:100%;margin-top:12px;display:block;text-align:center;text-decoration:none" href="presentacion/" target="_blank" rel="noopener">📑 Presentación de la clase</a>
+    <div class="eyebrow" style="margin-top:22px">Para tu Claude</div>
+    <h3 style="font-size:20px;margin:6px 0 0">📝 Transcripción completa de la clase</h3>
+    <p class="muted" style="margin:6px 0 10px">Todo lo que se dijo en la clase (sin la parte de bienvenida). Copiala o descargala y pasásela a tu Claude: te arma un artefact y tus próximos pasos con todo lo que vimos.</p>
+    <button class="b p" id="trCop" style="width:100%">📋 Copiar la transcripción</button>
+    <a class="b s" style="width:100%;margin-top:8px;display:block;text-align:center;text-decoration:none" href="transcripcion-clase-1.md" download>⬇️ Descargar la transcripción</a>
+    <script>
+    document.getElementById("trCop").onclick=function(){var b=this;b.textContent="Copiando…";fetch("transcripcion-clase-1.md").then(function(r){return r.text()}).then(function(t){return navigator.clipboard.writeText(t)}).then(function(){b.textContent="✅ ¡Copiada! Pegala en tu Claude"}).catch(function(){b.textContent="No se pudo copiar: usá «Descargar»"});setTimeout(function(){b.textContent="📋 Copiar la transcripción"},4000)};
+    </script>
   </div>
 
   <div class="card sec" id="skills" style="padding:18px;margin-top:14px">
@@ -862,7 +870,7 @@ Ahorrá mis tokens: cambios puntuales, no rehagas todo. Si falta información, p
  {f:"2026-12-11",n:"Vie 11",e:"🌐",t:"Creá tu web",gan:"⏱ Aprox. 1 hora · Una web que se ve bien en el celular",
   prueba:"El nombre de tu web y para quién es",
   nota:"🏓 Otro pimponeo: primero te muestra la web por partes (arriba, el medio, el final) y vos pedís los cambios de a uno.",
-  reg:{n:"El Pasaporte",d:"Llevá tu app y tu web a otro idioma y otro país, y revisalas como una experta."},
+  reg:{n:"La web que vende",d:"Guía interactiva: qué tiene que tener tu web, tu checklist, tu título y pedidos listos para tu Claude."},
   msg:`Ahora quiero que me ayudes a crear la web de [ESCRIBÍ ACÁ DE QUÉ ES TU WEB]. Es una página que presenta mi app y mi proyecto, para que la gente entienda rápido qué hago y entre a mi app.
 
 Estructura que quiero, en este orden: 1) título que diga en una frase qué logro y para quién; 2) el problema que vive mi persona, con sus palabras; 3) mi app mostrada con capturas o tarjetas; 4) cómo funciona en 3 pasos; 5) quién soy y por qué puedo ayudar; 6) preguntas frecuentes; 7) botón grande para entrar a mi app, repetido arriba, en el medio y al final.
@@ -878,6 +886,7 @@ Ahorrá mis tokens: cambios puntuales, no rehagas todo.`},
   msg:`Hoy quiero publicar. Primero mi app: publicala como artefacto de Claude (botón Publish) y decime cómo obtener el link público para compartir. Después mi web: guiame paso a paso, con palabras simples y de a un paso por vez, para subirla gratis a GitHub Pages (crear la cuenta, el repositorio, subir el archivo index.html y activar Pages). Si tengo Claude in Chrome conectado, hacé los clics vos y pedime solo lo que tengo que escribir yo (contraseñas). Al final, probá que ambos links abran bien en celular y dámelos para pegar en la app del reto.`},
  {f:"2026-12-13",n:"Dom 13",e:"🛒",t:"Opcional: tu tienda",gan:"⏱ Aprox. 30 minutos · Si querés, abrí tu tienda con 45 días gratis",
   prueba:"Link de tu tienda, o escribí «no por ahora»",
+  reg:{n:"Bumps, upsells y downsells",d:"Guía interactiva para vender más en cada compra en Impultienda: simulador, calculadora, paso a paso y pedidos para tu Claude."},
   msg:`Quiero ver si me conviene abrir una tienda en Impultienda para vender algo relacionado con mi app. Explicame en simple qué es y qué necesito. Si me conviene, guiame de a un paso por vez para abrirla con mi código ROMIMANIFIESTA (45 días gratis + 50 % de descuento) y entrar desde https://impultienda.ar/register?ref=94926BCB . Si no me conviene todavía, decímelo con honestidad y qué haría en su lugar.`},
  {f:"2026-12-14",n:"Lun 14",e:"🏁",t:"Revisá qué falta",gan:"⏱ Aprox. 20 minutos · Un mapa de lo que falta, con 3 prioridades",
   prueba:"Las 3 prioridades que te dio Claude",
@@ -886,8 +895,9 @@ Ahorrá mis tokens: cambios puntuales, no rehagas todo.`},
 ];
 const COFRES=[
  {id:"c1",ic:"🎨",n:"Potenciadores de tu app",req:"Terminá el día 2",ok:s=>s.has(1)},
- {id:"c2",ic:"🛂",n:"El Pasaporte",req:"Terminá el día 3",ok:s=>s.has(2)},
+ {id:"c2",ic:"🌐",n:"La web que vende",req:"Terminá el día 3",ok:s=>s.has(2)},
  {id:"c3",ic:"📲",n:"Mi app en el celu",req:"Terminá el día 4",ok:s=>s.has(3)},
+ {id:"c7",ic:"🛒",n:"Bumps, upsells y downsells",req:"Terminá el día 5",ok:s=>s.has(4)},
  {id:"c4",ic:"📸",n:"Mi link guardado",req:"Pegá el link de tu app o tu web (día 4)",ok:(s,st)=>!!st.link},
  {id:"c5",ic:"💌",n:"Tu historia",req:"Terminá 5 días y pegá tu link: contá tu resultado",ok:(s,st)=>s.size>=5&&!!st.link},
  {id:"c6",ic:"👑",n:"Cofre final: laboratorio de anuncios en video + diploma",req:"Terminá los 6 días, mandá tu video o mensaje y subí la captura",ok:(s,st)=>s.size>=6&&!!st.cap}
@@ -914,19 +924,8 @@ const TXT={
 9) ESTILO PREMIUM: «Mejorá el diseño: sombras suaves, bordes redondeados, una tipografía elegante para los títulos, transiciones entre pantallas y botones que se hunden al tocarlos. Mantené mis colores.»
 
 10) CHEQUEO FINAL: «Revisá toda la app en pantalla de celular: textos cortados, botones muy chicos, cosas que no se entienden. Hacé una lista corta por importancia y arreglá solo lo que te apruebe.»`,
- c2:`EL PASAPORTE: llevá tu app y tu web a otro idioma y a otro país. Pegale esto a tu Claude, junto con tu app o tu web:
-
-«Quiero llevar mi app y mi web a [IDIOMA] para [PAÍS O REGIÓN]. Trabajá con mi skill de pasaporte si la tenés; si no, seguí estos pasos de a uno y esperá mi OK antes de pasar al siguiente:
-1) Inventario: listame todos los textos (títulos, botones, mensajes, preguntas frecuentes) por bloque.
-2) Glosario: proponeme las 15 palabras clave de mi tema en ese idioma, como las dice la gente de ese país (no traducción literal).
-3) Reescritura nativa: reescribí cada texto como lo diría una persona de ahí. Que no suene a traducido. Adaptá ejemplos, expresiones, tratamiento (tú, usted, du, etc.) y formato de fecha y moneda.
-4) Revisión: hacé una segunda pasada como si fueras una persona nativa y marcame lo que suena raro.
-5) Imágenes: avisame qué imágenes o capturas tienen texto en el idioma viejo para rehacerlas.
-6) Publicación: dejá la versión nueva en un archivo aparte (por ejemplo index-[idioma].html), sin tocar el original, y probala en celular.
-7) Chequeo final: revisá que no haya ni una palabra del idioma anterior, que los botones lleven a lo correcto y que no prometa nada exagerado.
-No inventes testimonios ni cifras.»
-
-PARA REVISAR TU WEB COMO UNA EXPERTA (antes de traducir): «Revisá mi web: 1) cómo se ve en celular; 2) textos confusos o con errores; 3) botones que no se entienden; 4) qué sacar y qué agregar. Dame una lista corta, ordenada por importancia, con el pedido exacto para arreglar cada cosa. No cambies nada hasta que yo diga sí.»`,
+ c2:`Tu guía «La web que vende» está en el botón de arriba. Abrila y hacé tu checklist.`,
+ c7:`Tu guía «Bumps, upsells y downsells» está en el botón de arriba. Abrila y probá el simulador.`,
  c3:`Para tener tu app como ícono en el celu:
 • iPhone: abrí el link en Safari → botón compartir → «Agregar a inicio».
 • Android: abrí el link en Chrome → tres puntos → «Agregar a la pantalla principal».
@@ -978,6 +977,7 @@ Q("#rCofres").addEventListener("click",e=>{const el=e.target.closest(".rcofre");
  if(c.id==="c4")h='<h3 style="font-size:26px">'+c.ic+' '+c.n+'</h3><p class="muted">Tu link guardado para el reto.</p><input class="rin" id="rLk" placeholder="https://…" value="'+esc(st.link)+'"><button class="b p" style="width:100%;margin-top:10px" id="rGl">Guardar mi link</button>';
  else if(c.id==="c5")h='<h3 style="font-size:26px">💌 Tu historia</h3><p class="muted">Contame cómo llegaste y qué lograste. Con tu permiso, la comparto. </p><div class="rreg" style="text-align:left"><b>Para abrir tu regalo final (el Laboratorio de anuncios en video) contanos cómo te fue.</b><br><br><b>Paso 1 · Mandalo.</b> Elegí lo que te quede más cómodo y enviálo <b>al grupo</b> o, si preferís, <b>por privado a Romi</b>:<br>🎬 un video mirando a cámara, contando cómo llegaste y qué creaste<br>📱 o un video mostrando tu app, con tu voz de fondo<br>✍️ o, si no querés video, un mensaje escrito<br><br><b>Paso 2 · Subí la captura.</b> Sacá una captura de pantalla de lo que enviaste (se tiene que ver que lo mandaste) y subila acá. Apenas la subís, se abre el regalo.<br><br>Con video te regalo además el «Cofre estrella» (7 historias listas para lanzar tu app) y, con tu OK, te comparto en mi cuenta.</div><div class="rcapbox" style="margin:10px 0"><label class="b s" style="display:block;text-align:center;cursor:pointer">📸 Subir la captura de lo que enviaste<input type="file" accept="image/*" id="rCap" style="display:none"></label>'+(st.cap?'<img src="'+st.cap+'" alt="Tu captura" style="width:100%;max-height:260px;object-fit:contain;border-radius:12px;margin-top:8px"><div class="rreg" style="border-color:#6fdcb0">✅ Captura guardada: tu regalo está abierto</div>':'')+'</div><div class="muted" style="font-size:13px;margin:6px 0">Si además querés dejarnos tu historia escrita (opcional, abre «Frases para lanzar tu app»):</div><textarea class="rin" id="rHs" rows="4" maxlength="1200" placeholder="Antes de este reto yo… ahora… (opcional)">'+esc(st.hist)+'</textarea><input class="rin" id="rVd" placeholder="🎬 Link de tu video (opcional): Drive, YouTube, Instagram…" value="'+esc(st.vid||"")+'"><button class="b p" style="width:100%;margin-top:10px" id="rGh">Enviar mi historia</button>'+(st.hist?'<div class="rfrase" style="text-align:left;max-height:none">'+esc(TXT.c5a)+'</div>':'')+(st.vid?'<div class="rfrase" style="text-align:left;max-height:none">'+esc(TXT.c5b)+'</div>':'');
  else if(c.id==="c6")h='<div class="rdip"><div class="eyebrow">Diploma</div><h2 style="font-size:34px;margin:8px 0">'+esc((typeof yo!=="undefined"&&yo)||"Tu nombre")+'</h2><p class="muted">Creó su app y su web en 6 días con Claude.</p><div style="font-size:34px">👑</div></div><a class="b p" style="display:block;text-align:center;text-decoration:none;margin:10px 0" href="laboratorio-de-anuncios/" target="_blank" rel="noopener">🎬 Abrir el Laboratorio de anuncios en video</a><div class="rfrase" style="text-align:left;max-height:none">'+esc(TXT.c6)+'</div><button class="b s" style="width:100%;margin-top:8px" id="rCop" data-t="c6">Copiar el pedido</button>';
+ else if(c.id==="c2"||c.id==="c7"){const u=c.id==="c2"?"la-web-que-vende/":"bumps-y-upsells/";h='<h3 style="font-size:26px">'+c.ic+' '+c.n+'</h3><a class="b p" style="display:block;text-align:center;text-decoration:none;margin:10px 0" href="'+u+'" target="_blank" rel="noopener">Abrir la guía interactiva</a>'}
  else h='<h3 style="font-size:26px">'+c.ic+' '+c.n+'</h3><div class="rfrase" style="text-align:left;max-height:none">'+esc(TXT[c.id])+'</div><button class="b s" style="width:100%;margin-top:8px" id="rCop" data-t="'+c.id+'">Copiar</button>';
  MC.innerHTML=h+'<button class="b s" style="width:100%;margin-top:10px" id="rCer">Cerrar</button>';M.classList.add("on");chispas(e.clientX,e.clientY)});
 M.addEventListener("click",async e=>{const t=e.target;

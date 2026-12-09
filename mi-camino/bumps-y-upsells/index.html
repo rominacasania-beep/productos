@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bumps, upsells y downsells en Impultienda · Guía del día 5 · Romi</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bo:#6e1e2e;--bo2:#8a2a3d;--ro:#ebc9c9;--ro2:#f6e3e1;--cr:#f6efe6;--tx:#2b1a1d;--mu:#7a5f63;--ok:#2f8f6b}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--cr);color:var(--tx);font:400 16px/1.6 Poppins,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Playfair Display",serif;line-height:1.15}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+.volver{display:inline-block;margin:14px 0 0;color:var(--bo);font-weight:500;font-size:14px;text-decoration:none}
+.hero{background:var(--bo);color:var(--cr);padding:60px 0 66px;position:relative;overflow:hidden;text-align:center}
+.hero:before,.hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(235,201,201,.28),transparent 70%);animation:fl 9s ease-in-out infinite}
+.hero:before{left:-90px;top:-80px}.hero:after{right:-100px;bottom:-120px;animation-delay:-4s}
+@keyframes fl{50%{transform:translate(30px,24px) scale(1.12)}}
+.ey{letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--ro);position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,7vw,64px);margin:12px 0 10px;position:relative;z-index:1}.hero h1 em{color:var(--ro);font-style:italic}
+.hero p{max-width:640px;margin:0 auto;color:var(--ro2);position:relative;z-index:1}
+.num4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px;position:relative;z-index:1}
+.num4 div{background:rgba(255,255,255,.09);border:1px solid rgba(235,201,201,.3);border-radius:18px;padding:14px;transition:.3s}.num4 div:hover{transform:translateY(-4px) rotate(-1deg);background:rgba(255,255,255,.15)}
+.num4 b{display:block;font:700 30px "Playfair Display",serif;color:var(--ro)}.num4 span{font-size:12px;color:var(--ro2)}
+nav{position:sticky;top:0;z-index:30;background:rgba(246,239,230,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--ro)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}nav .w::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;border:1px solid var(--ro);background:#fff;color:var(--bo);border-radius:99px;padding:7px 14px;font:500 13px Poppins;text-decoration:none;transition:.2s}
+nav a:hover{background:var(--ro2)}nav a.on{background:var(--bo);color:var(--cr);border-color:var(--bo)}
+section{padding:50px 0 18px;scroll-margin-top:56px}
+section h2{font-size:clamp(26px,5vw,40px);color:var(--bo);margin:6px 0 8px}
+.k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
+.lead{color:var(--mu);max-width:700px;margin-bottom:22px}
+.ojo{background:var(--ro2);border-left:5px solid var(--bo);border-radius:0 18px 18px 0;padding:16px 20px;margin:22px 0 0}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--ro);border-radius:22px;padding:20px;transition:.25s}.card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(110,30,46,.13)}
+.card .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bo);color:var(--cr);font-size:20px;margin-bottom:10px}
+.card h3{font-size:22px;color:var(--bo);margin-bottom:6px}
+.card .cuando{display:inline-block;background:var(--ro2);color:var(--bo);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:500;margin-bottom:8px}
+.card ul{padding-left:18px;font-size:14px}.card li{margin:3px 0}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start}
+/* pantallas ilustradas */
+.pant{background:#fff;border:1px solid var(--ro);border-radius:22px;overflow:hidden;box-shadow:0 12px 30px rgba(110,30,46,.1)}
+.pant .bar{background:var(--ro2);padding:8px 14px;font-size:12px;color:var(--mu);display:flex;gap:6px;align-items:center}
+.pant .bar i{width:9px;height:9px;border-radius:50%;background:var(--ro);display:inline-block}
+.pant .bd{padding:16px}
+.ilus{font-size:11px;color:var(--mu);text-align:center;padding:6px 0 10px;font-style:italic}
+.prod{display:flex;gap:12px;align-items:center;border-bottom:1px dashed var(--ro);padding-bottom:12px;margin-bottom:12px}
+.thumb{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--bo),var(--bo2));color:var(--cr);display:grid;place-items:center;font-size:22px;flex:none}
+.prod b{display:block;font-size:15px}.prod span{font-size:12px;color:var(--mu)}.prod .pr{margin-left:auto;font-weight:600;color:var(--bo)}
+.bump{display:flex;gap:10px;align-items:flex-start;border:2px dashed var(--bo2);background:#fff8f6;border-radius:14px;padding:10px 12px;margin:8px 0;cursor:pointer;transition:.2s;position:relative}
+.bump:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(110,30,46,.12)}
+.bump.on{background:var(--ro2);border-style:solid}
+.bump input{width:20px;height:20px;accent-color:var(--bo);margin-top:3px;flex:none}
+.bump .t{font-weight:600;font-size:14px;color:var(--bo)}.bump .d{font-size:12px;color:var(--mu)}
+.bump .p{margin-left:auto;font-weight:600;white-space:nowrap}
+.bump .tag{position:absolute;top:-9px;right:12px;background:var(--bo);color:var(--cr);font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:2px 10px}
+.todas{display:flex;gap:10px;align-items:center;font-size:13px;background:#fff;border:1px solid var(--ro);border-radius:12px;padding:8px 12px;margin:8px 0}
+.todas input{accent-color:var(--bo);width:18px;height:18px}
+.tot{display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--bo);margin-top:12px;padding-top:12px;font-weight:600}
+.tot b{font:700 28px "Playfair Display",serif;color:var(--bo);transition:.3s}
+.pagar{display:block;width:100%;margin-top:10px;background:var(--bo);color:var(--cr);border:0;border-radius:99px;padding:13px;font:600 15px Poppins;position:relative;overflow:hidden}
+.pagar:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:br 3s infinite}
+@keyframes br{to{left:130%}}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;margin-top:12px}
+.ctl input[type=range]{accent-color:var(--bo);flex:1;min-width:120px}
+.nota{background:var(--ro2);border-radius:14px;padding:10px 14px;font-size:13px;margin-top:12px}
+/* oferta post compra */
+.ok{background:#e9f7f0;color:var(--ok);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:500;text-align:center;margin-bottom:12px}
+.of{border:2px solid var(--bo);border-radius:18px;padding:16px;text-align:center;background:linear-gradient(180deg,#fff,var(--ro2))}
+.of h4{font:700 22px "Playfair Display",serif;color:var(--bo);margin:6px 0}
+.of .badge{display:inline-block;background:var(--bo);color:var(--cr);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:3px 12px}
+.of .pp{font-size:14px;color:var(--mu)}.of .pp s{margin-right:6px}.of .pp b{font-size:24px;color:var(--bo)}
+.b{border:0;border-radius:99px;padding:11px 20px;font:600 14px Poppins;cursor:pointer;transition:.2s}
+.b.p{background:var(--bo);color:var(--cr)}.b.p:hover{background:var(--bo2);transform:translateY(-2px)}
+.b.s{background:#fff;color:var(--bo);border:1px solid var(--bo)}.b.s:hover{background:var(--ro2)}
+.b.l{background:none;color:var(--mu);text-decoration:underline;font-weight:400;padding:8px}
+.sim-fin{text-align:center;padding:10px}
+.sim-fin h4{font:700 24px "Playfair Display",serif;color:var(--bo)}
+/* mapa */
+.mapa{display:flex;flex-direction:column;align-items:center;gap:0;margin:10px 0}
+.nodo{border-radius:16px;padding:10px 16px;font-size:14px;text-align:center;min-width:200px;border:1px solid var(--ro);background:#fff;transition:.2s}
+.nodo:hover{transform:scale(1.04)}
+.nodo.m{background:var(--bo);color:var(--cr);border-color:var(--bo)}
+.nodo.u{background:#e9f7f0;border-color:#9bd4bd}
+.nodo.d{background:#fff3e0;border-color:#f0c88a}
+.nodo.g{background:var(--ro2)}
+.fl{width:2px;height:18px;background:var(--bo2);position:relative}
+.fl:after{content:"";position:absolute;bottom:-3px;left:-4px;border:5px solid transparent;border-top:7px solid var(--bo2)}
+.ram{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:560px}
+.ram>div{display:flex;flex-direction:column;align-items:center}
+.lab{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin:4px 0}
+/* calculadora */
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.calc label{font-size:12px;color:var(--mu);display:block}
+.calc input,.in{width:100%;border:1px solid var(--ro);border-radius:12px;padding:9px 12px;font:400 15px Poppins;background:#fff;color:var(--tx)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.res div{background:var(--bo);color:var(--cr);border-radius:16px;padding:14px;text-align:center}
+.res b{display:block;font:700 28px "Playfair Display",serif;color:var(--ro)}.res span{font-size:12px}
+/* pasos */
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--ro);background:#fff;color:var(--bo);border-radius:99px;padding:9px 18px;font:500 14px Poppins;cursor:pointer;transition:.2s}
+.tabs button.on{background:var(--bo);color:var(--cr);border-color:var(--bo)}
+.paso{display:flex;gap:14px;background:#fff;border:1px solid var(--ro);border-radius:20px;padding:16px;margin-bottom:12px;transition:.25s}
+.paso.hecho{background:#f1faf6;border-color:#9bd4bd}
+.paso .ck{flex:none;width:30px;height:30px;border:2px solid var(--bo);border-radius:50%;display:grid;place-items:center;cursor:pointer;color:transparent;font-weight:700;background:#fff}
+.paso.hecho .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.paso h4{font:600 16px Poppins;color:var(--bo)}.paso p{font-size:14px;color:var(--tx);margin-top:2px}
+.paso .ruta{display:inline-block;background:var(--ro2);border-radius:8px;padding:1px 8px;font-size:12.5px;color:var(--bo);font-weight:500}
+.prog{height:10px;background:var(--ro);border-radius:99px;overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--bo);width:0;transition:.4s}
+/* estilos */
+.estilos{display:flex;flex-wrap:wrap;gap:8px}
+.estilos span{background:#fff;border:1px solid var(--ro);border-radius:99px;padding:6px 14px;font-size:13px;color:var(--bo);transition:.2s;cursor:default}
+.estilos span:hover{background:var(--bo);color:var(--cr);transform:translateY(-2px) rotate(-1deg)}
+/* pedidos */
+.ped{background:#fff;border:1px solid var(--ro);border-radius:22px;padding:18px;margin-bottom:14px}
+.ped h3{font-size:21px;color:var(--bo);margin-bottom:2px}
+.ped .cuando2{font-size:13px;color:var(--mu);margin-bottom:8px}
+.fr{background:var(--ro2);border-radius:14px;padding:12px 14px;font-size:13.5px;white-space:pre-wrap;max-height:230px;overflow:auto}
+.ped button{margin-top:8px;width:100%}
+details{background:var(--ro2);border-radius:14px;padding:10px 14px;font-size:14px;margin:8px 0}summary{cursor:pointer;font-weight:500;color:var(--bo)}
+details p{margin-top:6px}
+.err{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.err div{background:#fff;border:1px solid var(--ro);border-left:5px solid var(--bo2);border-radius:14px;padding:12px 14px;font-size:14px}
+.err b{color:var(--bo);display:block}
+.rv{opacity:0;transform:translateY(22px);transition:.6s}.rv.vis{opacity:1;transform:none}
+#ts{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:var(--bo);color:var(--cr);padding:12px 20px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;z-index:99;pointer-events:none}#ts.on{opacity:1;transform:translate(-50%,0)}
+.sp{position:fixed;pointer-events:none;z-index:98;font-size:18px;animation:sp .9s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:40px 18px 60px}
+</style></head><body>
+<div class="w"><a class="volver" href="../">← Volver al reto</a></div>
+<header class="hero"><div class="w">
+<div class="ey">Regalo del día 5 · Opcional: tu tienda</div>
+<h1>Vendé más en <em>cada compra</em></h1>
+<p>Order bumps, upsells y downsells en Impultienda: qué son, cuándo aparece cada uno, cómo se arman paso a paso y los pedidos para que tu Claude te ayude. Probalo con el simulador antes de tocar tu tienda.</p>
+<div class="num4"><div><b>3</b><span>ofertas distintas</span></div><div><b>1 clic</b><span>para aceptar un upsell</span></div><div><b>0</b><span>código: se arma desde el panel</span></div><div><b>8</b><span>pedidos listos para pegar</span></div></div>
+</div></header>
+<nav><div class="w">
+<a href="#que">Qué son</a><a href="#sim">Simulador</a><a href="#mapa">Mapa</a><a href="#calc">Calculadora</a><a href="#pasos">Paso a paso</a><a href="#look">Cómo se ven</a><a href="#pedidos">Pedidos para Claude</a><a href="#ojo">Errores comunes</a>
+</div></nav>
+<main class="w">
+
+<section id="que"><div class="k">Lo primero</div><h2>Tres ofertas, tres momentos</h2>
+<p class="lead">La persona ya decidió comprar. Con estas ofertas le mostrás algo que la ayuda a llegar más lejos, sin empujar. Cada una aparece en un momento distinto.</p>
+<div class="g3">
+<div class="card rv"><div class="n">☑️</div><span class="cuando">ANTES de pagar</span><h3>Order bump</h3><p>Una casilla dentro del checkout: «¿Querés sumar esto a tu compra?». Es un complemento chico y barato del producto principal.</p><ul><li>Se paga junto con la compra</li><li>Se ve en el mismo checkout</li><li>Funciona con cualquier medio de pago, también transferencia</li></ul></div>
+<div class="card rv"><div class="n">⚡</div><span class="cuando">DESPUÉS de pagar</span><h3>Upsell post-compra</h3><p>Una página de oferta que aparece apenas se aprobó el pago. Se acepta con <b>un solo clic</b> y no vuelve a pedir la tarjeta.</p><ul><li>Es un producto más grande o complementario</li><li>Puede haber varias ofertas encadenadas</li><li>No sale en ventas por transferencia</li></ul></div>
+<div class="card rv"><div class="n">🎁</div><span class="cuando">SI DICE QUE NO</span><h3>Downsell</h3><p>Si la persona rechaza un upsell, le mostrás el mismo producto (o uno más chico) con un descuento mayor. Es la segunda oportunidad.</p><ul><li>Se arma debajo de cada upsell, en la rama «rechazado»</li><li>En el funnel automático arranca en 40 % de descuento</li></ul></div>
+</div>
+<div class="ojo rv"><b>Dos sistemas, dos lugares del panel.</b> Los order bumps se arman en los <b>productos o embudos del checkout</b>. Los upsells y downsells post-compra se arman en <b>Marketing → «Upsells post-compra»</b>. No se mezclan.</div>
+</section>
+
+<section id="sim"><div class="k">Probalo vos</div><h2>Simulador: lo que ve tu compradora</h2>
+<p class="lead">A la izquierda, el checkout con order bumps (tildá las casillas). A la derecha, lo que pasa justo después de pagar. Son pantallas de ejemplo, no tu tienda real.</p>
+<div class="dos">
+<div>
+<div class="pant"><div class="bar"><i></i><i></i><i></i> &nbsp;checkout · ilustración</div><div class="bd">
+<div class="prod"><div class="thumb">📖</div><div><b>Mi producto principal</b><span>Entrega inmediata por mail</span></div><div class="pr" id="pPr">$27</div></div>
+<div class="k" style="margin:6px 0">Sumá a tu compra</div>
+<label class="bump" data-i="0"><span class="tag">oferta</span><input type="checkbox"><div><div class="t">Planner imprimible</div><div class="d">Para llevar el seguimiento día a día</div></div><div class="p">$7</div></label>
+<label class="bump" data-i="1"><input type="checkbox"><div><div class="t">Audios de calma</div><div class="d">5 audios guiados de 5 minutos</div></div><div class="p">$9</div></label>
+<label class="bump" data-i="2"><input type="checkbox"><div><div class="t">Guía de rituales</div><div class="d">Rutinas simples para la mañana</div></div><div class="p">$5</div></label>
+<label class="todas" id="tdsF"><input type="checkbox" id="tds"><span id="tdsT">Agregar todas las ofertas con 20 % de descuento</span></label>
+<div class="tot"><span>Total</span><b id="tot">$27.00</b></div>
+<button class="pagar" type="button">Pagar</button>
+</div></div>
+<div class="ctl"><span>Descuento por «agregar todas»:</span><input type="range" id="dsc" min="0" max="50" value="20"><b id="dscV">20 %</b></div>
+<div class="nota" id="notaS">Tildá un bump y mirá cómo sube el total.</div>
+</div>
+
+<div>
+<div class="pant"><div class="bar"><i></i><i></i><i></i> &nbsp;después del pago · ilustración</div><div class="bd" id="pc"></div></div>
+<div class="nota">La oferta del ejemplo usa un 15 % de descuento para el upsell y un 40 % para el downsell: son los valores con los que arranca el armado automático de Impultienda. Después los cambiás a tu gusto.</div>
+</div>
+</div>
+</section>
+
+<section id="mapa"><div class="k">El recorrido completo</div><h2>Mapa de tu embudo</h2>
+<p class="lead">Así queda el camino de una compradora. Cada oferta tiene dos salidas: si acepta, sigue con la próxima; si rechaza, le sale un downsell.</p>
+<div class="mapa">
+<div class="nodo m">🛍️ Compra el producto principal</div><div class="fl"></div>
+<div class="nodo g">☑️ Order bumps en el checkout<br><small>(se suman al pago)</small></div><div class="fl"></div>
+<div class="nodo m">💳 Pago aprobado</div><div class="fl"></div>
+<div class="nodo u">⚡ Upsell 1 <small>(15 %)</small></div>
+<div class="ram"><div><div class="lab">Acepta</div><div class="fl"></div><div class="nodo u">⚡ Upsell 2 <small>(20 %)</small></div></div><div><div class="lab">Rechaza</div><div class="fl"></div><div class="nodo d">🎁 Downsell <small>(40 %)</small></div></div></div>
+<div class="fl"></div><div class="nodo g">🙏 Página de agradecimiento y entrega</div>
+</div>
+<div class="ojo">En cualquier rama vacía podés elegir «Conectar a una existente…» (saltar a otra oferta) o «Copiar de una oferta existente…» (crea una oferta nueva con el mismo diseño). El ícono «Intercambiar lugar» cambia el orden de dos ofertas.</div>
+</section>
+
+<section id="calc"><div class="k">Los números</div><h2>Calculadora: cuánto suma</h2>
+<p class="lead">Poné valores de ejemplo (o los tuyos cuando tengas ventas) y mirá cuánto sube lo que cobrás en promedio por cada compra. Es una cuenta, no una promesa: tus porcentajes reales los vas a ver en el panel.</p>
+<div class="calc">
+<div><label>Precio del producto principal</label><input type="number" id="c1" value="27" min="1"></div>
+<div><label>Precio del bump</label><input type="number" id="c2" value="7" min="0"></div>
+<div><label>% que acepta el bump</label><input type="number" id="c3" value="20" min="0" max="100"></div>
+<div><label>Precio del upsell (ya con descuento)</label><input type="number" id="c4" value="31" min="0"></div>
+<div><label>% que acepta el upsell</label><input type="number" id="c5" value="8" min="0" max="100"></div>
+<div><label>Compras por mes</label><input type="number" id="c6" value="100" min="1"></div>
+</div>
+<div class="res"><div><b id="r1">$27</b><span>cobrás por compra, solo producto</span></div><div><b id="r2">$29</b><span>cobrás por compra, con ofertas</span></div><div><b id="r3">+$0</b><span>extra cada mes</span></div></div>
+</section>
+
+<section id="pasos"><div class="k">Manos a la obra</div><h2>Paso a paso en Impultienda</h2>
+<p class="lead">Elegí el tipo de tienda que tenés. Tildá cada paso cuando lo termines: tu avance queda guardado en este celu o compu.</p>
+<div class="tabs" id="tabsP"><button class="on" data-t="clas">Tienda clásica (con landing)</button><button data-t="chk">Tienda de checkout</button><button data-t="post">Post-compra (las dos)</button></div>
+<div class="prog"><i id="progB"></i></div>
+<div id="pasosL"></div>
+<div class="ojo">🎥 Dentro del panel de Impultienda, en <b>Tutoriales</b>, hay videos cortos para cada parte: «Sumá upsells a tu checkout», «Armá tus upsells post-compra», «Upsells post-compra automáticos» y «Analizá tus upsells post-compra».</div>
+<p class="lead" style="margin-top:18px">¿Todavía no tenés tienda? Abrila gratis con mi código <b>ROMIMANIFIESTA</b> (45 días gratis + 50 % de descuento) desde <a href="https://impultienda.ar/register?ref=94926BCB" target="_blank" rel="noopener" style="color:var(--bo)">este link</a>.</p>
+</section>
+
+<section id="look"><div class="k">Que se vea lindo</div><h2>Cómo se ven tus bumps</h2>
+<p class="lead">En Diseño de checkout → sección «Order bumps» (o en el editor de cada embudo) elegís el estilo de la tarjeta, el texto del botón y más. Hay 15 estilos:</p>
+<div class="estilos"><span>Minimalista</span><span>Clásica</span><span>Título + footer</span><span>Recuadro punteado</span><span>Oferta especial</span><span>Tijerita</span><span>Cordel</span><span>Estallido</span><span>Moñito</span><span>Instantánea</span><span>Letrero</span><span>Al toque</span><span>Llave</span><span>Resaltador</span><span>Última oportunidad</span></div>
+<div class="g3" style="margin-top:18px">
+<div class="card rv"><h3>🎛️ Qué podés cambiar</h3><ul><li>Estilo de la tarjeta y su acento</li><li>Color del botón (vacío = automático)</li><li>Texto «Sumá a tu compra» (hasta 60 caracteres)</li><li>Texto del botón (vacío = «+ Agregar a tu compra»)</li><li>Mostrar o no la descripción, y entera o cortada</li></ul></div>
+<div class="card rv"><h3>🧺 «Agregar todas»</h3><p style="font-size:14px">Con 2 o más bumps podés prender la fila «Agregar todas las ofertas». Además podés darle un descuento de 1 a 90 % cuando la persona los tiene todos tildados. Si destilda uno, vuelven al precio normal.</p></div>
+<div class="card rv"><h3>↕️ Lugar y orden</h3><p style="font-size:14px">El lugar de los bumps es fijo: justo antes del botón de pago (en computadora, columna derecha). Con «Pago al final» el formulario de pago baja debajo de los bumps, así ven todo antes de cargar la tarjeta. El orden entre bumps se cambia con «Mover antes / Mover después».</p></div>
+</div>
+<div class="card rv" style="margin-top:14px"><h3>✍️ Probá tu título</h3><p style="font-size:14px;margin-bottom:8px">Un buen título de bump es corto y se entiende solo. La idea es que tenga entre 30 y 40 caracteres.</p><input class="in" id="tit" placeholder="Escribí el título de tu bump…" maxlength="80"><div class="nota" id="titR">Escribí algo y te digo cómo va.</div></div>
+</section>
+
+<section id="pedidos"><div class="k">Lo hace tu Claude</div><h2>Pedidos para pegar en tu Claude</h2>
+<p class="lead">Copiá el que necesites. Si tenés conectado el conector de Impultienda en tu Claude, él mismo puede crear las ofertas (siempre te muestra una vista previa y espera tu OK). Si no, te guía con los pasos del panel.</p>
+<div id="pedL"></div>
+</section>
+
+<section id="ojo"><div class="k">Para no tropezar</div><h2>Errores comunes</h2>
+<div class="err">
+<div><b>El bump no aparece</b>Un upsell marcado «Solo post-compra» no sale como bump. Y no hay un interruptor para prender bumps: salen solos.</div>
+<div><b>Probé y no me salió la oferta post-compra</b>Si en la compra de prueba tildaste ese mismo producto como bump, no te lo vuelve a ofrecer. Tampoco sale con pago por transferencia.</div>
+<div><b>El funnel no muestra nada</b>Tiene que figurar «Activo»: no «Pausado» ni «Se activa al completarse» (le falta un producto con archivo o un precio mayor a 0).</div>
+<div><b>No me deja crear la oferta</b>Crear o sumar ofertas post-compra no está disponible en el plan gratuito.</div>
+<div><b>Me quedé sin lugar</b>Los bumps cuentan contra el «cupo de upsells» de tu plan. Un downsell del mismo producto no ocupa otro lugar; uno con otro producto, sí.</div>
+<div><b>Sin contenido no hay entrega</b>El producto del bump o del upsell necesita su archivo cargado para poder entregarse.</div>
+</div>
+<div class="ojo"><b>Las reglas de Romi.</b> Calidad antes que cantidad: pocos bumps y buenos. Un ítem es bono <b>o</b> upsell, nunca los dos. Un checkout nuevo sale sin bump: se suma cuando ya hay ventas. El funnel post-compra, en cambio, va activo desde el primer día. Si un bump casi no se acepta, probá cada 3 días un mejor mockup y un mejor nombre.</div>
+</section>
+</main>
+<footer>🤍 Hecho para las compradoras del taller «De la idea a tu app» · Romi</footer>
+<div id="ts"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const aviso=m=>{const t=$("#ts");t.textContent=m;t.classList.add("on");clearTimeout(aviso.h);aviso.h=setTimeout(()=>t.classList.remove("on"),2200)};
+function chispas(x,y){for(let i=0;i<10;i++){const s=document.createElement("div");s.className="sp";s.textContent=["✨","🤍","⭐"][i%3];s.style.left=x+"px";s.style.top=y+"px";s.style.setProperty("--dx",(Math.random()*160-80)+"px");s.style.setProperty("--dy",(Math.random()*-120-20)+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
+function copiar(t,e){const f=()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()};(navigator.clipboard?navigator.clipboard.writeText(t).catch(f):Promise.resolve(f())).then(()=>aviso("¡Copiado! Pegalo en tu Claude 🤍"));if(e)chispas(e.clientX,e.clientY)}
+const $$$=n=>"$"+(Math.round(n*100)/100).toFixed(n%1?2:0);
+
+/* ---- simulador checkout ---- */
+const BP=[7,9,5],MAIN=27;
+function totS(){const ch=$$(".bump input"),on=ch.map(c=>c.checked),n=on.filter(Boolean).length,all=n===3,d=+$("#dsc").value;
+ $$(".bump").forEach((b,i)=>b.classList.toggle("on",on[i]));
+ let s=0;BP.forEach((p,i)=>{if(on[i])s+=p});const desc=all&&d>0?s*d/100:0;const t=MAIN+s-desc;
+ $("#tot").textContent=$$$(t);$("#tds").checked=all;$("#dscV").textContent=d+" %";$("#tdsT").textContent=d>0?"Agregar todas las ofertas con "+d+" % de descuento":"Agregar todas las ofertas a mi compra";
+ $("#notaS").innerHTML=n===0?"Tildá un bump y mirá cómo sube el total.":all&&d>0?"Con los 3 bumps y "+d+" % de descuento, ahorra <b>"+$$$(desc)+"</b> y paga "+$$$(t)+" en lugar de "+$$$(MAIN)+".":"Cada bump suma a la compra: pasaste de "+$$$(MAIN)+" a <b>"+$$$(t)+"</b>."}
+$$(".bump input").forEach(c=>c.addEventListener("change",e=>{totS();if(c.checked)chispas(e.clientX||innerWidth/2,e.clientY||300)}));
+$("#tds").addEventListener("change",e=>{$$(".bump input").forEach(c=>c.checked=e.target.checked);totS()});
+$("#dsc").addEventListener("input",totS);totS();
+
+/* ---- simulador post-compra ---- */
+const PC={paso:0};
+function pc(){const c=$("#pc");let h="";
+ if(PC.paso===0)h='<div class="ok">✅ ¡Pago aprobado! Tu compra está confirmada</div><div class="of"><span class="badge">Solo por hoy · tu compra</span><div style="font-size:42px;margin-top:6px">🎧</div><h4>Pack completo de meditaciones</h4><p class="pp"><s>$37</s> <b>$31.45</b><br>15 % de descuento · se suma con un clic</p><div style="display:grid;gap:6px;margin-top:12px"><button class="b p" data-a="si">Sí, quiero agregarlo</button><button class="b l" data-a="no">No, gracias</button></div></div>';
+ else if(PC.paso===1)h='<div class="of" style="background:linear-gradient(180deg,#fff,#fff3e0);border-color:#e0a553"><span class="badge" style="background:#c9861f">Última oportunidad</span><div style="font-size:42px;margin-top:6px">🎧</div><h4>¿Te lo dejo más accesible?</h4><p class="pp"><s>$37</s> <b>$22.20</b><br>40 % de descuento · mismo pack</p><div style="display:grid;gap:6px;margin-top:12px"><button class="b p" data-a="si2">Sí, lo quiero así</button><button class="b l" data-a="no2">No, gracias</button></div></div>';
+ else h='<div class="sim-fin"><div style="font-size:42px">🙏</div><h4>'+(PC.paso===2?"¡Sumaste el upsell!":PC.paso===3?"¡Sumaste el downsell!":"Gracias por tu compra")+'</h4><p style="font-size:14px;color:var(--mu);margin:6px 0 12px">'+(PC.paso===4?"Recibís tu producto en el mail. La próxima compradora puede decir que sí.":"Se cobró con un clic, sin cargar la tarjeta de nuevo. Revisá tu mail para la entrega.")+'</p><button class="b s" data-a="re">↺ Probar de nuevo</button></div>';
+ c.innerHTML=h}
+$("#pc").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;PC.paso=a==="si"?2:a==="no"?1:a==="si2"?3:a==="no2"?4:0;if(a==="si"||a==="si2")chispas(e.clientX,e.clientY);pc()});pc();
+
+/* ---- calculadora ---- */
+function calc(){const v=i=>+$("#c"+i).value||0,p=v(1),b=v(2),pb=v(3)/100,u=v(4),pu=v(5)/100,m=v(6);
+ const t=p+b*pb+u*pu;$("#r1").textContent=$$$(p);$("#r2").textContent=$$$(t);$("#r3").textContent="+"+$$$((t-p)*m)}
+$$(".calc input").forEach(i=>i.addEventListener("input",calc));calc();
+
+/* ---- pasos ---- */
+const PASOS={
+clas:[
+["Creá el bump como ebook de tipo upsell","Abrí tu tienda y entrá a <span class='ruta'>Diseño de ebooks</span>. Agregá el producto complementario como ebook de tipo <b>upsell</b>."],
+["Cargá su contenido","El bump necesita su archivo (PDF o generado) para poder entregarse. Sin contenido no hay entrega."],
+["Elegí si es bump o solo post-compra","Si prendés «Disponible solo en post-compra», no sale como bump y queda para después del pago."],
+["Revisá el orden","Con dos upsells o más, en la tarjeta tocá los tres puntos → <span class='ruta'>Mover antes</span> / <span class='ruta'>Mover después</span>."],
+["Diseñá cómo se ve","<span class='ruta'>Diseño de checkout → Order bumps</span>: estilo de tarjeta, texto del botón, descripción, fila «Agregar todas»."],
+["Hacé una compra de prueba","Abrí tu checkout, tildá el bump y revisá que el total suba y que el mail de entrega llegue."]],
+chk:[
+["Creá el producto del bump","En <span class='ruta'>Productos del checkout</span> creá un producto con rol <b>upsell</b>."],
+["Elegí «Order bump»","En «¿Cómo se ofrece el upsell?» elegí <b>Order bump</b> (la otra opción es «Solo post-compra»)."],
+["Sumalo al embudo","Entrá al embudo del producto principal y, en su sección <span class='ruta'>Upsells</span>, agregá el producto."],
+["Cargá el contenido","El producto necesita su archivo para entregarse."],
+["Diseñá cómo se ve","<span class='ruta'>Diseño de checkout → Order bumps</span> (o el editor de cada embudo): estilo, textos, «Agregar todas»."],
+["Hacé una compra de prueba","Tildá el bump, pagá de prueba y mirá que se entregue todo."]],
+post:[
+["Marcá tus upsells «solo post-compra»","Los productos que querés ofrecer después de pagar se marcan así para que no salgan también como bump."],
+["Entrá a Marketing → Upsells post-compra","Ahí tocás <span class='ruta'>Nuevo funnel</span>. Si tu tienda todavía no tiene ninguno, te propone «Disparar siempre»."],
+["Elegí el modo","«Disparar siempre»: una cadena de ofertas después de cualquier compra. «Por producto principal»: uno para varios productos. «Automático»: uno por producto o combinación (más relevante, pero más para editar)."],
+["Armá la primera oferta","En un funnel vacío tocá <span class='ruta'>Crear primera oferta</span>, elegí el producto, el descuento y el diseño."],
+["Sumá el downsell","Debajo de cada oferta hay dos ramas: en <b>rechazado</b> creás el downsell con un descuento más fuerte."],
+["Activá el funnel","Tiene que figurar «Activo». Pausar no borra nada: los compradores van directo al agradecimiento."],
+["Mirá las métricas","Botón <span class='ruta'>Analytics</span>: revenue, vistas, aceptadas, cobradas y conversión, por oferta y por funnel."]]
+};
+let tabP="clas",hp={};try{hp=JSON.parse(localStorage.getItem("bumps-v1")||"{}")}catch(e){}
+function pasos(){const L=PASOS[tabP],h=hp[tabP]||[];$("#pasosL").innerHTML=L.map((p,i)=>'<div class="paso'+(h.includes(i)?" hecho":"")+'"><div class="ck" data-i="'+i+'">✓</div><div><h4>'+(i+1)+'. '+p[0]+'</h4><p>'+p[1]+'</p></div></div>').join("");
+ $("#progB").style.width=Math.round(h.length/L.length*100)+"%"}
+$("#pasosL").addEventListener("click",e=>{const c=e.target.closest(".ck");if(!c)return;const i=+c.dataset.i,h=hp[tabP]=hp[tabP]||[];const k=h.indexOf(i);if(k>-1)h.splice(k,1);else{h.push(i);chispas(e.clientX,e.clientY);if(h.length===PASOS[tabP].length)aviso("🎉 ¡Listo este tramo!")}try{localStorage.setItem("bumps-v1",JSON.stringify(hp))}catch(x){}pasos()});
+$("#tabsP").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tabP=b.dataset.t;$$("#tabsP button").forEach(x=>x.classList.toggle("on",x===b));pasos()});pasos();
+
+/* ---- título ---- */
+$("#tit").addEventListener("input",e=>{const n=e.target.value.trim().length,r=$("#titR");r.textContent=n===0?"Escribí algo y te digo cómo va.":n<30?n+" caracteres: corto. Podés sumar una palabra que diga el beneficio.":n<=40?n+" caracteres: ¡justo en el rango! ✨":n+" caracteres: largo. Probá acortarlo para que se lea de un vistazo."});
+
+/* ---- pedidos ---- */
+const PED=[
+["1 · Ideas de order bump para mi producto","Antes de armarlos","Quiero ideas de order bumps para mi producto [ESCRIBÍ ACÁ TU PRODUCTO Y SU PRECIO]. Proponeme 5 ideas de complementos chicos y baratos (un planner, una guía corta, audios, una plantilla…) que de verdad ayuden a mi compradora a llegar más lejos. Para cada una: nombre de 30 a 40 caracteres, qué incluye en una línea y un precio sugerido bajo (que se decida casi sin pensar). Nada de promesas exageradas ni cosas que no existan. Esperá mi OK antes de crear nada."],
+["2 · Crear el producto del bump con su contenido","Después de elegir la idea","Elegí la idea número [N]. Armame el producto completo: el contenido (en un PDF lindo con mi estilo y mis colores) y una imagen/mockup para la tarjeta del bump. Mostrámelo antes de cargarlo y esperá mi OK."],
+["3 · Cargar el bump en mi tienda de Impultienda","Con el conector conectado","Usá mi conector de Impultienda. Mirá primero qué tipo de tienda tengo y cuántos upsells me permite mi plan. Después cargá el producto [NOMBRE] como order bump (no solo post-compra) con el precio [PRECIO], dejando su contenido cargado para que se entregue. Antes de crear nada, mostrame qué vas a hacer y esperá mi OK. Cuando termine, decime cómo hacer una compra de prueba."],
+["4 · Armar mi funnel post-compra","Upsell + downsell","Usá mi conector de Impultienda. Mirá mi funnel post-compra: si no tengo ninguno, armame uno «Disparar siempre» con mis productos marcados solo post-compra (upsell con descuentos que crecen y un downsell por cada upsell); si ya tengo uno, sumá [PRODUCTO] al final con su downsell. Mostrame una vista previa con los precios reales que va a ver la compradora y esperá mi OK."],
+["5 · Textos de mis ofertas","Títulos y botones","Escribime los textos de mis ofertas con mi voz cálida y simple: para cada bump, título (30-40 caracteres), descripción corta y texto del botón; para el upsell y el downsell, título, subtítulo y botón. Sin urgencia falsa, sin testimonios ni cifras inventadas, sin prometer resultados."],
+["6 · Revisar cómo quedó","Compra de prueba","Guiame para hacer una compra de prueba en mi tienda y revisar: que el bump aparezca y sume bien, que el upsell salga después de pagar (recordá que si tildé ese mismo producto como bump no se ofrece), que el downsell salga si rechazo, y que la entrega llegue por mail. Decime qué mirar en cada paso."],
+["7 · Leer mis números","Cuando ya hay ventas","Mirá las métricas de mi funnel post-compra y de mis ventas. Decime en una tabla simple: qué ofertas se aceptan, cuáles casi no, y qué cambiaría primero (el nombre, el mockup, el precio o el orden). Una sola mejora por vez y esperá mi OK."],
+["8 · Todo junto, para mi tienda","El pedido grande","Quiero armar el sistema completo de ofertas de mi tienda. Paso 1: leé mi ficha, mi producto y mi plan. Paso 2: proponeme 2 order bumps y 2 ofertas post-compra con su downsell, con nombres, precios y qué incluye cada una. Paso 3: esperá mi OK y recién entonces creá todo con mi conector de Impultienda, con vista previa antes de cada cambio. Paso 4: guiame para probarlo con una compra de prueba. Una cosa por vez, sin rehacer lo ya aprobado."]];
+$("#pedL").innerHTML=PED.map((p,i)=>'<div class="ped rv"><h3>'+esc(p[0])+'</h3><div class="cuando2">'+esc(p[1])+'</div><div class="fr">'+esc(p[2])+'</div><button class="b s" data-p="'+i+'">Copiar este pedido</button></div>').join("");
+$("#pedL").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)copiar(PED[+b.dataset.p][2],e)});
+
+/* ---- scroll ---- */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("vis");io.unobserve(x.target)}}),{threshold:.12});
+$$(".rv").forEach(e=>io.observe(e));
+const ss=$$("main section"),sp=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){$$("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}}),{rootMargin:"-30% 0px -60% 0px"});ss.forEach(e=>sp.observe(e));
+</script></body></html>

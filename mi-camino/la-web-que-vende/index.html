@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La web que vende · Guía del día 3 · Romi</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bo:#6e1e2e;--bo2:#8a2a3d;--ro:#ebc9c9;--ro2:#f6e3e1;--cr:#f6efe6;--tx:#2b1a1d;--mu:#7a5f63;--ok:#2f8f6b}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--cr);color:var(--tx);font:400 16px/1.6 Poppins,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Playfair Display",serif;line-height:1.15}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+.volver{display:inline-block;margin:14px 0 0;color:var(--bo);font-weight:500;font-size:14px;text-decoration:none}
+.hero{background:var(--bo);color:var(--cr);padding:60px 0 66px;position:relative;overflow:hidden;text-align:center}
+.hero:before,.hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(235,201,201,.28),transparent 70%);animation:fl 9s ease-in-out infinite}
+.hero:before{left:-90px;top:-80px}.hero:after{right:-100px;bottom:-120px;animation-delay:-4s}
+@keyframes fl{50%{transform:translate(30px,24px) scale(1.12)}}
+.ey{letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--ro);position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,7vw,64px);margin:12px 0 10px;position:relative;z-index:1}.hero h1 em{color:var(--ro);font-style:italic}
+.hero p{max-width:640px;margin:0 auto;color:var(--ro2);position:relative;z-index:1}
+.num4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px;position:relative;z-index:1}
+.num4 div{background:rgba(255,255,255,.09);border:1px solid rgba(235,201,201,.3);border-radius:18px;padding:14px;transition:.3s}.num4 div:hover{transform:translateY(-4px) rotate(-1deg);background:rgba(255,255,255,.15)}
+.num4 b{display:block;font:700 30px "Playfair Display",serif;color:var(--ro)}.num4 span{font-size:12px;color:var(--ro2)}
+nav{position:sticky;top:0;z-index:30;background:rgba(246,239,230,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--ro)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}nav .w::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;border:1px solid var(--ro);background:#fff;color:var(--bo);border-radius:99px;padding:7px 14px;font:500 13px Poppins;text-decoration:none;transition:.2s}
+nav a:hover{background:var(--ro2)}nav a.on{background:var(--bo);color:var(--cr);border-color:var(--bo)}
+section{padding:50px 0 18px;scroll-margin-top:56px}
+section h2{font-size:clamp(26px,5vw,40px);color:var(--bo);margin:6px 0 8px}
+.k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
+.lead{color:var(--mu);max-width:700px;margin-bottom:22px}
+.ojo{background:var(--ro2);border-left:5px solid var(--bo);border-radius:0 18px 18px 0;padding:16px 20px;margin:22px 0 0}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--ro);border-radius:22px;padding:20px;transition:.25s}.card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(110,30,46,.13)}
+.card .n{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bo);color:var(--cr);font-size:20px;margin-bottom:10px}
+.card h3{font-size:22px;color:var(--bo);margin-bottom:6px}
+.card .cuando{display:inline-block;background:var(--ro2);color:var(--bo);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:500;margin-bottom:8px}
+.card ul{padding-left:18px;font-size:14px}.card li{margin:3px 0}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start}
+/* pantallas ilustradas */
+.pant{background:#fff;border:1px solid var(--ro);border-radius:22px;overflow:hidden;box-shadow:0 12px 30px rgba(110,30,46,.1)}
+.pant .bar{background:var(--ro2);padding:8px 14px;font-size:12px;color:var(--mu);display:flex;gap:6px;align-items:center}
+.pant .bar i{width:9px;height:9px;border-radius:50%;background:var(--ro);display:inline-block}
+.pant .bd{padding:16px}
+.ilus{font-size:11px;color:var(--mu);text-align:center;padding:6px 0 10px;font-style:italic}
+.prod{display:flex;gap:12px;align-items:center;border-bottom:1px dashed var(--ro);padding-bottom:12px;margin-bottom:12px}
+.thumb{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--bo),var(--bo2));color:var(--cr);display:grid;place-items:center;font-size:22px;flex:none}
+.prod b{display:block;font-size:15px}.prod span{font-size:12px;color:var(--mu)}.prod .pr{margin-left:auto;font-weight:600;color:var(--bo)}
+.bump{display:flex;gap:10px;align-items:flex-start;border:2px dashed var(--bo2);background:#fff8f6;border-radius:14px;padding:10px 12px;margin:8px 0;cursor:pointer;transition:.2s;position:relative}
+.bump:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(110,30,46,.12)}
+.bump.on{background:var(--ro2);border-style:solid}
+.bump input{width:20px;height:20px;accent-color:var(--bo);margin-top:3px;flex:none}
+.bump .t{font-weight:600;font-size:14px;color:var(--bo)}.bump .d{font-size:12px;color:var(--mu)}
+.bump .p{margin-left:auto;font-weight:600;white-space:nowrap}
+.bump .tag{position:absolute;top:-9px;right:12px;background:var(--bo);color:var(--cr);font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:2px 10px}
+.todas{display:flex;gap:10px;align-items:center;font-size:13px;background:#fff;border:1px solid var(--ro);border-radius:12px;padding:8px 12px;margin:8px 0}
+.todas input{accent-color:var(--bo);width:18px;height:18px}
+.tot{display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--bo);margin-top:12px;padding-top:12px;font-weight:600}
+.tot b{font:700 28px "Playfair Display",serif;color:var(--bo);transition:.3s}
+.pagar{display:block;width:100%;margin-top:10px;background:var(--bo);color:var(--cr);border:0;border-radius:99px;padding:13px;font:600 15px Poppins;position:relative;overflow:hidden}
+.pagar:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:br 3s infinite}
+@keyframes br{to{left:130%}}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;margin-top:12px}
+.ctl input[type=range]{accent-color:var(--bo);flex:1;min-width:120px}
+.nota{background:var(--ro2);border-radius:14px;padding:10px 14px;font-size:13px;margin-top:12px}
+/* oferta post compra */
+.ok{background:#e9f7f0;color:var(--ok);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:500;text-align:center;margin-bottom:12px}
+.of{border:2px solid var(--bo);border-radius:18px;padding:16px;text-align:center;background:linear-gradient(180deg,#fff,var(--ro2))}
+.of h4{font:700 22px "Playfair Display",serif;color:var(--bo);margin:6px 0}
+.of .badge{display:inline-block;background:var(--bo);color:var(--cr);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:3px 12px}
+.of .pp{font-size:14px;color:var(--mu)}.of .pp s{margin-right:6px}.of .pp b{font-size:24px;color:var(--bo)}
+.b{border:0;border-radius:99px;padding:11px 20px;font:600 14px Poppins;cursor:pointer;transition:.2s}
+.b.p{background:var(--bo);color:var(--cr)}.b.p:hover{background:var(--bo2);transform:translateY(-2px)}
+.b.s{background:#fff;color:var(--bo);border:1px solid var(--bo)}.b.s:hover{background:var(--ro2)}
+.b.l{background:none;color:var(--mu);text-decoration:underline;font-weight:400;padding:8px}
+.sim-fin{text-align:center;padding:10px}
+.sim-fin h4{font:700 24px "Playfair Display",serif;color:var(--bo)}
+/* mapa */
+.mapa{display:flex;flex-direction:column;align-items:center;gap:0;margin:10px 0}
+.nodo{border-radius:16px;padding:10px 16px;font-size:14px;text-align:center;min-width:200px;border:1px solid var(--ro);background:#fff;transition:.2s}
+.nodo:hover{transform:scale(1.04)}
+.nodo.m{background:var(--bo);color:var(--cr);border-color:var(--bo)}
+.nodo.u{background:#e9f7f0;border-color:#9bd4bd}
+.nodo.d{background:#fff3e0;border-color:#f0c88a}
+.nodo.g{background:var(--ro2)}
+.fl{width:2px;height:18px;background:var(--bo2);position:relative}
+.fl:after{content:"";position:absolute;bottom:-3px;left:-4px;border:5px solid transparent;border-top:7px solid var(--bo2)}
+.ram{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:560px}
+.ram>div{display:flex;flex-direction:column;align-items:center}
+.lab{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mu);margin:4px 0}
+/* calculadora */
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.calc label{font-size:12px;color:var(--mu);display:block}
+.calc input,.in{width:100%;border:1px solid var(--ro);border-radius:12px;padding:9px 12px;font:400 15px Poppins;background:#fff;color:var(--tx)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.res div{background:var(--bo);color:var(--cr);border-radius:16px;padding:14px;text-align:center}
+.res b{display:block;font:700 28px "Playfair Display",serif;color:var(--ro)}.res span{font-size:12px}
+/* pasos */
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--ro);background:#fff;color:var(--bo);border-radius:99px;padding:9px 18px;font:500 14px Poppins;cursor:pointer;transition:.2s}
+.tabs button.on{background:var(--bo);color:var(--cr);border-color:var(--bo)}
+.paso{display:flex;gap:14px;background:#fff;border:1px solid var(--ro);border-radius:20px;padding:16px;margin-bottom:12px;transition:.25s}
+.paso.hecho{background:#f1faf6;border-color:#9bd4bd}
+.paso .ck{flex:none;width:30px;height:30px;border:2px solid var(--bo);border-radius:50%;display:grid;place-items:center;cursor:pointer;color:transparent;font-weight:700;background:#fff}
+.paso.hecho .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.paso h4{font:600 16px Poppins;color:var(--bo)}.paso p{font-size:14px;color:var(--tx);margin-top:2px}
+.paso .ruta{display:inline-block;background:var(--ro2);border-radius:8px;padding:1px 8px;font-size:12.5px;color:var(--bo);font-weight:500}
+.prog{height:10px;background:var(--ro);border-radius:99px;overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--bo);width:0;transition:.4s}
+/* estilos */
+.estilos{display:flex;flex-wrap:wrap;gap:8px}
+.estilos span{background:#fff;border:1px solid var(--ro);border-radius:99px;padding:6px 14px;font-size:13px;color:var(--bo);transition:.2s;cursor:default}
+.estilos span:hover{background:var(--bo);color:var(--cr);transform:translateY(-2px) rotate(-1deg)}
+/* pedidos */
+.ped{background:#fff;border:1px solid var(--ro);border-radius:22px;padding:18px;margin-bottom:14px}
+.ped h3{font-size:21px;color:var(--bo);margin-bottom:2px}
+.ped .cuando2{font-size:13px;color:var(--mu);margin-bottom:8px}
+.fr{background:var(--ro2);border-radius:14px;padding:12px 14px;font-size:13.5px;white-space:pre-wrap;max-height:230px;overflow:auto}
+.ped button{margin-top:8px;width:100%}
+details{background:var(--ro2);border-radius:14px;padding:10px 14px;font-size:14px;margin:8px 0}summary{cursor:pointer;font-weight:500;color:var(--bo)}
+details p{margin-top:6px}
+.err{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.err div{background:#fff;border:1px solid var(--ro);border-left:5px solid var(--bo2);border-radius:14px;padding:12px 14px;font-size:14px}
+.err b{color:var(--bo);display:block}
+.rv{opacity:0;transform:translateY(22px);transition:.6s}.rv.vis{opacity:1;transform:none}
+#ts{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:var(--bo);color:var(--cr);padding:12px 20px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;z-index:99;pointer-events:none}#ts.on{opacity:1;transform:translate(-50%,0)}
+.sp{position:fixed;pointer-events:none;z-index:98;font-size:18px;animation:sp .9s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:40px 18px 60px}
+
+.chk{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--ro);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:.2s}
+.chk:hover{transform:translateX(4px)}.chk.on{background:#f1faf6;border-color:#9bd4bd}
+.chk input{width:20px;height:20px;accent-color:var(--bo);margin-top:3px;flex:none}
+.chk b{display:block;color:var(--bo);font-size:15px}.chk span{font-size:13px;color:var(--mu)}
+.sc{display:flex;align-items:center;gap:14px;background:var(--bo);color:var(--cr);border-radius:20px;padding:16px 20px;margin:14px 0}
+.sc b{font:700 40px "Playfair Display",serif;color:var(--ro)}.sc span{font-size:14px}
+.tb{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;font-size:13.5px}
+.tb th{background:var(--bo);color:var(--cr);padding:10px;text-align:left;font-weight:500}.tb td{padding:10px;border-top:1px solid var(--ro);vertical-align:top}
+.sec{border:2px dashed var(--bo2);border-radius:18px;padding:14px 16px;margin-bottom:10px;background:#fff;transition:.2s}
+.sec:hover{background:var(--ro2)}.sec h3{font-size:19px;color:var(--bo)}.sec p{font-size:14px;margin-top:2px}
+.sec .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bo);color:var(--cr);font:600 13px Poppins;margin-right:8px}
+.nop{background:#fff3f0;border-left:5px solid #c0524a;border-radius:0 18px 18px 0;padding:16px 20px;margin-top:16px}
+.nop li{margin:3px 0 3px 18px;font-size:14px}
+</style></head>
+<body>
+<div class="w"><a class="volver" href="../">← Volver al reto</a></div>
+<header class="hero"><div class="w">
+<div class="ey">Regalo del día 3 · Creá tu web</div>
+<h1>La web que <em>vende</em></h1>
+<p>Cómo se arma una página que se entiende en 5 segundos y lleva a la persona a tu app o a tu producto. Con lo que aprendimos mirando páginas reales que venden, sin copiar a nadie. Hacé tu checklist, probá tu título y pedile a tu Claude que arme cada parte.</p>
+<div class="num4"><div><b>10</b><span>bloques que no pueden faltar</span></div><div><b>5</b><span>segundos para entender qué ofrecés</span></div><div><b>3</b><span>veces el botón: arriba, medio y final</span></div><div><b>6</b><span>pedidos listos para pegar</span></div></div>
+</div></header>
+<nav><div class="w"><a href="#anat">Anatomía</a><a href="#check">Mi checklist</a><a href="#tit">Mi título</a><a href="#rx">Qué vimos</a><a href="#nocopiar">Qué no hacer</a><a href="#pedidos">Pedidos para Claude</a></div></nav>
+<main class="w">
+
+<section id="anat"><div class="k">El mapa</div><h2>Anatomía de una web que vende</h2>
+<p class="lead">Cada bloque cumple un trabajo. Si falta uno, la persona se pierde o se va. Este es el orden que mejor funciona para una web que presenta tu app o tu producto.</p>
+<div id="secs"></div>
+<div class="ojo"><b>Regla de oro:</b> una página, una sola acción. Todos los botones llevan al mismo lugar. Si ofrecés tres cosas distintas, la persona no elige ninguna.</div>
+</section>
+
+<section id="check"><div class="k">Revisá tu web</div><h2>Mi checklist</h2>
+<p class="lead">Tildá lo que ya tiene tu web. Se guarda en este celu o compu. El puntaje te dice qué mirar primero.</p>
+<div class="sc"><b id="scN">0/14</b><span id="scT">Tildá lo que ya tenés.</span></div>
+<div id="chk"></div>
+</section>
+
+<section id="tit"><div class="k">Lo primero que se lee</div><h2>Probá tu título</h2>
+<p class="lead">El título dice <b>qué logro</b> y <b>para quién</b>, en una frase. Escribilo y mirá cómo va.</p>
+<div class="card"><input class="in" id="t1" placeholder="Ej.: Una app para que [quién] logre [qué] en [cuánto tiempo]" maxlength="140">
+<div id="tR" class="nota">Escribí tu título y te marco qué le falta.</div></div>
+<div class="g3" style="margin-top:14px">
+<div class="card"><h3>✅ Bien</h3><p style="font-size:14px">Habla de ella o él, no de vos. Dice un resultado concreto. Se lee en una respiración.</p></div>
+<div class="card"><h3>⚠️ Flojo</h3><p style="font-size:14px">«Bienvenida a mi web», «Soy coach de…», «La mejor app». No dicen qué gana la persona.</p></div>
+<div class="card"><h3>🔎 Test de los 5 segundos</h3><p style="font-size:14px">Mostrale tu web a alguien 5 segundos. Si no te dice qué ofrecés y para quién, el título no está haciendo su trabajo.</p></div></div>
+</section>
+
+<section id="rx"><div class="k">Lo que aprendimos</div><h2>Qué vimos en 5 páginas reales</h2>
+<p class="lead">Analizamos a fondo cinco páginas que venden productos de bienestar (libros, journals, kits). No copiamos nada: nos quedamos con lo que se repite en las que funcionan.</p>
+<div class="g3">
+<div class="card rv"><h3>1 · Galería con beneficio escrito</h3><p style="font-size:14px">Entre 6 y 8 imágenes reales del producto, cada una con una línea que dice qué logra. Mostrar vale más que explicar.</p></div>
+<div class="card rv"><h3>2 · «Esto es para vos si…»</h3><p style="font-size:14px">Una lista de situaciones que la persona reconoce (hábitos que se pueden observar, no etiquetas). Ella se ve en la página.</p></div>
+<div class="card rv"><h3>3 · Tres verbos como método</h3><p style="font-size:14px">Cómo funciona en tres pasos con verbos simples, por ejemplo «Abrí · Elegí · Escribí». Quita el miedo a empezar.</p></div>
+<div class="card rv"><h3>4 · Qué pasa después del clic</h3><p style="font-size:14px">Una mini línea de tiempo debajo del botón: entrás → recibís el acceso → hacés el primer paso hoy. Baja la duda del último momento.</p></div>
+<div class="card rv"><h3>5 · Preguntas duras respondidas</h3><p style="font-size:14px">«¿Otra cosa más?», «¿Es caro?», «¿Y si no lo uso?». Contestar la objeción de frente da confianza.</p></div>
+<div class="card rv"><h3>6 · Historia que repite el gancho</h3><p style="font-size:14px">Si llegás desde un anuncio o una historia, la página abre con la misma idea. Si no, la persona siente que se equivocó de lugar.</p></div>
+</div>
+<div class="ojo"><b>Palabras de la gente:</b> las páginas que mejor conectan usan expresiones que la persona usaría para describir lo suyo («esa que nadie ve», «5 a 10 minutos por día»). Escuchá cómo hablan tus clientas y usá sus palabras, no las de un manual.</div>
+</section>
+
+<section id="nocopiar"><div class="k">Para no perder confianza</div><h2>Qué NO hacer</h2>
+<div class="nop"><ul>
+<li>Reseñas inventadas, repetidas o escritas en lote. Si no tenés testimonios todavía, no pongas ninguno: ponelos cuando existan y con permiso.</li>
+<li>Descuentos «antes / ahora» con un precio anterior que nunca existió.</li>
+<li>Relojes de cuenta regresiva que se reinician solos o falsa escasez.</li>
+<li>Frases como «aprobado por terapeutas» o «base científica» sin un nombre real que lo respalde.</li>
+<li>Promesas de sanación o de resultados en pocos días.</li>
+<li>Una garantía que se contradice más abajo en la página.</li>
+</ul></div>
+<div class="ojo">Tu web se queda con lo que podés demostrar. Menos promesas, más claridad: así la gente confía.</div>
+</section>
+
+<section id="pedidos"><div class="k">Lo hace tu Claude</div><h2>Pedidos para pegar en tu Claude</h2>
+<p class="lead">Pegalos de a uno, junto con tu web o tu app. Siempre le pedimos que te muestre y espere tu OK.</p>
+<div id="pedL"></div></section>
+</main>
+<footer>🤍 Hecho para las compradoras del taller «De la idea a tu app» · Romi</footer>
+<div id="ts"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const aviso=m=>{const t=$("#ts");t.textContent=m;t.classList.add("on");clearTimeout(aviso.h);aviso.h=setTimeout(()=>t.classList.remove("on"),2200)};
+function chispas(x,y){for(let i=0;i<10;i++){const s=document.createElement("div");s.className="sp";s.textContent=["✨","🤍","⭐"][i%3];s.style.left=x+"px";s.style.top=y+"px";s.style.setProperty("--dx",(Math.random()*160-80)+"px");s.style.setProperty("--dy",(Math.random()*-120-20)+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
+function copiar(t,e){const f=()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()};(navigator.clipboard?navigator.clipboard.writeText(t).catch(f):Promise.resolve(f())).then(()=>aviso("¡Copiado! Pegalo en tu Claude 🤍"));if(e)chispas(e.clientX,e.clientY)}
+const SECS=[
+["Título que promete un logro","Una frase: qué logra y para quién. Con el botón visible arriba, sin bajar."],
+["El problema, con sus palabras","Describí lo que vive tu persona como ella lo cuenta. Que se sienta entendida."],
+["Tu app mostrada","Capturas o tarjetas reales con una línea de beneficio cada una."],
+["Cómo funciona en 3 pasos","Tres verbos simples. Que se vea fácil empezar."],
+["Para quién es (y para quién no)","Una lista «Esto es para vos si…». Elegir con claridad da confianza."],
+["Quién sos y por qué podés ayudar","Tu historia corta, real, con tu cara. Sin títulos inventados."],
+["Qué pasa después del clic","Una mini línea de tiempo: qué recibe y qué hace primero."],
+["Preguntas frecuentes","Las objeciones duras, respondidas de frente."],
+["Botón grande, repetido","Arriba, en el medio y al final. Siempre a la misma acción."],
+["Cierre con calidez","Una última frase tuya y el botón otra vez."]];
+$("#secs").innerHTML=SECS.map((s,i)=>'<div class="sec rv"><h3><span class="num">'+(i+1)+'</span>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div>').join("");
+const CH=[["Mi título dice qué logra y para quién","En una frase, sin hablar de mí"],["Hay un botón visible sin bajar","Y sé a dónde lleva"],["El botón se repite en el medio y al final","Mismo destino siempre"],["Habla del problema con palabras de mi persona","No con palabras técnicas"],["Muestro mi app con capturas o tarjetas","Con una línea de beneficio"],["Explico cómo funciona en 3 pasos","Pasos cortos con verbos"],["Digo para quién es","Y para quién no"],["Cuento quién soy, con mi cara","Real, sin inventar títulos"],["Muestro qué pasa después del clic","Una mini línea de tiempo"],["Tengo preguntas frecuentes","Con las objeciones duras"],["No tengo testimonios inventados","Solo reales y con permiso"],["Sin promesas de sanación ni de resultados rápidos","Solo lo que puedo demostrar"],["Se ve bien en el celular","Lo probé en mi teléfono"],["Usa mis colores y mi letra","Misma marca que mi app"]];
+let hc={};try{hc=JSON.parse(localStorage.getItem("web-v1")||"{}")}catch(e){}
+function chk(){$("#chk").innerHTML=CH.map((c,i)=>'<label class="chk'+(hc[i]?" on":"")+'"><input type="checkbox" data-i="'+i+'"'+(hc[i]?" checked":"")+'><div><b>'+esc(c[0])+'</b><span>'+esc(c[1])+'</span></div></label>').join("");
+ const n=CH.filter((_,i)=>hc[i]).length;$("#scN").textContent=n+"/"+CH.length;
+ $("#scT").textContent=n===0?"Tildá lo que ya tenés.":n<6?"Buen comienzo: mirá primero lo que falta arriba, en el título y el botón.":n<11?"Vas muy bien. Pulí lo que falta.":n<CH.length?"Casi lista. Falta muy poco.":"🎉 ¡Tu web está completa! Probala en el celu y publicala."}
+$("#chk").addEventListener("change",e=>{const i=e.target.dataset.i;if(i===undefined)return;hc[i]=e.target.checked;try{localStorage.setItem("web-v1",JSON.stringify(hc))}catch(x){}chk();if(e.target.checked)chispas(innerWidth/2,300)});chk();
+$("#t1").addEventListener("input",e=>{const v=e.target.value.trim(),n=v.length,r=[];
+ if(!n){$("#tR").textContent="Escribí tu título y te marco qué le falta.";return}
+ if(n<25)r.push("Es muy corto: sumá para quién es.");if(n>110)r.push("Es largo: acortalo para leerlo de una vez.");
+ if(!/\b(vos|tu|tus|te|para)\b/i.test(v))r.push("Hablale a la persona: sumá «vos», «tu» o «para…».");
+ if(/^(bienvenid|soy |hola)/i.test(v))r.push("Empieza hablando de vos: mejor empezá por lo que ella logra.");
+ if(/\b(la mejor|el mejor|incre[ií]ble|revolucion)/i.test(v))r.push("Evitá las palabras grandes sin prueba.");
+ $("#tR").innerHTML=r.length?"⚠️ "+r.map(esc).join("<br>⚠️ "):"✅ ¡Muy bien! Se entiende qué logra y para quién. Hacé el test de los 5 segundos con alguien."});
+const PED=[
+["1 · Mi título y mi promesa","Para arrancar","Quiero el título de mi web. Mi app es [QUÉ ES] y es para [PARA QUIÉN]. Proponeme 5 títulos de una frase que digan qué logra la persona y para quién, hablándole a ella, sin promesas exageradas ni palabras grandes. Para cada uno, un subtítulo corto. Esperá mi OK."],
+["2 · Las palabras de mi persona","Antes de escribir","Ayudame a escribir el problema con las palabras de mi persona. Mi persona es [QUIÉN] y vive [SITUACIÓN]. Escribí 8 frases como ella las diría de sí misma (cortas, reales, sin tecnicismos). No inventes cifras ni testimonios. Esperá mi OK."],
+["3 · «Esto es para vos si…»","Bloque de quién","Armame el bloque «Esto es para vos si…» con 6 situaciones que se puedan observar (hábitos o momentos concretos, no etiquetas) y otro «No es para vos si…» con 3. Con mi voz cálida y simple."],
+["4 · Cómo funciona en 3 pasos","Bloque de método","Escribí cómo funciona mi app en 3 pasos con verbos simples y una línea cada uno, más una mini línea de tiempo debajo del botón: qué recibe y qué hace primero. Sin promesas de resultados."],
+["5 · Preguntas frecuentes duras","Objeciones","Armame un FAQ de 8 preguntas con las objeciones duras de mi persona («¿es otra cosa más?», «¿sirve si tengo poco tiempo?», «¿y si no la uso?»…). Respuestas honestas y cortas. Sin inventar garantías: si no tengo una, no pongas ninguna."],
+["6 · Revisar mi web con esta guía","Auditoría final","Revisá mi web con este checklist: 1) título que diga logro y para quién; 2) botón visible arriba, en el medio y al final, siempre al mismo lugar; 3) problema con palabras de mi persona; 4) app mostrada con beneficios; 5) pasos; 6) para quién es; 7) quién soy; 8) qué pasa después del clic; 9) FAQ; 10) celular; 11) cero testimonios o cifras inventados ni promesas de sanación. Dame una lista corta por importancia, con el pedido exacto para arreglar cada cosa. No cambies nada hasta mi sí."]];
+$("#pedL").innerHTML=PED.map((p,i)=>'<div class="ped rv"><h3>'+esc(p[0])+'</h3><div class="cuando2">'+esc(p[1])+'</div><div class="fr">'+esc(p[2])+'</div><button class="b s" data-p="'+i+'">Copiar este pedido</button></div>').join("");
+$("#pedL").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(b)copiar(PED[+b.dataset.p][2],e)});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("vis");io.unobserve(x.target)}}),{threshold:.12});
+$$(".rv").forEach(e=>io.observe(e));
+const ss=$$("main section"),sp=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){$$("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}}),{rootMargin:"-30% 0px -60% 0px"});ss.forEach(e=>sp.observe(e));
+</script></body></html>
