@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio de anuncios en video · 12 estilos · Romi</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bo:#6e1e2e;--bo2:#8a2a3d;--ro:#ebc9c9;--ro2:#f6e3e1;--cr:#f6efe6;--tx:#2b1a1d;--mu:#7a5f63}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--cr);color:var(--tx);font:400 16px/1.6 Poppins,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Playfair Display",serif;line-height:1.15}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+.hero{background:var(--bo);color:var(--cr);padding:64px 0 70px;position:relative;overflow:hidden;text-align:center}
+.hero:before,.hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(235,201,201,.28),transparent 70%);animation:fl 9s ease-in-out infinite}
+.hero:before{left:-90px;top:-80px}.hero:after{right:-100px;bottom:-120px;animation-delay:-4s}
+@keyframes fl{50%{transform:translate(30px,24px) scale(1.12)}}
+.ey{letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--ro);position:relative;z-index:1}
+.hero h1{font-size:clamp(38px,8vw,72px);margin:12px 0 10px;position:relative;z-index:1}.hero h1 em{color:var(--ro);font-style:italic}
+.hero p{max-width:620px;margin:0 auto;color:var(--ro2);position:relative;z-index:1}
+.num4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:30px;position:relative;z-index:1}
+.num4 div{background:rgba(255,255,255,.09);border:1px solid rgba(235,201,201,.3);border-radius:18px;padding:14px;transition:.3s}.num4 div:hover{transform:translateY(-4px) rotate(-1deg);background:rgba(255,255,255,.15)}
+.num4 b{display:block;font:700 34px "Playfair Display",serif;color:var(--ro)}.num4 span{font-size:12px;color:var(--ro2)}
+nav{position:sticky;top:0;z-index:30;background:rgba(246,239,230,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--ro)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}nav .w::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;border:1px solid var(--ro);background:#fff;color:var(--bo);border-radius:99px;padding:7px 14px;font:500 13px Poppins;text-decoration:none;transition:.2s}
+nav a:hover{background:var(--ro2)}nav a.on{background:var(--bo);color:var(--cr);border-color:var(--bo)}
+section{padding:52px 0 20px;scroll-margin-top:56px}
+section h2{font-size:clamp(28px,5vw,42px);color:var(--bo);margin:6px 0 8px}
+.k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu)}
+.lead{color:var(--mu);max-width:680px;margin-bottom:22px}
+.ojo{background:var(--ro2);border-left:5px solid var(--bo);border-radius:0 18px 18px 0;padding:16px 20px;margin:26px 0 0}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--ro);border-radius:22px;padding:20px;transition:.25s}.card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(110,30,46,.13)}
+.card .n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bo);color:var(--cr);font-weight:600;margin-bottom:10px}
+.card h3{font-size:22px;color:var(--bo);margin-bottom:6px}
+.fil{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.fil button{border:1px solid var(--ro);background:#fff;color:var(--bo);border-radius:99px;padding:8px 16px;font:500 13px Poppins;cursor:pointer;transition:.2s}.fil button:hover{transform:translateY(-2px)}.fil button.on{background:var(--bo);color:var(--cr);border-color:var(--bo)}
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.pieza{background:#fff;border:1px solid var(--ro);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:.3s;opacity:0;transform:translateY(24px)}
+.pieza.vis{opacity:1;transform:none}.pieza:hover{box-shadow:0 18px 36px rgba(110,30,46,.15);transform:translateY(-5px)}
+.pieza.oc{display:none}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:8px}.cab h3{font-size:20px;color:var(--bo)}
+.num{font:700 22px "Playfair Display",serif;color:var(--ro)}
+.cel{border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/16}.cel video{width:100%;height:100%;object-fit:cover;display:block}
+.ang{font-weight:500;color:var(--bo);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--ro2);color:var(--bo);font-size:11.5px;padding:3px 10px;border-radius:99px}
+dl{font-size:13px}dt{font-weight:600;color:var(--bo);margin-top:6px}dd{margin:0;color:var(--tx)}
+details{background:var(--ro2);border-radius:14px;padding:8px 12px;font-size:13px}summary{cursor:pointer;font-weight:500;color:var(--bo)}details p{margin-top:6px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--ro);font-size:14px}
+th{background:var(--bo);color:var(--cr);text-align:left;padding:10px 14px;font-weight:500}td{padding:10px 14px;border-top:1px solid var(--ro);vertical-align:top}tr:hover td{background:var(--ro2)}
+.scr{overflow-x:auto}.scr table{min-width:560px}
+.her{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.her .card h3{font-size:19px}.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--ro);color:var(--bo);margin-bottom:6px}
+.ped{background:var(--bo);color:var(--cr);border-radius:24px;padding:22px;white-space:pre-wrap;font:400 14px/1.6 Poppins;max-height:380px;overflow:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:14px 26px;font:600 15px Poppins;background:var(--bo);color:var(--cr);cursor:pointer;text-decoration:none;transition:.25s;margin-top:12px}.btn:hover{transform:translateY(-3px) scale(1.02);background:var(--bo2)}
+.btn.r{background:var(--ro);color:var(--bo)}
+.ck{display:flex;gap:12px;background:#fff;border:1px solid var(--ro);border-radius:16px;padding:13px 16px;margin-bottom:9px;font-size:14px}.ck b{color:var(--bo)}
+.fin{background:var(--bo);color:var(--cr);border-radius:28px;padding:38px 22px;margin:50px 0;text-align:center;position:relative;overflow:hidden}
+.fin h2{color:var(--cr)}.fin p{max-width:560px;margin:0 auto 6px;color:var(--ro2)}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:20px 0 50px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);background:var(--bo);color:var(--cr);padding:12px 22px;border-radius:99px;opacity:0;transition:.35s;z-index:99;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(22px);transition:.6s}.rv.vis{opacity:1;transform:none}
+.sp{position:fixed;pointer-events:none;z-index:98;font-size:16px;animation:sp .9s forwards}@keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pieza,.rv{opacity:1;transform:none}}
+</style></head><body>
+
+<header class="hero"><div class="w">
+<div class="ey">Regalo del día 6 · Laboratorio de anuncios</div>
+<h1>Un producto,<br><em>doce maneras</em> de contarlo</h1>
+<p>Doce anuncios en video del mismo producto, cada uno con un estilo y un ángulo distintos. Tocalos, mirá cómo están hechos y llevate el pedido para que tu Claude arme tu propia tanda.</p>
+<div class="num4"><div><b>12</b><span>estilos y ángulos distintos</span></div><div><b>9:16</b><span>listos para historias y reels</span></div><div><b>18–25 s</b><span>de duración cada uno</span></div><div><b>0 USD</b><span>en generación de video</span></div></div>
+</div></header>
+
+<nav><div class="w" id="nv"><a href="#criterio" class="on">El criterio</a><a href="#galeria">Los 12 anuncios</a><a href="#guia">Qué estilo para qué idea</a><a href="#herr">Qué se usó</a><a href="#pedido">Tu pedido</a><a href="#control">Controles</a><a href="#cierre">Cierre</a></div></nav>
+
+<main class="w">
+<div class="ojo rv"><b>Ojo:</b> <b>Tazarina</b> es un producto inventado para esta demostración: una guía digital de 24 recetas para hacer café en casa. No existe, no se vende y no es de nadie del grupo. Sirve para ver los estilos sin mezclarlos con un producto real. Los videos de ejemplo tienen voz: tocá el play y subí el volumen.</div>
+
+<section id="criterio"><div class="k">El criterio</div><h2>Primero la idea, después el método</h2>
+<p class="lead rv">Si todas las piezas de una tanda tienen el mismo formato, el mismo ritmo y el mismo ángulo, no estás probando nada: estás pagando doce veces por el mismo anuncio. El error más común es elegir el estilo por costumbre. Se elige al revés: primero qué querés decir, después la forma que mejor lo cuenta.</p>
+<div class="g3">
+<div class="card rv"><div class="n">1</div><h3>El ángulo</h3><p>¿Qué creencia rompés, qué deseo mostrás, qué dato enseñás? <b>Una sola idea por pieza.</b></p></div>
+<div class="card rv"><div class="n">2</div><h3>El método</h3><p>Compará al menos tres estilos y quedate con el que mejor cuenta esa idea. Anotá por qué. El costo se informa, pero no decide.</p></div>
+<div class="card rv"><div class="n">3</div><h3>La variedad</h3><p>Antes de cargar, mirá la tanda entera. Si dos piezas se parecen en estilo y ángulo, una sobra.</p></div>
+</div></section>
+
+<section id="galeria"><div class="k">Los 12 anuncios</div><h2>Mirálos con sonido</h2>
+<p class="lead rv">Tocá un video para reproducirlo. Abajo de cada uno está para qué sirve el estilo, cuándo no conviene y el guion completo.</p>
+<div class="fil" id="fil"><button class="on" data-f="todos">Todos</button><button data-f="voz">Con voz</button><button data-f="mudo">Sin voz (se entiende sin sonido)</button><button data-f="foto">Con fotos</button></div>
+<div class="grilla" id="grilla"></div></section>
+
+<section id="guia"><div class="k">Guía rápida</div><h2>Qué estilo para qué idea</h2>
+<div class="scr rv"><table><thead><tr><th>Si querés…</th><th>Probá</th><th>Evitalo si…</th></tr></thead><tbody>
+<tr><td>Romper una creencia en pocas palabras</td><td>01 Titular sin voz</td><td>Hay que mostrar el producto en uso</td></tr>
+<tr><td>Vender un momento o una sensación</td><td>02 Foto que cobra profundidad · 11 Libro desplegable</td><td>Hace falta mostrar pasos rápidos</td></tr>
+<tr><td>Comparar dos maneras de hacer algo</td><td>03 Pantalla dividida</td><td>Se vuelve un antes y después de una persona</td></tr>
+<tr><td>Mostrar que es fácil o rápido</td><td>04 Demo con contador</td><td>El tiempo no está comprobado</td></tr>
+<tr><td>Explicar por qué pasa algo</td><td>05 Plano técnico</td><td>No hay un mecanismo que se pueda dibujar</td></tr>
+<tr><td>Enseñar una cuenta o una regla</td><td>06 Clase animada</td><td>El guion no tiene números</td></tr>
+<tr><td>Frenar el scroll con algo hipnótico</td><td>07 Física 3D</td><td>Hace falta una persona o la foto real</td></tr>
+<tr><td>Un diagnóstico de 3 a 5 pasos</td><td>08 Mapa de subte</td><td>Son más de 5 pasos o no tienen orden</td></tr>
+<tr><td>Ponerle cara al enemigo del cliente</td><td>09 Historieta</td><td>El tema es sensible</td></tr>
+<tr><td>Que la gente participe</td><td>10 Juego con cuenta regresiva</td><td>La respuesta es discutible</td></tr>
+<tr><td>Hacer reír, sin voz</td><td>12 Cine mudo</td><td>Hay mucho que explicar</td></tr>
+</tbody></table></div></section>
+
+<section id="herr"><div class="k">Lo que se usó de verdad</div><h2>Sin costo de video, no sin herramientas</h2>
+<p class="lead rv">«Gratis» acá quiere decir que no se pagó ningún generador de video: todo el movimiento sale de código. Pero sí se usaron otras herramientas, y vos no necesitás ninguna para empezar: <b>los ángulos, los estilos y los guiones los hace tu Claude en el chat</b>. Las herramientas de abajo son para producir el video terminado.</p>
+<div class="her">
+<div class="card rv"><span class="pill">Lo tenés</span><h3>Claude</h3><p>Escribe el código de cada animación, arma el guion y revisa la hoja de cuadros.</p></div>
+<div class="card rv"><span class="pill">Opcional · de pago</span><h3>Voz con IA</h3><p>Se usó ElevenLabs para 8 voces distintas (2.708 caracteres en total, una parte chica de un plan mensual). Si no querés pagar voz, elegí estilos sin voz: 01 y 12.</p></div>
+<div class="card rv"><span class="pill">Opcional · cuota de plan</span><h3>Fotos con IA</h3><p>8 fotos con ChatGPT para los dos estilos que las necesitan (02 y 03). Los otros 10 no usan ninguna imagen generada.</p></div>
+<div class="card rv"><span class="pill">Opcional · técnico</span><h3>Un servidor para el render</h3><p>Donde corre la animación. Sin placa de video, tardó entre menos de un minuto y 28 minutos por pieza. Preguntale a tu Claude qué opción te conviene y cuánto cuesta <b>antes</b> de empezar.</p></div>
+</div>
+<div class="ojo rv">La tapa y las páginas del producto se armaron en HTML: no las dibuja una IA, así se ven derechas y con los datos legibles. La música de los 12 está compuesta por código: no hay samples ni temas de otros. Casi todas las herramientas de animación son de código abierto; antes de usar una, leé su licencia.</div></section>
+
+<section id="pedido"><div class="k">Para tu Claude</div><h2>El pedido para copiar</h2>
+<p class="lead rv">Pegalo en tu Claude con tu producto. Pide primero las ideas y recién después el método, para no caer siempre en el mismo formato. Los puntos 1 a 3 los resuelve en el chat, sin costo.</p>
+<div class="ped rv" id="ped"></div>
+<button class="btn" id="cop">📋 Copiar el pedido</button></section>
+
+<section id="control"><div class="k">Antes de cargar</div><h2>Lo que se revisó en cada video</h2>
+<div class="ck rv"><span>🎞️</span><div><b>Hoja de cuadros.</b> Cada pieza se miró entera, con un detector que compara cada cuadro con sus vecinos para encontrar cuadros sueltos, textos pisados y objetos que aparecen en el aire.</div></div>
+<div class="ck rv"><span>👂</span><div><b>Lo que se ve coincide con lo que dice la voz.</b> Si dice «14 gramos», la balanza marca 14 recién cuando el último grano quedó quieto.</div></div>
+<div class="ck rv"><span>🔊</span><div><b>Volumen medido</b> (entre -14 y -16,5 LUFS), música bien por debajo de la voz y efectos sin «pop» ni campanitas.</div></div>
+<div class="ck rv"><span>📚</span><div><b>Los datos contra la fuente.</b> Lo que no tenía fuente se sacó, aunque sonara bien.</div></div>
+<div class="ck rv"><span>🕵️</span><div><b>Una auditoría hecha por otro agente.</b> Varios volvieron a producción y se rehicieron antes de quedar aprobados.</div></div></section>
+
+<section id="cierre"><div class="fin rv"><h2>Y ahora, tu turno 🌱</h2>
+<p>Elegí <b>un solo producto tuyo</b>, pegá el pedido y quedate con 3 anuncios que te encanten. Con tres, ya tenés qué probar.</p>
+<p style="margin-top:10px">Cuando tengas el primero, contanos en el grupo cómo te fue: nos encanta ver lo que creás 🤍</p>
+<a class="btn r" href="../">← Volver a mi camino del reto</a></div></section>
+</main>
+<footer>Regalo para alumnas · RomiManifiesta</footer>
+<div class="toast" id="ts"></div>
+
+<script>
+const P=[
+ {n:"01",id:"01-titular-sin-voz",e:"Titular sin voz",a:"Creencia equivocada: no es la marca, es la molienda",t:["mudo"],h:"Letra a pantalla completa, animada por código",v:"Sin voz",d:"21 s",s:"Romper una creencia o decir una idea corta a quien mira sin sonido.",c:"Hay que mostrar el producto en uso, explicar pasos o generar confianza con una persona.",g:"Cambiaste de marca. / Tres veces. / Y sigue amargo. / Quizá no es la marca. / Mirá la molienda. / Amargo: probá más gruesa. / Ácido: probá más fina. / Un cambio por vez. / la página de la guía con zoom / 24 recetas para hacer en casa. / Conocé la guía."},
+ {n:"02",id:"02-foto-2-5d",e:"Foto que cobra profundidad",a:"Momento deseado: domingo en casa",t:["voz","foto"],h:"Cámara 2.5D sobre 4 fotos (depthflow)",v:"Voz femenina íntima",d:"22 s",s:"Vender un momento deseado con 3 o 4 fotos: la cámara entra en la foto y el foco sigue a la voz.",c:"Hay que mostrar una acción o pasos rápidos: se mueve la cámara, no lo que hay en la foto.",g:"Domingo. La casa en silencio. Y ese olor que despierta a todos. No hace falta salir para tomar un café así. Hace falta saber tres cosas: cuánto café, qué molienda y cuánto tiempo. Están en Tazarina, veinticuatro recetas para hacer en casa. Conocé la guía."},
+ {n:"03",id:"03-pantalla-dividida",e:"Pantalla dividida",a:"Comparar dos decisiones: a ojo o con receta",t:["voz","foto"],h:"Animación web (hyperframes) con fotos partidas",v:"Voz masculina ágil",d:"23 s",s:"Comparar dos maneras de hacer lo mismo y que la diferencia se vea sin explicarla.",c:"Se vuelve un antes y después de una persona, una comparación con un competidor o las dos opciones no se distinguen en una foto.",g:"Misma cocina. Mismo café. A la izquierda, a ojo. A la derecha, con receta: catorce gramos para una taza de doscientos cincuenta. Molienda gruesa. Cuatro minutos en la prensa. Bajás el émbolo y servís. El café es el mismo: lo que cambia es la receta. Tazarina, veinticuatro recetas paso a paso. Conocé la guía."},
+ {n:"04",id:"04-demo-contador",e:"Demo con contador",a:"Mirá qué fácil: cuatro minutos acelerados",t:["mudo"],h:"Dibujo vectorial animado por código",v:"Sin voz",d:"25 s",s:"Mostrar un proceso completo con un tiempo comprobado que también figura en el producto.",c:"El tiempo no está comprobado, son muchos pasos o importa más la emoción que el procedimiento.",g:"Tu próxima prensa, acelerada / 14 g de café, molienda gruesa / 250 ml de agua, 90-96 °C / reloj de 0:00 a 4:00 / Bajá el émbolo. Serví. / la página de la guía con zoom a 4:00 / 24 recetas para hacer en casa / Conocé la guía."},
+ {n:"05",id:"05-plano-tecnico",e:"Plano técnico",a:"El mecanismo: qué pasa adentro del filtro",t:["voz"],h:"Plano animado en WebGL",v:"Voz masculina de documental",d:"24 s",s:"Explicar por qué pasa algo: un mecanismo en corte, con detalles en lupa.",c:"El tema no tiene un mecanismo visible o se vende por emoción o por foto.",g:"Esto pasa adentro del filtro. El agua entra y se va llevando el sabor. Con una molienda muy fina, pasa más lento y puede salir amargo. Con una muy gruesa, pasa más rápido y puede salir aguado. Por eso, si no te gusta, mirá la molienda. En Tazarina, cada receta te dice cuál usar. Conocé la guía."},
+ {n:"06",id:"06-clase-manim",e:"Clase animada",a:"Enseñar algo útil en 20 segundos",t:["voz"],h:"Manim, la librería de los videos de matemática",v:"Voz femenina de profe",d:"25 s",s:"Enseñar una cuenta o una regla con cantidades que se ven.",c:"Hay que mostrar un objeto real, un sabor o un momento, o el guion no tiene números.",g:"La cuenta para empezar: cincuenta y cinco gramos de café por litro. ¿Tu taza es de doscientos cincuenta? Dividís por cuatro: casi catorce gramos. ¿Vas a hacer medio litro? Veintisiete y medio. Anotala. La molienda, el agua y el tiempo están receta por receta en Tazarina. Conocé la guía."},
+ {n:"07",id:"07-fisica-3d",e:"Física 3D",a:"Curiosidad visual: cuánto café lleva una taza",t:["voz"],h:"Simulación física real en 3D (three.js + Rapier)",v:"Voz masculina rioplatense",d:"21 s",s:"Cantidades, pesos, llenar, volcar y comparar; es el gancho más llamativo.",c:"Hacen falta personas, objetos con detalle fino o la foto real.",g:"¿Cuánto café lleva una taza? Dejá de adivinar con la cuchara. Para doscientos cincuenta mililitros, unos catorce gramos. Pesalo una vez y comparalo con tu cucharada. Esta y otras recetas están en Tazarina, la guía para hacer café en casa. Conocé la guía."},
+ {n:"08",id:"08-mapa-subte",e:"Mapa de subte",a:"Diagnóstico: cuatro estaciones del café",t:["voz"],h:"Mapa impreso en perspectiva, red inventada",v:"Voz femenina enérgica",d:"21 s",s:"Diagnósticos y procesos de 3 a 5 pasos en orden, o un recorrido con una salida equivocada.",c:"El mensaje no tiene orden o tiene más de 5 pasos.",g:"Tu café tiene cuatro estaciones. Cantidad: cincuenta y cinco gramos por litro. Molienda: gruesa para la prensa. Agua: entre noventa y noventa y seis grados. Y tiempo: cuatro minutos. Si te pasás de estación, llegás a otro sabor. Tazarina te marca el recorrido, receta por receta. Conocé la guía."},
+ {n:"09",id:"09-historieta",e:"Historieta",a:"Un villano: «A Ojo», la cuchara con antifaz",t:["voz"],h:"Página de viñetas dibujada por código",v:"Voz masculina firme",d:"21 s",s:"Ponerle cara al enemigo del cliente (la improvisación, el apuro) y contar la solución como una historia corta.",c:"El tema es sensible, el público espera un tono sobrio o no hay un enemigo que se entienda en un segundo.",g:"Cada mañana ataca el mismo villano: ¡A Ojo! Una cucharada de más. Un chorro de menos. ¡Y otra taza arruinada! Hasta que alguien lo enfrentó con una receta: catorce gramos, doscientos cincuenta de agua, cuatro minutos. Y A Ojo se quedó sin trabajo. Tazarina: veinticuatro recetas para defender tu café. Conocé la guía."},
+ {n:"10",id:"10-juego",e:"Juego con cuenta regresiva",a:"Desafío: ¿cuánto sabés de café?",t:["mudo"],h:"Programa de concursos animado por código",v:"Sin voz",d:"24 s",s:"Hacer participar: una pregunta con dos opciones, tiempo para pensar y una respuesta que después se ve en el producto.",c:"La respuesta es discutible, no está en el producto o A y B no se distinguen a simple vista.",g:"¿CUÁNTO SABÉS DE CAFÉ? / Te salió AMARGO. ¿Qué probás? / A) Molienda más fina · B) Molienda más gruesa / 3-2-1 / Probá B: más gruesa / ¿Y si salió ÁCIDO? / 3-2-1 / Probá más fina / la página de la guía / 24 recetas para hacer en casa / Conocé la guía."},
+ {n:"11",id:"11-libro-desplegable",e:"Libro desplegable",a:"Regalo: algo que se disfruta todas las mañanas",t:["voz"],h:"Libro pop-up en 3D (three.js)",v:"Voz femenina cálida",d:"19 s",s:"Regalos, familia, productos impresos o guías: muestra el producto como un objeto lindo, en 4 o 5 escenas.",c:"Hace falta urgencia o un ritmo muy rápido.",g:"Hay regalos que se usan una vez. Y hay regalos que se disfrutan todas las mañanas. Para quien ama el café: una guía con veinticuatro recetas para hacer en casa. Con prensa, con filtro, paso a paso. Se llama Tazarina. Conocé la guía."},
+ {n:"12",id:"12-cine-mudo",e:"Cine mudo",a:"Humor: el hombre que medía con el corazón",t:["mudo"],h:"Película muda dibujada por código, con piano sintetizado",v:"Sin voz",d:"25 s",s:"Humor sin voz: se entiende sin sonido y los carteles se traducen sin volver a locutar.",c:"El mensaje necesita explicar mucho o el público espera imágenes reales.",g:"EL HOMBRE QUE MEDÍA CON EL CORAZÓN / Lunes: aguado. / Martes: ¡barro! / Miércoles: mejor no hablar. / Jueves… encontró la receta. / la página de la guía con los valores marcados / 14 g. 250 ml. 4 minutos. / FIN (del café a ojo) / 24 recetas para hacer en casa / Conocé la guía."}
+];
+const PEDIDO=`Quiero una tanda de anuncios en video 9:16 para mi producto: [PRODUCTO, en una línea]. Mercado e idioma: [PAÍS / IDIOMA].
+
+1. Ángulos. Proponé 8 ángulos distintos de verdad (creencia equivocada, momento deseado, comparación, mecanismo, dato útil, curiosidad, enemigo, humor…). Para cada uno: la idea en una frase y el gancho del primer segundo.
+
+2. Método. Para cada ángulo, compará al menos tres estilos y elegí el que mejor lo cuenta: titular a pantalla completa, foto con profundidad 2.5D, pantalla dividida, demo con reloj, plano técnico, clase animada, física 3D, mapa de recorrido, historieta, juego con cuenta regresiva, libro desplegable, cine mudo u otro. Decime por qué elegiste ese. El costo no decide.
+
+3. Variedad. Antes de producir, revisá la tanda entera: ningún par de piezas puede compartir estilo y ángulo. Paleta, letra y ritmo propios en cada una.
+
+4. Producción. Movimiento hecho por código (sin generadores pagos de video). El producto se arma en HTML, derecho y legible. Música sintetizada o libre. 15 a 25 s, textos en zona segura. Si usás una guía de estilo o una plantilla de otro, leé su licencia y tomá la técnica, no sus textos, personajes, imágenes ni música.
+
+5. Datos. Usá solo lo que dice mi producto. Nada de testimonios ni resultados inventados, ni precio en el anuncio.
+
+6. Control. Antes de mostrármelas: revisá cada pieza cuadro a cuadro y comparala con el guion. Lo flojo se rehace o queda afuera.
+
+Antes de producir, decime qué herramientas y cuentas necesito (voz, imágenes, servidor) y qué cuesta cada una. No gastes nada sin mi OK.
+
+Empezá por el punto 1 y esperá mi OK antes de producir.`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const aviso=m=>{const t=$("#ts");t.textContent=m;t.classList.add("on");clearTimeout(aviso.h);aviso.h=setTimeout(()=>t.classList.remove("on"),2200)};
+$("#ped").textContent=PEDIDO;
+$("#cop").onclick=e=>{const f=()=>{const a=document.createElement("textarea");a.value=PEDIDO;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()};(navigator.clipboard?navigator.clipboard.writeText(PEDIDO).catch(f):Promise.resolve(f())).then(()=>aviso("¡Copiado! Pegalo en tu Claude 🤍"));chispas(e.clientX,e.clientY)};
+function chispas(x,y){for(let i=0;i<10;i++){const s=document.createElement("div");s.className="sp";s.textContent=["✨","🤍","⭐"][i%3];s.style.left=x+"px";s.style.top=y+"px";s.style.setProperty("--dx",(Math.random()*160-80)+"px");s.style.setProperty("--dy",(Math.random()*-120-20)+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
+$("#grilla").innerHTML=P.map(p=>`<article class="pieza" data-t="${p.t.join(" ")}"><div class="cab"><h3>${esc(p.e)}</h3><span class="num">${p.n}</span></div><div class="cel"><video src="videos/${p.id}_web.mp4" poster="videos/${p.id}.jpg" controls playsinline preload="none"></video></div><p class="ang">${esc(p.a)}</p><div class="chips"><span>${esc(p.v)}</span><span>${esc(p.d)}</span><span>${esc(p.h)}</span></div><dl><dt>Sirve para</dt><dd>${esc(p.s)}</dd><dt>No conviene si</dt><dd>${esc(p.c)}</dd></dl><details><summary>Ver el guion</summary><p>${esc(p.g)}</p></details></article>`).join("");
+$("#grilla").addEventListener("play",e=>{$$("video").forEach(v=>{if(v!==e.target)v.pause()})},true);
+$("#fil").onclick=e=>{const b=e.target.closest("button");if(!b)return;$$("#fil button").forEach(x=>x.classList.toggle("on",x===b));const f=b.dataset.f;$$(".pieza").forEach(p=>{p.classList.toggle("oc",f!=="todos"&&!p.dataset.t.split(" ").includes(f));p.classList.add("vis")})};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("vis");io.unobserve(x.target)}}),{threshold:.12});
+$$(".pieza,.rv").forEach(e=>io.observe(e));
+const ss=$$("main section"),sp=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){$$("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))}}),{rootMargin:"-30% 0px -60% 0px"});ss.forEach(e=>sp.observe(e));
+</script></body></html>

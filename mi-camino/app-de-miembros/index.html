@@ -34,7 +34,11 @@ nav{position:sticky;top:0;z-index:20;background:rgba(246,239,230,.94);backdrop-f
 nav .w{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}nav .w::-webkit-scrollbar{display:none}
 nav button{white-space:nowrap;border:1px solid var(--ro);background:#fff;color:var(--bo);border-radius:99px;padding:7px 14px;font:500 13px Poppins;cursor:pointer;transition:.2s}
 nav button:hover{background:var(--ro2)}nav button.on{background:var(--bo);color:var(--cr);border-color:var(--bo)}
-.tab{display:none;padding:34px 0 60px;animation:ent .45s}.tab.on{display:block}
+.tab{padding:44px 0 36px;scroll-margin-top:62px;border-top:1px dashed var(--ro)}.tab:first-child{border-top:0}
+.sig{display:flex;justify-content:flex-end;margin-top:22px}.sig button{border:0;background:var(--bo);color:var(--cr);border-radius:99px;padding:11px 20px;font:500 13px Poppins;cursor:pointer;transition:.2s}.sig button:hover{transform:translateX(4px);background:var(--bo2)}
+.fin{background:var(--bo);color:var(--cr);border-radius:26px;padding:34px 22px;margin:20px 0 10px;border-top:0}.fin h2{color:var(--cr)!important}.fin .lead{color:var(--ro)}
+.fin .g3 .card{background:rgba(255,255,255,.08);border-color:rgba(235,201,201,.3);color:var(--cr)}.fin .g3 .card h3{color:var(--ro)}
+.fin .btn{margin-top:10px}
 @keyframes ent{from{opacity:0;transform:translateY(14px)}}
 .tab h2{font-size:clamp(28px,5vw,40px);color:var(--bo);margin-bottom:8px}
 .lead{color:var(--mu);max-width:640px;margin:0 0 22px}
@@ -165,6 +169,16 @@ footer{text-align:center;padding:30px;color:var(--mu);font-size:13px}
 <div class="tg"><a class="btn" style="background:var(--ro);color:var(--bo)" href="app-de-miembros.zip" download>⬇️ Bajar la skill (zip)</a><a class="btn s" style="background:none;color:var(--cr);border-color:var(--ro)" href="SKILL.md" download>⬇️ Solo el texto (.md)</a></div></div>
 <div class="card"><h3>Cómo se la subís a tu Claude</h3><ol style="margin:8px 0 0 18px;padding:0"><li>Bajá el <b>zip</b> (no lo abras).</li><li>En Claude: <b>Configuración → Capacidades → Skills → Subir</b> y elegí el zip.</li><li>Abrí un chat nuevo y pegá el pedido de la pestaña <b>«Armá tu pedido»</b>.</li></ol>
 <div class="nota ok">Si Claude no te deja subir skills, pegale el <b>.md</b> en el chat y decile: «Seguí esta guía para armar mi app de miembros».</div></div></section>
+
+<section class="tab fin" id="t-fin"><h2>¿Y ahora qué hago? 🌱</h2>
+<p class="lead">Llegaste al final de la guía. Esta es la parte que más se saltea y la que hace que tu app exista de verdad: elegí <b>un solo paso</b> y hacelo hoy.</p>
+<div class="g3">
+<div class="card"><div class="ic">1️⃣</div><h3>Hoy · 15 minutos</h3><p>Subí la skill a tu Claude y pegale tu pedido. No hace falta que entiendas lo técnico: él te va guiando de a un paso.</p><button class="btn" style="background:var(--ro);color:var(--bo)" onclick="ir('ski',1)">Ir a la skill</button></div>
+<div class="card"><div class="ic">2️⃣</div><h3>Esta semana</h3><p>Seguí los 11 pasos marcándolos a medida que avanzás. Tu avance queda guardado en este celu o compu.</p><button class="btn" style="background:var(--ro);color:var(--bo)" onclick="ir('pas',1)">Ir al paso a paso</button></div>
+<div class="card"><div class="ic">3️⃣</div><h3>Antes de vender</h3><p>Recorré el checklist con un Android y un iPhone reales. Si todo está tildado, ya podés mandársela a tus compradoras.</p><button class="btn" style="background:var(--ro);color:var(--bo)" onclick="ir('chk',1)">Ir al checklist</button></div>
+</div>
+<div class="regla" style="background:rgba(255,255,255,.1);color:var(--cr);border-color:var(--ro)"><b>Si te trabás:</b> pegale a tu Claude el error tal cual aparece y decile «estoy en el paso X». Para eso está la sección de <a href="#t-err" onclick="ir('err',1);return false" style="color:var(--ro)">errores que ya cometimos</a>. Y contanos en el grupo cómo te va 🤍</div>
+<div class="sig" style="justify-content:center"><button style="background:var(--ro);color:var(--bo)" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Volver al principio</button></div></section>
 </main><footer>Guía para alumnas · App de miembros con Cloudflare</footer><div class="toast" id="ts"></div>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -175,7 +189,9 @@ const copiar=t=>{const f=()=>{const a=document.createElement("textarea");a.value
 function demo(n){$$(".sc").forEach(e=>e.classList.toggle("on",+e.dataset.s===n));$$(".paso button").forEach((b,i)=>b.classList.toggle("on",i===n))}
 const TABS=[["por","Por qué"],["con","Cómo se conecta"],["pie","Las piezas"],["pas","Paso a paso"],["ven","Vender adentro"],["seg","Seguridad"],["err","Errores"],["ped","Armá tu pedido"],["chk","Checklist"],["ski","🎁 Tu skill"]];
 $("#nv").innerHTML=TABS.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join("");
-function ir(k,scroll){$$(".tab").forEach(e=>e.classList.toggle("on",e.id==="t-"+k));$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===k));LS("amp-tab",k);if(scroll)window.scrollTo({top:$("nav").offsetTop-1,behavior:"smooth"})}
+function ir(k,scroll){const el=$("#t-"+k);if(!el)return;if(scroll)el.scrollIntoView({behavior:"smooth",block:"start"});$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===k))}
+(function(){const ss=$$("main .tab:not(.fin)");ss.forEach((e,i)=>{const n=TABS[i+1];const d=document.createElement("div");d.className="sig";d.innerHTML=n?`<button onclick="ir('${n[0]}',1)">Seguir: ${n[1]} →</button>`:`<button onclick="document.getElementById('t-fin').scrollIntoView({behavior:'smooth'})">Seguir: ¿y ahora qué? →</button>`;e.appendChild(d)});
+if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){const k=x.target.id.slice(2);$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===k));const bt=$("nav button.on");if(bt)bt.scrollIntoView({inline:"center",block:"nearest"})}})},{rootMargin:"-30% 0px -60% 0px"});ss.forEach(e=>io.observe(e))}})();
 $("#nv").onclick=e=>{const b=e.target.closest("button");if(b)ir(b.dataset.t,true)};
 const FL={v:[["🛒","Tu checkout","Alguien paga. Tu plataforma (Impultienda, Shopify…) avisa por webhook: «orden aprobada»."],["🧠","Worker /webhook","Revisa que el aviso traiga tu clave secreta, ve qué productos son de esta app y no anota dos veces la misma orden."],["🗃️","KV","Guarda mail → lista de productos. Si es un reembolso o contracargo, saca ese producto."]],
 e:[["📱","La app","La compradora escribe su mail. El celu solo manda el mail y recibe solo lo suyo."],["🧠","Worker /entrar","Cuenta cuántos intentos hizo esa conexión (tope), busca el mail en KV y devuelve únicamente sus productos."],["🔓","Lo suyo + candados","La app muestra lo comprado, y con candado y precio lo demás. Al volver del checkout, consulta de nuevo."]]};
@@ -231,5 +247,5 @@ let hc=LS("amp-ck")||[];
 function pck(){$("#cks").innerHTML=CK.map((c,i)=>`<label class="ck${hc.includes(i)?' d':''}"><input type="checkbox" data-i="${i}" ${hc.includes(i)?'checked':''}><span>${c}</span></label>`).join("");$("#cgb").style.width=hc.length/CK.length*100+"%"}
 $("#cks").onchange=e=>{const i=+e.target.dataset.i;hc=e.target.checked?[...hc,i]:hc.filter(x=>x!==i);LS("amp-ck",hc);pck();if(hc.length===CK.length)aviso("🎉 ¡Lista para tus compradoras!")};
 $("#cr").onclick=()=>{hc=[];LS("amp-ck",hc);pck()};pck();
-const t0=LS("amp-tab");ir(TABS.some(t=>t[0]===t0)?t0:"por",false);
+ir("por",0);
 </script></body></html>
