@@ -240,6 +240,8 @@ html{scroll-behavior:smooth}
 [hidden]{display:none!important}
 .rlw{position:relative}.rlreg{position:absolute;right:-5px;top:-9px;font-size:16px;filter:drop-shadow(0 0 6px rgba(230,192,106,.9))}.rpin{position:relative}.rpinreg{position:absolute;right:-6px;top:-12px;z-index:3;font-size:19px;filter:drop-shadow(0 0 6px rgba(230,192,106,.9));animation:rflota 2s ease-in-out infinite}
 </style>
+<script>/* Dos grupos en la misma app: diciembre (ya cursando) y enero (compras desde el 11/12) */
+window.ENE=(function(){try{var q=new URLSearchParams(location.search).get("taller");if(q==="dic"||q==="ene")localStorage.setItem("taller-cohorte",q);var c=localStorage.getItem("taller-cohorte");if(c)return c==="ene";var g=JSON.parse(localStorage.getItem("camino-clase-v2")||"null");if(g&&g.inicio&&g.inicio<"2026-12-11")return false}catch(e){}return true})();</script>
 </head>
 <body class="cerrada">
 <div class="waPop" id="waPop" role="dialog" aria-modal="true" aria-labelledby="waT"><div class="cj">
@@ -551,7 +553,7 @@ const HORA="20 h (hora de Uruguay)";        /* ej: "20:00 (Uruguay)" */
 const HORA2="20 h (hora de Uruguay)";    /* hora de la clase 2 (15/12) */
 /* Regalos: [icono, nombre, qué es, link, se abre (hora de Uruguay), texto mientras está cerrado]
    Sin fecha = abierto desde la compra. Sin link = «En preparación». */
-const CLASE_HORA="2026-12-08T20:00:00-03:00";
+const CLASE_HORA=ENE?"2027-01-12T20:00:00-03:00":"2026-12-08T20:00:00-03:00";
 const REGALOS=[
  ["📲","App «Mi camino a la clase»","Es esta app: ya la tenés","#plan","",""],
  ["🧰","Kit de arranque","Instalá Claude, creá tu cuaderno y abrí tus cuentas","https://productos.romimanfiesta.com/taller-kit-arranque/","",""],
@@ -661,13 +663,20 @@ const M=[
   links:[["Mandar mis preguntas","#preguntas"]],
   lleva:"Tus preguntas enviadas y la cabeza tranquila."}
 ];
-const CLASE="2026-12-08";
+const CLASE=ENE?"2027-01-12":"2026-12-08";
+if(ENE){
+ AVISOS.splice(0,AVISOS.length,["🎉","Preventa","¡Bienvenida! Ya tenés tu plan de misiones. El taller en vivo es el martes 12/1 a las 20 h de Uruguay."],["💻","Para la clase","Vas a necesitar una computadora y el plan mínimo de Claude (20 USD por mes)."],["🔗","Zoom","El link aparece acá antes de la clase."]);
+ const k=REGALOS.findIndex(x=>x[1]==="Resumen completo de la clase");if(k>=0)REGALOS.splice(k,1);
+}
+/* pasa las fechas de diciembre a las de enero */
+const FE=t=>t.replace(/9 al 14 de diciembre/g,"13 al 18 de enero").replace(/15 de diciembre/g,"19 de enero").replace(/9 de diciembre/g,"13 de enero").replace(/8 de diciembre/g,"12 de enero").replace(/15\/12/g,"19/1").replace(/8\/12/g,"12/1");
+if(ENE){const f=o=>{for(const k in o){if(typeof o[k]==="string")o[k]=FE(o[k]);else if(o[k]&&typeof o[k]==="object")f(o[k])}};f(M);f(REGALOS)}
 const ROMI=new URLSearchParams(location.search).has("romi8");if(ROMI)$("#modoRomi").hidden=false;
 // Puerta: entra solo con el mail de la compra (lo confirma el worker). Queda guardado en el celu.
 const MKEY="taller-mail";let miMail="";try{miMail=localStorage.getItem(MKEY)||""}catch(e){}
 const abrirPuerta=m=>{document.body.classList.remove("cerrada");if(m&&$("#pqE")){$("#pqE").value=m;$("#pqE").hidden=true}waPop()};
 function waPop(){let ok=0;try{ok=localStorage.getItem("wa-reto-ok")}catch(e){}
- if(ok||new Intl.DateTimeFormat("en-CA",{timeZone:"America/Montevideo"}).format(new Date())>"2026-12-10")return;
+ if(ENE||ok||new Intl.DateTimeFormat("en-CA",{timeZone:"America/Montevideo"}).format(new Date())>"2026-12-10")return;
  const p=document.getElementById("waPop");p.classList.add("on");
  const cerrar=()=>{p.classList.remove("on");try{localStorage.setItem("wa-reto-ok","1")}catch(e){}};
  document.getElementById("waX").onclick=cerrar;document.getElementById("waGo").addEventListener("click",()=>setTimeout(cerrar,400))}
@@ -680,7 +689,7 @@ $("#pmEntrar").addEventListener("click",async()=>{const e=$("#pmE").value.trim()
  catch(x){err.textContent="No se pudo conectar. Probá de nuevo en un ratito."}
  b.disabled=false;b.textContent="Entrar"});
 $("#pmE").addEventListener("keydown",ev=>{if(ev.key==="Enter")$("#pmEntrar").click()});
-const KEY="camino-clase-v2";let est={hechas:[],inicio:null};
+const KEY=ENE?"camino-ene":"camino-clase-v2";let est={hechas:[],inicio:null};
 try{const g=localStorage.getItem(KEY);if(g)est=Object.assign(est,JSON.parse(g))}catch(e){}
 const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(est))}catch(e){}};
 const hoyUY=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Montevideo"}).format(new Date());
@@ -689,7 +698,7 @@ const entre=(a,b)=>Math.round((new Date(b+"T12:00:00Z")-new Date(a+"T12:00:00Z")
 const nomF=f=>new Intl.DateTimeFormat("es",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(f+"T12:00:00Z"));
 if(!est.inicio){est.inicio=hoyUY()<CLASE?hoyUY():sumar(CLASE,-1);guardar()}
 /* reparte las misiones entre los días que le quedan desde que compró hasta el 7/12 */
-const DIAS=Math.max(1,entre(est.inicio,CLASE));
+const DIAS=Math.max(1,Math.min(ENE?M.length:999,entre(est.inicio,CLASE)));
 const plan=Array.from({length:DIAS},(_,k)=>{const a=Math.floor(k*M.length/DIAS),b=Math.floor((k+1)*M.length/DIAS);return{fecha:sumar(est.inicio,k),mis:Array.from({length:b-a},(_,j)=>a+j)}});
 $("#planTxt").textContent=DIAS>=M.length?"Una misión por día para llegar preparada. Tu producto lo creamos juntas en vivo.":"Compraste con "+DIAS+(DIAS===1?" día":" días")+" por delante: te armé el plan con "+(M.length/DIAS>1.5?"2 o 3":"1 o 2")+" misiones por día.";
 
@@ -741,6 +750,8 @@ $("#pqEnviar").addEventListener("click",async ev=>{const q=$("#pqQ").value.trim(
 $("#pqQ").addEventListener("input",()=>$("#pqErr").textContent="");
 const gcal="https://calendar.app.google/FtHQEdaF2nXqNxdA8";
 $("#agendar").href=gcal;
+if(ENE){const cal=(t,d,h)=>"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(t)+"&dates="+d+"/"+h+"&details="+encodeURIComponent("El link del Zoom está en tu app: https://productos.romimanfiesta.com/mi-camino/");
+ $("#agendar").href=cal("Taller: De la idea a tu app","20270112T230000Z","20270113T010000Z");$("#agendar2").href=cal("Taller: preguntas y respuestas","20270119T230000Z","20270120T010000Z")}
 
 const clase=Date.parse(CLASE_HORA),ini=new Date(est.inicio+"T03:00:00Z").getTime();
 const C=2*Math.PI*88;$("#arco").style.strokeDasharray=C;
@@ -938,6 +949,7 @@ const COFRES=[
  {id:"c5",ic:"💌",n:"Tu historia",req:"Terminá 5 días y pegá tu link: contá tu resultado",ok:(s,st)=>s.size>=5&&!!st.link},
  {id:"c6",ic:"👑",n:"Cofre final: laboratorio de anuncios en video + diploma",req:"Terminá los 6 días, mandá tu video o mensaje y subí la captura",ok:(s,st)=>s.size>=6&&!!st.cap}
 ];
+if(ENE)DIAS.forEach(d=>{const x=new Date(d.f+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+35);d.f=x.toISOString().slice(0,10);d.n=d.n.replace(/\d+/,x.getUTCDate())});
 const TXT={
  c1:`10 POTENCIADORES: copiá uno por vez y pegalo en tu Claude junto con tu app. Después de cada uno, probá y pedí ajustes.
 
@@ -981,8 +993,8 @@ Y mandame tu video: si me das tu OK, te comparto en mi cuenta 🤍`,
 };
 const NIV=["Semilla","Brote","Chispa","Estrella","Creadora"];
 const PEND_U="https://cumple-romi.diario21.workers.dev/api/preguntas";
-let st={prueba:{},hechos:[],link:"",hist:"",cap:""};try{st=Object.assign(st,JSON.parse(localStorage.getItem("reto-v1")||"{}"))}catch(e){}
-const S=()=>new Set(st.hechos),guardar=()=>{try{localStorage.setItem("reto-v1",JSON.stringify(st))}catch(e){}};
+let st={prueba:{},hechos:[],link:"",hist:"",cap:""};try{st=Object.assign(st,JSON.parse(localStorage.getItem((ENE?"reto-ene":"reto-v1"))||"{}"))}catch(e){}
+const S=()=>new Set(st.hechos),guardar=()=>{try{localStorage.setItem((ENE?"reto-ene":"reto-v1"),JSON.stringify(st))}catch(e){}};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const hoyI=()=>{if(typeof ROMI!=="undefined"&&ROMI)return 5;const h=hoyUY();let i=-1;DIAS.forEach((d,k)=>{if(d.f<=h)i=k});return i};
 function copiar(t){navigator.clipboard?.writeText(t).then(()=>aviso("Mensaje copiado. Pegalo en tu Claude 🤍"),()=>aviso("Mantené apretado para copiar"))}
@@ -1047,5 +1059,20 @@ ir("inicio",false);
 sig().then(v=>base=v);
 async function chk(){const v=await sig();if(v&&base&&v!==base&&!document.getElementById("nv")){const b=document.createElement("div");b.id="nv";b.style.cssText="position:fixed;left:12px;right:12px;bottom:14px;z-index:99999;background:#6e1e2e;color:#f6efe6;padding:12px 14px;border-radius:14px;font:600 14px Poppins,sans-serif;text-align:center;box-shadow:0 6px 20px #0005;cursor:pointer";b.textContent="✨ Hay una versión nueva de la app. Tocá acá para actualizar (no perdés tu avance)";b.onclick=()=>location.reload();document.body.appendChild(b)}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});setInterval(chk,300000)})();</script>
+<script>
+(function(){
+ if(ENE){
+  const c=document.getElementById("clase");
+  c.innerHTML='<div class="eyebrow">Clase en vivo</div><h3 style="font-size:26px;margin:6px 0 0">Martes 12 de enero · 20 h (Uruguay)</h3><p class="muted" style="margin:6px 0 0">Después de la clase, la grabación queda acá para verla cuando quieras.</p>';
+  document.querySelectorAll('a[href*="chat.whatsapp.com"]').forEach(a=>a.parentNode.style.setProperty("display","none","important"));
+  const fe=t=>t.replace(/9 al 14 de diciembre/g,"13 al 18 de enero").replace(/15 de diciembre/g,"19 de enero").replace(/9 de diciembre/g,"13 de enero").replace(/8 de diciembre/g,"12 de enero").replace(/15\/12/g,"19/1").replace(/8\/12/g,"12/1");
+  const pasar=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentNode.closest("script,[data-fijo]"))continue;const v=fe(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}};
+  pasar();new MutationObserver(pasar).observe(document.body,{childList:true,subtree:true,characterData:true});
+ }
+ const p=document.createElement("p");p.className="muted";p.setAttribute("data-fijo","");p.style.cssText="text-align:center;font-size:13px;margin:14px 16px 24px;position:relative";
+ p.innerHTML=ENE?'¿Hiciste el taller del 8 de diciembre? <a href="?taller=dic" style="color:inherit">Entrá a tu versión</a>':'<a href="?taller=ene" style="color:inherit">Ver el taller de enero</a>';
+ document.querySelector(".anclar").after(p);
+})();
+</script>
 </body>
 </html>
