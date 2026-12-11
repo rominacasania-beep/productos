@@ -1065,7 +1065,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)chk()});se
   const c=document.getElementById("clase");
   c.innerHTML='<div class="eyebrow">Clase en vivo</div><h3 style="font-size:26px;margin:6px 0 0">Martes 12 de enero · 20 h (Uruguay)</h3><p class="muted" style="margin:6px 0 0">Después de la clase, la grabación queda acá para verla cuando quieras.</p>';
   document.querySelectorAll('a[href*="chat.whatsapp.com"]').forEach(a=>a.parentNode.style.setProperty("display","none","important"));
-  const fe=t=>t.replace(/9 al 14 de diciembre/g,"13 al 18 de enero").replace(/15 de diciembre/g,"19 de enero").replace(/9 de diciembre/g,"13 de enero").replace(/8 de diciembre/g,"12 de enero").replace(/15\/12/g,"19/1").replace(/8\/12/g,"12/1");
+  const fe=t=>t.replace(/9 al 14 de diciembre/g,"13 al 18 de enero").replace(/(?<!, )15 de diciembre/g,"19 de enero").replace(/(?<!, )9 de diciembre/g,"13 de enero").replace(/(?<!, )8 de diciembre/g,"12 de enero").replace(/15\/12/g,"19/1").replace(/8\/12/g,"12/1");
   const pasar=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentNode.closest("script,[data-fijo]"))continue;const v=fe(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}};
   pasar();new MutationObserver(pasar).observe(document.body,{childList:true,subtree:true,characterData:true});
  }
