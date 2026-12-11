@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120a1c">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi taller">
+<title>Mi taller · 12 de enero</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,700;1,700&family=Poppins:wght@300;400;500;600&display=swap">
+<style>
+:root{--card:#231638;--card2:#1a1029;--fg:#fbf8ff;--muted:#b9aed0;--line:rgba(255,255,255,.1);--oro:#e6c06a;--grad:linear-gradient(100deg,#f0a3c4,#b49be8 50%,#e6c06a);color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:#120a1c}
+body{color:var(--fg);font:300 15px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.app{position:relative;max-width:480px;margin:0 auto;padding:22px 16px 60px}
+h1,h2,.num{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;margin:0;line-height:1.05;text-wrap:balance}
+.g{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--oro);font-weight:600}
+.muted{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 18px;margin-top:16px;animation:sube .7s both}
+@keyframes sube{from{opacity:0;transform:translateY(18px)}}
+.grande{text-align:center;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--grad) border-box;animation:sube .7s both,brilla 3s ease-in-out infinite}
+@keyframes brilla{50%{box-shadow:0 0 50px -8px rgba(230,192,106,.5)}}
+.fecha{font-size:clamp(64px,22vw,100px);margin:8px 0 0;padding-bottom:6px}
+.hora{font-size:20px;font-weight:600}
+.hms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}
+.hms div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 2px}
+.hms b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.hms small{font-size:10px;color:var(--muted)}
+.b{border:0;border-radius:999px;padding:13px 20px;font:600 14px Poppins,system-ui,sans-serif;cursor:pointer;text-decoration:none;display:flex;justify-content:center;width:100%;background:var(--grad);color:#120a1c;transition:transform .15s}
+.b:active{transform:scale(.96)}
+.zoom{border:1px dashed var(--oro);text-align:center}
+.dia{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:8px;cursor:pointer}
+.dia span{flex:1}
+.dia small{display:block;color:var(--muted);font-size:12px}
+.dia.no{animation:no .4s}
+@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+label input{width:20px;height:20px;accent-color:#b49be8;flex:none}
+label:has(:checked){color:var(--muted);text-decoration:line-through}
+input[type=email],input[type=text]{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font:inherit;font-size:16px;margin:10px 0}
+#err{color:#ffb4b4;font-size:14px;min-height:20px}
+a{color:var(--oro)}
+body.cerrada #adentro,body:not(.cerrada) #puerta{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body class="cerrada">
+<canvas id="cielo" aria-hidden="true"></canvas>
+<main class="app">
+<div class="eyebrow" style="text-align:center">De la idea a tu app · Taller intensivo</div>
+
+<section id="puerta" class="card">
+  <h1>Entrá a <span class="g">tu taller</span> 🤍</h1>
+  <p class="muted">Escribí el mail con el que compraste.</p>
+  <input id="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="El mail de tu compra" maxlength="120">
+  <div id="err" role="alert"></div>
+  <button class="b" id="entrar">Entrar</button>
+  <p class="muted">¿No te deja? Probá con el mail que usaste al pagar (con PayPal, el de tu PayPal) o escribime a <a href="mailto:romimanifiestaa@gmail.com">romimanifiestaa@gmail.com</a></p>
+</section>
+
+<div id="adentro">
+  <h1 style="text-align:center;margin-top:14px;font-size:34px">¡Ya estás adentro<span id="nom"></span>! <span class="g">✨</span></h1>
+
+  <section class="card grande">
+    <div class="eyebrow">Nos vemos en vivo</div>
+    <div class="num g fecha">12/1</div>
+    <div class="hora">Martes 12 de enero · 20 h de Uruguay</div>
+    <div class="muted" id="local"></div>
+    <div class="hms" aria-label="Cuenta regresiva">
+      <div><b class="num" id="d">–</b><small>días</small></div><div><b class="num" id="h">–</b><small>horas</small></div>
+      <div><b class="num" id="m">–</b><small>min</small></div><div><b class="num" id="s">–</b><small>seg</small></div>
+    </div>
+    <a class="b" id="agendar" target="_blank" rel="noopener">📅 Agendar la clase</a>
+  </section>
+
+  <section class="card zoom">
+    <div class="eyebrow">💌 Link de Zoom</div>
+    <p>Te van a llegar mails con el link de Zoom. Y también va a estar <b>acá mismo</b>.</p>
+    <div id="zoom" class="muted">⏳ Todavía no está: aparece acá antes de la clase.</div>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">🔥 Reto de 6 días</div>
+    <h2 style="font-size:28px;margin-top:6px">Empieza el <span class="g">13 de enero</span></h2>
+    <div id="reto"></div>
+    <p class="muted" id="aviso" role="status">Se abre un día por vez, después de la clase.</p>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">🎒 Para llegar lista</div>
+    <div id="lista" style="margin-top:10px">
+      <label><input type="checkbox"><span>Agendé el martes 12/1 a las 20 h</span></label>
+      <label><input type="checkbox"><span>Voy a tener una computadora para la clase</span></label>
+      <label><input type="checkbox"><span>Tengo Claude con el plan mínimo (20 USD por mes), o lo saco antes</span></label>
+      <label><input type="checkbox"><span>Guardé esta app en la pantalla de inicio (menú del navegador → «Añadir a pantalla de inicio»)</span></label>
+    </div>
+  </section>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const ZOOM=""; // pegar acá el link de Zoom
+const CLASE=new Date("2027-01-12T20:00:00-03:00");
+const lee=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const pone=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const q=new URLSearchParams(location.search), ROMI=q.has("romi8");
+
+/* puerta: solo con el mail de la compra */
+const abrir=()=>document.body.classList.remove("cerrada");
+if(ROMI||lee("taller-mail"))abrir();
+$("#entrar").onclick=async()=>{const e=$("#mail").value.trim().toLowerCase(),err=$("#err"),b=$("#entrar");err.textContent="";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){err.textContent="Revisá tu mail 💜";return}
+  b.disabled=true;b.textContent="Entrando…";
+  try{const r=await fetch("https://cumple-romi.diario21.workers.dev/api/taller/entrar",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({e})});const j=await r.json();
+    if(j.ok){pone("taller-mail",e);abrir()}else err.textContent=j.error||"No encontramos una compra con ese mail."}
+  catch(x){err.textContent="No se pudo conectar. Probá de nuevo en un ratito."}
+  b.disabled=false;b.textContent="Entrar"};
+$("#mail").onkeydown=ev=>{if(ev.key==="Enter")$("#entrar").click()};
+const nombre=lee("taller-nombre");if(nombre)$("#nom").textContent=", "+nombre;
+
+/* cuenta regresiva y calendario */
+(function tic(){const t=Math.max(0,CLASE-Date.now())/1000;
+  [["d",t/86400],["h",t/3600%24],["m",t/60%60],["s",t%60]].forEach(([i,v])=>$("#"+i).textContent=Math.floor(v));
+  setTimeout(tic,1000)})();
+const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
+if(tz!=="America/Montevideo")$("#local").textContent="En tu país: "+CLASE.toLocaleString("es",{weekday:"long",hour:"2-digit",minute:"2-digit"});
+$("#agendar").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Taller en vivo: De la idea a tu app")+"&dates=20270112T230000Z/20270113T010000Z&details="+encodeURIComponent("El link de Zoom está en tu app: https://productos.romimanfiesta.com/taller-enero/");
+if(ZOOM){const a=document.createElement("a");a.className="b";a.href=ZOOM;a.target="_blank";a.rel="noopener";a.textContent="Entrar al Zoom";$("#zoom").replaceChildren(a)}
+
+/* reto bloqueado hasta cada día */
+["Dejá tu Claude listo","Tu idea y tu producto","Tu app de miembros","Tu página de venta","Tus anuncios","Subí todo a tu tienda"].forEach((t,i)=>{
+  const f=new Date("2027-01-"+(13+i)+"T00:00:00-03:00"), n=["Miércoles","Jueves","Viernes","Sábado","Domingo","Lunes"][i]+" "+(13+i);
+  const b=document.createElement("button");b.type="button";b.className="dia";
+  const abierto=Date.now()>=f;
+  b.innerHTML="<b>"+(abierto?"✨":"🔒")+"</b><span>Día "+(i+1)+(abierto?" · "+t:"")+"<small>"+n+" de enero</small></span>";
+  b.onclick=()=>{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");$("#aviso").textContent=abierto?"La tarea de este día la subimos acá 🤍":"🔒 Se abre el "+n.toLowerCase()+" de enero."};
+  $("#reto").append(b)});
+
+/* lista guardada en el celu */
+const hechas=JSON.parse(lee("ene-lista")||"[]");
+document.querySelectorAll("#lista input").forEach((c,i,t)=>{c.checked=!!hechas[i];c.onchange=()=>pone("ene-lista",JSON.stringify([...t].map(x=>x.checked)))});
+
+/* destellitos */
+const cv=$("#cielo"),x=cv.getContext("2d");let P=[];
+const medir=()=>{cv.width=innerWidth;cv.height=innerHeight;P=Array.from({length:70},()=>[Math.random()*cv.width,Math.random()*cv.height,Math.random()*1.8+.4,Math.random()*6.3])};
+medir();addEventListener("resize",medir);
+const quieto=matchMedia("(prefers-reduced-motion:reduce)").matches;
+(function dib(t){x.clearRect(0,0,cv.width,cv.height);
+  P.forEach(p=>{p[1]=(p[1]-.12+cv.height)%cv.height;x.globalAlpha=.25+.6*Math.abs(Math.sin(t/900+p[3]));x.fillStyle=p[3]>3?"#e6c06a":"#f0a3c4";x.beginPath();x.arc(p[0],p[1],p[2],0,7);x.fill()});
+  if(!quieto)requestAnimationFrame(dib)})(0);
+</script>
+</body>
+</html>
