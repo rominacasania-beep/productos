@@ -35,6 +35,8 @@ h1,h2,.num{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;margin
 .zoom{border:1px dashed var(--oro);text-align:center}
 .dia{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:8px;cursor:pointer}
 .dia span{flex:1}
+a.dia{text-decoration:none}
+a.dia i{font-style:normal;color:var(--oro);font-weight:600;font-size:13px}
 .dia small{display:block;color:var(--muted);font-size:12px}
 .dia.no{animation:no .4s}
 @keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
@@ -80,7 +82,8 @@ body.cerrada #adentro,body:not(.cerrada) #puerta{display:none}
   <section class="card zoom">
     <div class="eyebrow">💌 Link de Zoom</div>
     <p>Te van a llegar mails con el link de Zoom. Y también va a estar <b>acá mismo</b>.</p>
-    <div id="zoom" class="muted">⏳ Todavía no está: aparece acá antes de la clase.</div>
+    <div id="zoom"></div>
+    <p class="muted">Se usa el martes 12/1 a las 20 h de Uruguay.</p>
   </section>
 
   <section class="card">
@@ -88,6 +91,11 @@ body.cerrada #adentro,body:not(.cerrada) #puerta{display:none}
     <h2 style="font-size:28px;margin-top:6px">Empieza el <span class="g">13 de enero</span></h2>
     <div id="reto"></div>
     <p class="muted" id="aviso" role="status">Se abre un día por vez, después de la clase.</p>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">🎁 Tus regalos</div>
+    <div id="regalos"></div>
   </section>
 
   <section class="card">
@@ -103,7 +111,7 @@ body.cerrada #adentro,body:not(.cerrada) #puerta{display:none}
 </main>
 <script>
 const $=s=>document.querySelector(s);
-const ZOOM=""; // pegar acá el link de Zoom
+const ZOOM="https://us06web.zoom.us/j/83080715602?pwd=aGOQ76AspAxaC6C1UQUSlGSNU59t96.1";
 const CLASE=new Date("2027-01-12T20:00:00-03:00");
 const lee=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const pone=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -139,6 +147,21 @@ if(ZOOM){const a=document.createElement("a");a.className="b";a.href=ZOOM;a.targe
   b.innerHTML="<b>"+(abierto?"✨":"🔒")+"</b><span>Día "+(i+1)+(abierto?" · "+t:"")+"<small>"+n+" de enero</small></span>";
   b.onclick=()=>{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");$("#aviso").textContent=abierto?"La tarea de este día la subimos acá 🤍":"🔒 Se abre el "+n.toLowerCase()+" de enero."};
   $("#reto").append(b)});
+
+/* regalos: [icono, nombre, detalle, enlace, se abre en la clase] */
+[["🧰","Kit de arranque","Dejá Claude y tus cuentas listas","kit-de-arranque/"],
+ ["🔎","Investigación de cliente ideal","Qué le duele a tu clienta","../taller-cliente-ideal/"],
+ ["🗓️","Plan de acción de 30 días","Una tarea por día","plan-30-dias/"],
+ ["🖼️","Kit de portadas y mockups","Que tu producto se vea de marca","../taller-portadas-mockups-m4x8/",1],
+ ["📘","Tu producto de cero","De tu idea al PDF terminado","../taller-producto-de-cero-q7k2/",1],
+ ["🛍️","Estructura de página de venta","Tu página bloque por bloque","../taller-pagina-de-venta-r9t3/",1],
+ ["✨","Tu app paso a paso","Tu clienta entra con su mail","../taller-app-paso-a-paso-w2n6/",1],
+ ["💬","Preguntas y respuestas en vivo","Martes 19/1, con grabación",""]
+].forEach(([ic,t,d,u,enClase])=>{
+  const ab=u&&(ROMI||!enClase||Date.now()>=CLASE), a=document.createElement(ab?"a":"div");a.className="dia";
+  if(ab){a.href=u;a.target="_blank";a.rel="noopener"}
+  a.innerHTML="<b>"+(ab||!u?ic:"🔒")+"</b><span>"+t+"<small>"+(enClase&&!ab?"Se abre en la clase":d)+"</small></span>"+(ab?"<i>Abrir →</i>":"");
+  $("#regalos").append(a)});
 
 /* lista guardada en el celu */
 const hechas=JSON.parse(lee("ene-lista")||"[]");
