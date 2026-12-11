@@ -58,7 +58,7 @@ label:has(:checked){color:var(--muted);text-decoration:line-through}
 input[type=email],input[type=text]{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--fg);font:inherit;font-size:16px;margin:10px 0}
 #err{color:#ffb4b4;font-size:14px;min-height:20px}
 a{color:var(--oro)}
-body.cerrada #adentro,body:not(.cerrada) #puerta{display:none}
+body.cerrada #adentro,body:not(.cerrada) #puerta,body.cerrada #saludo,body:not(.sinnombre) #saludo,body.sinnombre #adentro{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -66,6 +66,14 @@ body.cerrada #adentro,body:not(.cerrada) #puerta{display:none}
 <canvas id="cielo" aria-hidden="true"></canvas>
 <main class="app">
 <div class="eyebrow" style="text-align:center">De la idea a tu app · Taller intensivo</div>
+
+<section id="saludo" class="card" style="text-align:center">
+  <div style="font-size:44px" aria-hidden="true">💜</div>
+  <h2 style="font-size:30px">¿Cómo te <span class="g">llamás</span>?</h2>
+  <p class="muted">Así te hablo por tu nombre.</p>
+  <input id="tunombre" maxlength="24" autocomplete="given-name" placeholder="Tu nombre" aria-label="Tu nombre" style="width:100%;margin:12px 0;padding:14px;border-radius:999px;border:1px solid var(--oro);background:var(--card2);color:var(--fg);font:16px Poppins,system-ui,sans-serif;text-align:center">
+  <button type="button" class="b" id="listo">Entrar a mi taller ✨</button>
+</section>
 
 <section id="puerta" class="card">
   <h1>Entrá a <span class="g">tu taller</span> 🤍</h1>
@@ -100,7 +108,7 @@ body.cerrada #adentro,body:not(.cerrada) #puerta{display:none}
 
   <section class="card" style="border:2px solid var(--oro)">
     <div class="eyebrow">⚠️ Importante</div>
-    <h2 style="font-size:28px;margin-top:6px">Esa semana, <span class="g">dos cosas</span></h2>
+    <h2 style="font-size:28px;margin-top:6px">Esa semana, <span class="g">dos cosas</span><span class="yo"></span></h2>
     <p>🤖 <b>Tener el plan de Claude</b> del 12 al 19 de enero: el mínimo, <b>20 USD por mes</b> (se paga aparte, directo a Claude).</p>
     <p>💌 <b>Estar atenta al mail</b>: ahí te van a llegar los avisos y el link de Zoom. Mirá también en spam y promociones.</p>
     <p class="muted">La clase la podés mirar sin computadora; para crear en el reto sí la vas a necesitar.</p>
@@ -109,7 +117,7 @@ body.cerrada #adentro,body:not(.cerrada) #puerta{display:none}
 
   <section class="card">
     <div class="eyebrow">🎯 Tu misión de hoy</div>
-    <h2 style="font-size:28px;margin-top:6px">Una por día para <span class="g">llegar lista</span></h2>
+    <h2 style="font-size:28px;margin-top:6px">Una por día para <span class="g">llegar lista</span><span class="yo"></span></h2>
     <div class="barra"><i id="barra"></i></div>
     <p class="muted" id="cuantas" role="status"></p>
     <div id="misiones"></div>
@@ -126,8 +134,8 @@ body.cerrada #adentro,body:not(.cerrada) #puerta{display:none}
 
   <section class="card">
     <div class="eyebrow">💡 Ideas por nicho</div>
-    <h2 style="font-size:28px;margin-top:6px">¿Qué podrías <span class="g">crear</span>?</h2>
-    <p class="muted">Son ejemplos para inspirarte. Tocá el que te llame.</p>
+    <h2 style="font-size:28px;margin-top:6px">¿Qué podrías <span class="g">crear</span><span class="yo"></span>?</h2>
+    <p class="muted">No hace falta que sepas del tema: Claude tiene muchísima información y en la <a href="https://www.facebook.com/ads/library/?active_status=active&ad_type=all&media_type=all" target="_blank" rel="noopener" style="color:var(--oro)">Biblioteca de anuncios</a> ves qué se está vendiendo hoy. Estos son solo ejemplos.</p>
       <details><summary>👶<span>Maternidad</span></summary><div class="det"><p><b>Producto:</b> Guía de rutinas de sueño y juego.</p><p><b>Su app:</b> registro del día y checklist por edad.</p></div></details>
       <details><summary>🥗<span>Cocina</span></summary><div class="det"><p><b>Producto:</b> Recetario de viandas para la semana.</p><p><b>Su app:</b> menú semanal y lista de compras.</p></div></details>
       <details><summary>🌙<span>Manifestación</span></summary><div class="det"><p><b>Producto:</b> Cuaderno de 30 días.</p><p><b>Su app:</b> frase del día y diario.</p></div></details>
@@ -157,7 +165,7 @@ body.cerrada #adentro,body:not(.cerrada) #puerta{display:none}
   </section>
 </div>
 </main>
-<script src="misiones.js?v=3"></script>
+<script src="misiones.js?v=4"></script>
 <script>
 const $=s=>document.querySelector(s);
 const ZOOM="https://us06web.zoom.us/j/83080715602?pwd=aGOQ76AspAxaC6C1UQUSlGSNU59t96.1";
@@ -177,7 +185,7 @@ $("#entrar").onclick=async()=>{const e=$("#mail").value.trim().toLowerCase(),err
   catch(x){err.textContent="No se pudo conectar. Probá de nuevo en un ratito."}
   b.disabled=false;b.textContent="Entrar"};
 $("#mail").onkeydown=ev=>{if(ev.key==="Enter")$("#entrar").click()};
-const nombre=lee("taller-nombre");if(nombre)$("#nom").textContent=", "+nombre;
+let nombre=lee("taller-nombre")||"";
 
 /* cuenta regresiva y calendario */
 (function tic(){const t=Math.max(0,CLASE-Date.now())/1000;
@@ -217,18 +225,19 @@ const hoyUY=()=>Math.floor((Date.now()-108e5)/864e5);
 const inicio=+lee("ene-inicio")||hoyUY();
 const claseDia=Math.floor((CLASE-108e5)/864e5), porDia=Math.max(1,M.length/Math.max(1,claseDia-inicio));
 const abiertas=ROMI||hoyUY()>=claseDia?M.length:Math.min(M.length,Math.ceil((hoyUY()-inicio+1)*porDia));
+const conNombre=t=>nombre?t.replace("[tu nombre]",nombre):t;
 let listas=JSON.parse(lee("ene-misiones")||"[]");
 function misiones(){
   const actual=M.findIndex((_,i)=>i<abiertas&&!listas.includes(i));
   $("#misiones").innerHTML=M.map((m,i)=>i>=abiertas?(i===abiertas?'<div class="dia">🔒<span>Misión '+(i+1)+'<small>Se abre mañana · después, '+(M.length-i-1)+' más</small></span></div>':""):
     '<details data-i="'+i+'"'+(i===actual?" open":"")+'><summary>'+(listas.includes(i)?"✅":m.e)+'<span>'+(i+1)+". "+m.t+'</span></summary><div class="det"><p>'+m.por+'</p><ol>'+m.pasos.map(p=>"<li>"+p+"</li>").join("")+'</ol>'+
-    m.frases.map((f,j)=>'<div class="frase"><b>'+f[0]+'</b><br>'+f[1]+'<br><button type="button" data-f="'+j+'">Copiar frase</button></div>').join("")+
+    m.frases.map((f,j)=>'<div class="frase"><b>'+f[0]+'</b><br>'+conNombre(f[1])+'<br><button type="button" data-f="'+j+'">Copiar frase</button></div>').join("")+
     m.links.map(l=>'<a class="l" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>').join("")+
     '<p>🎁 Te llevás: '+m.lleva+'</p><button type="button" class="b hecho">'+(listas.includes(i)?"Desmarcar":"✅ ¡La hice!")+'</button></div></details>').join("");
-  const n=listas.length;$("#barra").style.width=n/M.length*100+"%";$("#cuantas").textContent=n===M.length?"¡Las hiciste todas! 🎉":"Llevás "+n+" de "+M.length+" ✨";
+  const n=listas.length;$("#barra").style.width=n/M.length*100+"%";$("#cuantas").textContent=n===M.length?"¡Las hiciste todas"+(nombre?", "+nombre:"")+"! 🎉":(nombre?nombre+", llevás ":"Llevás ")+n+" de "+M.length+" ✨";
 }
 $("#misiones").onclick=ev=>{const d=ev.target.closest("details"),b=ev.target.closest("button");if(!d||!b)return;const i=+d.dataset.i;
-  if(b.dataset.f){navigator.clipboard&&navigator.clipboard.writeText(M[i].frases[b.dataset.f][1]).then(()=>b.textContent="¡Copiada! Pegala en Claude",()=>b.textContent="Mantené apretado el texto");return}
+  if(b.dataset.f){navigator.clipboard&&navigator.clipboard.writeText(conNombre(M[i].frases[b.dataset.f][1])).then(()=>b.textContent="¡Copiada! Pegala en Claude",()=>b.textContent="Mantené apretado el texto");return}
   if(listas.includes(i))listas=listas.filter(x=>x!==i);else{listas.push(i);
     for(let k=0;k<18;k++){const p=document.createElement("span");p.className="festejo";p.textContent=["✨","💜","⭐"][k%3];p.style.cssText="left:"+ev.clientX+"px;top:"+ev.clientY+"px;--x:"+(Math.random()*240-120)+"px;--y:"+(Math.random()*240-170)+"px";document.body.append(p);setTimeout(()=>p.remove(),900)}}
   pone("ene-misiones",JSON.stringify(listas));misiones()};
@@ -236,6 +245,17 @@ misiones();
 /* el día 1 se guarda recién cuando entró */
 const marcaInicio=()=>{if(!ROMI&&!document.body.classList.contains("cerrada")&&!lee("ene-inicio"))pone("ene-inicio",inicio)};
 marcaInicio();new MutationObserver(marcaInicio).observe(document.body,{attributeFilter:["class"]});
+
+/* nombre: se pide una vez y de ahí en más le habla así */
+function saludar(){
+  document.querySelectorAll(".yo").forEach(x=>x.textContent=nombre?", "+nombre:"");
+  $("#nom").textContent=nombre?", "+nombre:"";
+  document.body.classList.toggle("sinnombre",!nombre);misiones();
+}
+$("#listo").onclick=()=>{const n=$("#tunombre").value.replace(/[<>&"$]/g,"").trim();if(!n){$("#tunombre").focus();return}
+  nombre=n[0].toUpperCase()+n.slice(1);pone("taller-nombre",nombre);saludar();scrollTo(0,0)};
+$("#tunombre").onkeydown=ev=>{if(ev.key==="Enter")$("#listo").click()};
+saludar();
 
 /* lista guardada en el celu */
 const hechas=JSON.parse(lee("ene-lista")||"[]");
