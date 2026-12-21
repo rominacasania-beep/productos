@@ -1,7 +1,7 @@
-/* Bloque del Taller intensivo «De la idea a tu app», primero después de la foto de Romi (antes de #empezar). Para quitarlo: borrar este archivo y su <script> en index.html */
+/* Bloque de la lista prioritaria «De la idea a tu app», primero después de la foto de Romi (antes de #empezar). Para quitarlo: borrar este archivo y su <script> en index.html */
 (function () {
   if (location.pathname !== "/" && location.pathname !== "/index.html") return;
-  var URL_ = "https://masterclass.romimanfiesta.com/?utm_source=productos&utm_medium=hub&utm_campaign=taller-8-12";
+  var URL_ = "https://app.romimanfiesta.com/?utm_source=productos&utm_medium=hub&utm_campaign=lista-prioritaria";
   var CIERRE = new Date("2026-11-30T23:59:59-03:00").getTime();
   var css = "#tz{position:relative;z-index:20;overflow:hidden;background:radial-gradient(circle at 15% 10%,#4a2f63 0%,transparent 55%),radial-gradient(circle at 90% 95%,#5a2440 0%,transparent 50%),#140d1c;color:#fbf8ff;font-family:Poppins,system-ui,sans-serif;padding:34px 16px 38px}"
     + "#tz *{box-sizing:border-box}#tz .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:34px}"
@@ -30,15 +30,12 @@
     + "@media(prefers-reduced-motion:reduce){#tz img,#tz .ey i,#tz a.bt,#tz a.bt:after,#tz .sp,#tz .fx b,#tz h2 .k{animation:none}#tz .fx{display:none}}";
   var html = '<span class="sp" style="top:14px;left:5%;font-size:22px">✦</span><span class="sp" style="top:45%;right:3%;font-size:16px;animation-delay:.8s">✦</span><span class="sp" style="bottom:16px;left:40%;font-size:14px;animation-delay:1.4s">✦</span>'
     + '<div class="fx" aria-hidden="true">' + (function () { var e = ["✨", "💜", "🚀", "💻", "🎁", "⭐", "📲", "✦"], s = ""; for (var i = 0; i < 18; i++) s += '<b style="left:' + (i * 5.6 + 1) + '%;font-size:' + (14 + (i * 7) % 14) + 'px;animation-duration:' + (6 + (i * 3) % 6) + 's;animation-delay:-' + ((i * 1.3) % 8).toFixed(1) + 's">' + e[i % e.length] + '</b>'; return s; })() + '</div>'
-    + '<div class="in"><div class="tx"><span class="ey"><i></i>Nuevo · En vivo · 8/12</span>'
-    + '<h2><span class="k">Taller intensivo</span>De la idea <em>a tu app</em></h2>'
-    + '<p>Creamos juntas, con inteligencia artificial, tu producto digital desde cero, con su página de venta y su propia app. Sirve si empezás de cero y también si ya vendés.</p>'
-    + '<ul class="ch"><li>🗓️ Martes 8/12 · 20 h (Uruguay)</li><li>🎁 9 regalos</li><li>💬 Preguntas en vivo</li></ul>'
-    + '<div class="rl" aria-label="Tiempo que queda a 67 USD"><div><b data-t="d">0</b><span>días</span></div><div><b data-t="h">0</b><span>horas</span></div><div><b data-t="m">0</b><span>min</span></div><div><b data-t="s">0</b><span>seg</span></div></div>'
-    + '<p class="rt">para que la 1.ª tanda pase de 67 a 87 USD</p>'
-    + '<div class="pz"><s>297 USD</s><b>67 USD</b><small>pago único · sin mensualidades</small></div>'
-    + '<a class="bt" href="' + URL_ + '">Quiero mi lugar en el taller →</a></div>'
-    + '<a href="' + URL_ + '" aria-label="Taller De la idea a tu app" style="display:contents"><img src="/taller.jpg" alt="Taller intensivo en vivo De la idea a tu app, 8 de diciembre" width="640" height="640"></a></div>';
+    + '<div class="in"><div class="tx"><span class="ey"><i></i>Muy pronto · Lista prioritaria</span>'
+    + '<h2><span class="k">Lista prioritaria</span>De la idea <em>a tu app</em></h2>'
+    + '<p>Creá con Claude tu producto digital para vender o una app para ordenar tu propia vida, con tu esencia y sin saber programar. En la lista accedés antes que nadie.</p>'
+    + '<ul class="ch"><li>💼 Para tu negocio</li><li>🌿 Para tu vida</li><li>⏳ Precio prioritario solo para la lista</li></ul>'
+    + '<a class="bt" href="' + URL_ + '">Quiero entrar a la lista →</a></div>'
+    + '<a href="' + URL_ + '" aria-label="Taller De la idea a tu app" style="display:contents"><img src="/taller.jpg" alt="Romi con su app: De la idea a tu app" width="640" height="640"></a></div>';
   function reloj() {
     var el = document.getElementById("tz"); if (!el) return;
     var r = Math.max(0, CIERRE - Date.now()) / 1000;
@@ -51,7 +48,7 @@
     if (!document.getElementById("tz-css")) { var s = document.createElement("style"); s.id = "tz-css"; s.textContent = css; document.head.appendChild(s); }
     var ancla = document.getElementById("empezar");
     if (!ancla || !ancla.parentNode) return;
-    var d = document.createElement("section"); d.id = "tz"; d.setAttribute("aria-label", "Taller intensivo en vivo"); d.innerHTML = html;
+    var d = document.createElement("section"); d.id = "tz"; d.setAttribute("aria-label", "Lista prioritaria De la idea a tu app"); d.innerHTML = html;
     ancla.parentNode.insertBefore(d, ancla);
     reloj();
   }
