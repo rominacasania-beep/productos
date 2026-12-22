@@ -1,7 +1,7 @@
 // Navidad 2026 · único lugar para cambiar precios, fechas y enlaces.
 // Journal y Kit cobran siempre en Impultienda, desde cualquier país (pedido de Romi, 22/12); los otros tres, en Hotmart.
-// LISTO=false: los tres de Hotmart quedan cerrados («Muy pronto») aunque la oferta esté abierta. Pasar a true recién con sus cupones de Hotmart creados y probados.
-const LISTO=false, CUPON='NAVIDAD26';
+// LISTO=true desde el 22/12: cupones NAVIDAD26 de Hotmart creados y probados. En false, los tres de Hotmart quedan «Muy pronto».
+const LISTO=true, CUPON='NAVIDAD26';
 const INICIO=new Date('2026-12-23T03:00:00Z'); // miércoles 23/12 00:00 de Uruguay: antes, no se puede comprar; a esa hora se habilita sola
 const FIN=new Date('2026-12-25T02:59:59Z'); // jueves 24/12 23:59:59 de Uruguay
 const HOT=(id,off)=>`https://pay.hotmart.com/${id}?off=${off}&offDiscount=${CUPON}&checkoutMode=10&src=navidad2026`;
