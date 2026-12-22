@@ -16,7 +16,7 @@ h1,h2,h3{font-family:var(--t);line-height:1.08;text-wrap:balance;font-variant-nu
 .pasa:before,.pasa:after{content:"";position:absolute;inset:3px 0;pointer-events:none;background-repeat:repeat-x;background-size:112px 11px;animation:prende 1.3s steps(1) infinite;
 background-image:radial-gradient(circle at 14px 5px,#ffd54a 0 3.500px,rgba(255,213,74,.4) 4px 5px,transparent 5.500px),radial-gradient(circle at 70px 5px,#7be3ff 0 3.500px,rgba(123,227,255,.4) 4px 5px,transparent 5.500px),radial-gradient(circle at 14px 5px,#6df0a8 0 3.500px,rgba(109,240,168,.4) 4px 5px,transparent 5.500px),radial-gradient(circle at 70px 5px,#ffd54a 0 3.500px,rgba(255,213,74,.4) 4px 5px,transparent 5.500px);background-position:0 0,0 0,0 100%,0 100%}
 .pasa:after{background-position:28px 0,28px 0,28px 100%,28px 100%;animation-delay:-.65s}@keyframes prende{0%{opacity:1}50%{opacity:.18}}
-.fin .pasa{display:none}
+.fin .pasa,.fin .vig,.termino{display:none}.fin .termino{display:block;position:sticky;top:0;z-index:30;background:var(--vino);color:#fff;text-align:center;padding:14px 16px}.termino b{display:block;font-size:26px;line-height:1.15}.termino p{font-size:16px;margin-top:4px}
 /* arbolito */
 .pino svg{display:block;width:100%;height:auto;overflow:visible}.foco{animation:foco 1.8s steps(6) infinite}@keyframes foco{0%,100%{opacity:1}50%{opacity:.16}}.estre{transform-origin:130px 20px;animation:estre 2.4s ease-in-out infinite}@keyframes estre{50%{transform:scale(1.18) rotate(8deg)}}
 .arbolito{position:relative;display:grid;justify-items:center;width:100%;order:-1}.arbolito .pino{width:min(47vw,200px)}.arbolito .abanico{margin-top:-50px;width:min(58vw,250px);height:min(39vw,168px)}

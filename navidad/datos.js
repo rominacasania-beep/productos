@@ -1,10 +1,12 @@
 // Navidad 2026 · único lugar para cambiar precios, fechas y enlaces.
 // Journal y Kit cobran siempre en Impultienda, desde cualquier país (pedido de Romi, 22/12); los otros tres, en Hotmart.
+// Cupones de Hotmart: NAVIDAD26 vence solo el 24/12 a las 23:59 y NAVIDAD25 el 25/12 a las 5:00 (Hotmart no deja editar la fecha). Desde CAMBIO se usa el segundo. En Impultienda es NAVIDAD26 y hay que pausarlo.
 // LISTO=true desde el 22/12: cupones NAVIDAD26 de Hotmart creados y probados. En false, los tres de Hotmart quedan «Muy pronto».
 const LISTO=true, CUPON='NAVIDAD26';
 const INICIO=new Date('2026-12-23T03:00:00Z'); // miércoles 23/12 00:00 de Uruguay: antes, no se puede comprar; a esa hora se habilita sola
-const FIN=new Date('2026-12-25T02:59:59Z'); // jueves 24/12 23:59:59 de Uruguay
-const HOT=(id,off)=>`https://pay.hotmart.com/${id}?off=${off}&offDiscount=${CUPON}&checkoutMode=10&src=navidad2026`;
+const FIN=new Date('2026-12-25T08:00:00Z'); // viernes 25/12 5:00 de Uruguay (pedido de Romi, 22/12)
+const CAMBIO=new Date('2026-12-25T02:30:00Z'); // jueves 24/12 23:30 de Uruguay
+const HOT=(id,off)=>()=>`https://pay.hotmart.com/${id}?off=${off}&offDiscount=${Date.now()<CAMBIO?'NAVIDAD26':'NAVIDAD25'}&checkoutMode=10&src=navidad2026`;
 const PRODS=[
 {s:'journal',n:'Journal de Escritura Terapéutica y Creativa',c:'Journal',ico:'✍️',para:'la que tiene la cabeza a mil',tapa:2,antes:17.46,precio:14,web:'https://jounalterapeutico.romimanfiesta.com/',
  imp:`https://compra.romimanfiesta.com/o/journal?cupon=${CUPON}`,

@@ -5,13 +5,13 @@ const pct=p=>Math.round((1-p.precio/p.antes)*100), // Para mirar los otros momen
  VER=location.protocol==='file:'?new URLSearchParams(location.search).get('ver'):null,termino=()=>VER?VER==='fin':Date.now()>FIN,antes=()=>VER?VER==='antes':Date.now()<INICIO;
 if(VER)setTimeout(()=>$$('a[href]').forEach(a=>{const h=a.getAttribute('href');if(/^[^:#]+\.html/.test(h))a.setAttribute('href',h.replace('.html','.html?ver='+VER))}));
 const UTM=(()=>{const q=[...new URLSearchParams(location.search)].filter(([k])=>/^utm_|^fbclid$/.test(k));return new URLSearchParams(q.some(([k])=>k==='utm_source')?q:[['utm_source','navidad2026'],...q]).toString()})();
-const enlace=p=>termino()?p.web:p.imp?p.imp+'&'+UTM:p.hot;
+const enlace=p=>termino()?p.web:p.imp?p.imp+'&'+UTM:p.hot();
 const precio=p=>termino()?`<b>${plata(p.antes)} <small>USD</small></b>`:`<b>${plata(p.precio)} <small>USD</small></b><s>${plata(p.antes)} USD</s><em>−${pct(p)} %</em>`;
 function avisar(t){let a=$('#aviso');if(!a){a=document.createElement('div');a.id='aviso';a.setAttribute('role','status');document.body.append(a)}a.textContent=t;a.classList.add('ver');clearTimeout(avisar.t);avisar.t=setTimeout(()=>a.classList.remove('ver'),3200)}
 const BOTONES=[];const falta=p=>!antes()&&!termino()&&!LISTO&&!p.imp;
 function pintar([a,p]){const c=antes()||falta(p);a.classList.toggle('cerrado',c);if(c){a.removeAttribute('href');a.setAttribute('role','button');a.tabIndex=0;a.setAttribute('aria-disabled','true');a.textContent=falta(p)?'🔒 Muy pronto':'🔒 Se abre el miércoles 23'}
- else{a.href=enlace(p);['role','tabindex','aria-disabled'].forEach(x=>a.removeAttribute(x));a.textContent=termino()?'Ver a precio normal':'Lo quiero'}}
-function comprar(a,p){BOTONES.push([a,p]);pintar([a,p]);a.addEventListener('click',e=>{if(antes()){e.preventDefault();avisar('Todavía no está habilitado. Se abre el miércoles 23 a las 00:00 de Uruguay 🎄')}else if(falta(p)){e.preventDefault();avisar('Este regalo se abre muy pronto 🎁')}})}
+ else{a.href=enlace(p);['role','tabindex','aria-disabled'].forEach(x=>a.removeAttribute(x));a.textContent=termino()?'Comprar a precio normal':'Lo quiero'}}
+function comprar(a,p){BOTONES.push([a,p]);pintar([a,p]);a.addEventListener('click',e=>{if(antes()){e.preventDefault();avisar('Todavía no está habilitado. Se abre el miércoles 23 a las 00:00 de Uruguay 🎄')}else if(falta(p)){e.preventDefault();avisar('Este regalo se abre muy pronto 🎁')}else a.href=enlace(p)})}
 
 // Libro: hojas reales que se dan vuelta. En pantallas anchas se abre de a dos.
 function libro(el,fotos,{doble=false,solo=true,cada=2600,alCambiar}={}){
@@ -55,9 +55,9 @@ function biblioteca(p){const ls=LIBROS[p.s],est=$('#estante'),bib=$('#bib');est.
  addEventListener('keydown',e=>{if(G&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();G.mover(e.key==='ArrowRight'?1:-1)}})}
 
 // Cuenta regresiva
-let cerrada=antes();(function tic(){const c=antes();if(cerrada&&!c){BOTONES.forEach(pintar);festejar(innerWidth/2,innerHeight/2,160)}cerrada=c;document.body.classList.toggle('antes',c);$$('.cierra').forEach(x=>x.textContent=c?'Se abre el miércoles 23 a las 00:00 de Uruguay':'Termina el jueves 24 a las 23:59 de Uruguay');
+let cerrada=antes();const estaba=!termino();(function tic(){const c=antes();if(cerrada&&!c){BOTONES.forEach(pintar);festejar(innerWidth/2,innerHeight/2,160)}cerrada=c;document.body.classList.toggle('antes',c);$$('.cierra').forEach(x=>x.textContent=c?'Se abre el miércoles 23 a las 00:00 de Uruguay':'Termina el viernes 25 a las 5:00 de la mañana, hora de Uruguay');
  const ms=termino()?0:(c?INICIO:FIN)-Date.now(),z=n=>String(n).padStart(2,'0');
- if(termino()){document.body.classList.add('fin');$$('.reloj').forEach(r=>r.remove());$$('.cierra').forEach(c=>c.textContent='La oferta de Navidad ya terminó. Los productos siguen a su precio de siempre.');return}
+ if(termino()){if(!VER&&estaba){location.reload();return}document.body.classList.add('fin');$$('.reloj').forEach(r=>r.remove());$$('.cierra').forEach(c=>c.textContent='Precio normal');return}
  const s=Math.max(0,Math.floor(ms/1000));$$('[data-h]').forEach(e=>e.textContent=z(Math.floor(s/3600)));$$('[data-m]').forEach(e=>e.textContent=z(Math.floor(s%3600/60)));$$('[data-s]').forEach(e=>e.textContent=z(s%60));setTimeout(tic,1000)})();
 
 // Guirnalda, nieve y papelitos
