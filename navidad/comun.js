@@ -35,7 +35,7 @@ function libro(el,fotos,{doble=false,solo=true,cada=2600,alCambiar}={}){
 const fono=p=>`<div class="fono"><video poster="${RAIZ+p.app.v}.webp" src="${RAIZ+p.app.v}.mp4" muted loop playsinline preload="none" aria-label="Recorrido por la app: ${p.n}"></video></div>`;
 const mirar=e=>$$('video',e).forEach(v=>{v.muted=true;if(QUIETO){v.controls=true;return}new IntersectionObserver(([x])=>x.isIntersecting?v.play().catch(()=>{v.controls=true}):v.pause(),{threshold:.2}).observe(v)});
 const dos=n=>String(n).padStart(2,'0');
-const tapa=(p,k)=>`img/l/${p.s}-${dos(k)}-tapa.webp`;
+const tapa=(p,k)=>p.nuevo&&!k?`img/${p.s}-portada.webp`:`img/l/${p.s}-${dos(k)}-tapa.webp`;
 const hojasDe=(p,k)=>Array.from({length:LIBROS[p.s][k-1].h},(_,i)=>`img/l/${p.s}-${dos(k)}-${dos(i+1)}.webp`);
 const ancho=()=>innerWidth>=900;
 // Un libro con sus flechas. Los apaisados se abren de a una hoja.
@@ -46,7 +46,7 @@ function conFlechas(caja,p,k,op={}){const b=LIBROS[p.s][k-1],el=$('.libro',caja)
 const FLE='<div class="pasar"><button aria-label="Hoja anterior">‹</button><span></span><button aria-label="Hoja siguiente">›</button></div>';
 function biblioteca(p){const ls=LIBROS[p.s],est=$('#estante'),bib=$('#bib');est.style.setProperty('--cd',ls.length>12?7:ls.length>8?5:ls.length>4?4:3);
  est.innerHTML=ls.map((b,k)=>`<a href="#l${k+1}" title="${b.t}" aria-label="Ver por dentro: ${b.t}" style="--n:${k}"><img src="${RAIZ+tapa(p,k+1)}" alt=""></a>`).join('');
- bib.innerHTML=ls.map((b,k)=>`<article class="tomo${b.r>1?' ancho':''}" id="l${k+1}"><div class="ver"><div class="libro" style="aspect-ratio:${b.r}"></div>${FLE}</div><div class="fic"><small>${p.s==='girls'?'PDF':'Libro'} ${k+1} de ${ls.length}${b.n?` · ${b.n} páginas`:''}</small><h3>${b.t}</h3><p>${b.q}</p><h4>Adentro vas a encontrar</h4><ul>${b.a.map(x=>`<li>${x}</li>`).join('')}</ul>${b.n>b.h?`<p class="mues">Acá te muestro ${b.h} de sus ${b.n} páginas.</p>`:''}<button class="btn c" data-k="${k+1}">Ver las hojas en grande</button></div></article>`).join('');
+ bib.innerHTML=ls.map((b,k)=>`<article class="tomo${b.r>1?' ancho':''}" id="l${k+1}"><div class="ver"><div class="libro" style="aspect-ratio:${b.r}"></div>${FLE}</div><div class="fic"><small>${p.s==='girls'?'Para imprimir':`Libro ${k+1} de ${ls.length}`}${b.n?` · ${b.n} páginas`:''}</small><h3>${b.t}</h3><p>${b.q}</p><h4>Adentro vas a encontrar</h4><ul>${b.a.map(x=>`<li>${x}</li>`).join('')}</ul>${b.n>b.h?`<p class="mues">Acá te muestro ${b.h} de sus ${b.n} páginas.</p>`:''}<button class="btn c" data-k="${k+1}">Ver las hojas en grande</button></div></article>`).join('');
  // cada libro se arma recién cuando se acerca a la pantalla
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.L=conFlechas(e.target,p,+e.target.id.slice(1))}}),{rootMargin:'500px 0px'});$$('.tomo').forEach(t=>io.observe(t));
  const d=document.createElement('dialog');d.className='lupa';d.innerHTML=`<button class="cerrar" aria-label="Cerrar">✕</button><p></p><div class="libro"></div>${FLE}`;document.body.append(d);let G;

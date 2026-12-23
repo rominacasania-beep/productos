@@ -113,68 +113,6 @@ const LIBROS={
 "n": 5,
 "h": 5,
 "r": 0.7063
-},
-{
-"t": "Construyendo confianza con evidencia",
-"q": "Hojas para ver todo lo que ya pudiste.",
-"a": [
-"Todo lo que ya superé",
-"Las veces que sí pude",
-"Mi colección de momentos orgullosos",
-"Mi constelación de fortalezas"
-],
-"n": 9,
-"h": 9,
-"r": 0.7063
-},
-{
-"t": "Antes de decir «no está pasando nada», mirá esto",
-"q": "Para encontrar lo que sí se movió, aunque sea chiquito.",
-"a": [
-"Empecemos por vos",
-"Lo normalizaste",
-"Buscá más cerca",
-"Evidencias de confianza"
-],
-"n": 6,
-"h": 6,
-"r": 0.7063
-},
-{
-"t": "Cómo crear evidencia cuando todavía no tenés",
-"q": "Para empezar algo aunque no te sientas lista.",
-"a": [
-"La evidencia no siempre se encuentra, a veces se crea",
-"¿En qué área siento que no tengo evidencia?",
-"La valentía también deja pruebas"
-],
-"n": 6,
-"h": 6,
-"r": 0.7063
-},
-{
-"t": "Mapa de creencias",
-"q": "Para mirar qué sostiene eso que creés de vos.",
-"a": [
-"Toda creencia tiene evidencia detrás",
-"Buscar evidencia contraria",
-"Crear evidencia nueva"
-],
-"n": 5,
-"h": 5,
-"r": 0.7063
-},
-{
-"t": "Guardá hoy lo que en seis meses podrías olvidar",
-"q": "Una carta para la que vas a ser dentro de seis meses.",
-"a": [
-"Hay cosas que todavía no pasaron",
-"Antes de cambiar, quiero recordarla",
-"Para la vos que va a leer esto"
-],
-"n": 4,
-"h": 4,
-"r": 0.7063
 }
 ],
 "journal": [
