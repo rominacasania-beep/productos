@@ -8,6 +8,14 @@ const FIN=new Date('2026-12-25T08:00:00Z'); // viernes 25/12 5:00 de Uruguay (pe
 const CAMBIO=new Date('2026-12-25T02:30:00Z'); // jueves 24/12 23:30 de Uruguay
 const HOT=(id,off)=>()=>`https://pay.hotmart.com/${id}?off=${off}&offDiscount=${Date.now()<CAMBIO?'NAVIDAD26':'NAVIDAD25'}&checkoutMode=10&src=navidad2026`;
 const PRODS=[
+// Girls Board (23/12, pedido de Romi: «ponelo como lanzamiento», 15 solo hoy y mañana). Cupón NAVIDAD26 del 25 % en su tienda: 14,99. No vence solo.
+{s:'girls',n:'Girls Board 2027',c:'Girls',ico:'🎀',nuevo:'✨ Lanzamiento',para:'la que quiere cumplir sus metas',tapa:1,antes:19.99,precio:14.99,web:'https://girlsboard.romimanfiesta.com/',
+ imp:`https://girlsboard.romimanfiesta.com/checkout?cupon=${CUPON}`,
+ gancho:'Un tablero para el celu y la compu que te dice qué hacer hoy con tus metas. Lo armás con tus fotos y el año te encuentra en movimiento.',
+ app:{v:'img/app-girls',d:'Entrás con el mail de tu compra, desde el celu o la compu, y armás tu año ahí mismo.',
+  l:['🎯 Tus metas bajadas a pasitos','🖼️ Vision board con tus fotos','💰 Tus finanzas con gráficas','🌸 Tus fases del ciclo','✅ Tus hábitos','🎡 Tu rueda de la vida','🗺️ Tu mapa 2027','📚 Tus libros y pelis']},
+ mas:[],
+ si:['Tu vision board quedó hermoso y un martes no sabés qué hacer','Dejás la agenda vacía en febrero','Querés ver que avanzás, aunque sea de a poquito']},
 {s:'journal',n:'Journal de Escritura Terapéutica y Creativa',c:'Journal',ico:'✍️',para:'la que tiene la cabeza a mil',tapa:2,antes:17.46,precio:14,web:'https://jounalterapeutico.romimanfiesta.com/',
  imp:`https://compra.romimanfiesta.com/o/journal?cupon=${CUPON}`,
  gancho:'Una biblioteca para escribir, pintar y poner en palabras eso que te da vueltas a las dos de la mañana.',

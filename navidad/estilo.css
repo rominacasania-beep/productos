@@ -79,7 +79,7 @@ background-image:radial-gradient(circle at 14px 5px,#ffd54a 0 3.500px,rgba(255,2
 footer{text-align:center;color:var(--suave);font-size:14px;margin:44px 0 20px}footer a{color:var(--vino)}
 /* barra tipo app */
 .tabs,.compra{position:fixed;z-index:50;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rosa2);padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
-.tabs div{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}.tabs a{display:grid;justify-items:center;text-decoration:none;font-size:12px;font-weight:600;color:var(--suave);padding:6px 0;border-radius:12px}.tabs a span{font-size:22px;line-height:1.25}.tabs a.on{background:var(--rosa);color:var(--vino)}
+.tabs div{max-width:640px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(66px,1fr);overflow-x:auto;scrollbar-width:none}.tabs a{display:grid;justify-items:center;text-decoration:none;font-size:12px;font-weight:600;color:var(--suave);padding:6px 0;border-radius:12px}.tabs a span{font-size:22px;line-height:1.25}.tabs a.on{background:var(--rosa);color:var(--vino)}
 .compra{padding:10px 18px calc(10px + env(safe-area-inset-bottom))}.compra div{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:16px}.compra .pre{flex:none;display:block}.compra .pre b{font-size:25px;display:block}.compra .pre s{font-size:14px}
 /* página de producto */
 .top{display:flex;justify-content:space-between;align-items:center;padding:2px 0 16px}.top a{text-decoration:none;font-weight:700;color:var(--vino);padding:10px 0}.top span{font-size:14px;color:var(--suave)}
@@ -110,3 +110,6 @@ footer{text-align:center;color:var(--suave);font-size:14px;margin:44px 0 20px}fo
 .crear{display:grid;gap:22px;justify-items:center;text-align:center;background:var(--rosa);border-radius:26px;padding:30px 20px}.crear h2{margin-bottom:10px}.crear p{color:var(--tinta);font-size:17px;max-width:40ch;margin:0 auto 18px}
 .cfotos{display:flex;gap:12px}.cfotos img{box-sizing:content-box;width:min(30vw,142px);aspect-ratio:300/649;border:5px solid #17100f;border-radius:22px;object-fit:cover}.cfotos img+img{margin-top:22px}
 @media(min-width:900px){.crear{grid-template-columns:auto minmax(0,460px);gap:54px;justify-content:center;align-items:center;text-align:left;padding:40px}.crear p{margin:0 0 20px}}
+
+/* lanzamiento */
+.nue{font-style:normal;font-weight:700;font-size:14px;color:#fff;background:#c22560;border-radius:999px;padding:6px 14px;width:fit-content}.reg .nue{position:absolute;left:12px;top:12px;z-index:2}p.nue{margin:14px auto 4px}

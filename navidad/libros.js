@@ -1,5 +1,182 @@
 // Lo genera libros.py, no editar a mano
 const LIBROS={
+"girls": [
+{
+"t": "Mi agenda 2027",
+"q": "Tu año impreso: un mes por hoja, tu semana y tu día.",
+"a": [
+"Todo 2027 en una hoja",
+"Los 12 meses",
+"Mi semana",
+"Mi día"
+],
+"n": 16,
+"h": 8,
+"r": 0.7063
+},
+{
+"t": "48 metas ya bajadas a pasos",
+"q": "Para cuando no sabés por dónde empezar: elegís una y mirás qué hacer hoy.",
+"a": [
+"Dinero, cuerpo, trabajo y estudio",
+"Amor, casa, calma y disfrute",
+"La versión chiquita de cada una",
+"Una hoja para bajar la tuya"
+],
+"n": 10,
+"h": 10,
+"r": 0.7063
+},
+{
+"t": "Mi mapa 2027",
+"q": "Una frase, ocho partes de tu vida y tus acciones, para tenerlo en la pared.",
+"a": [
+"Cómo se llena",
+"El mapa entero en una hoja",
+"Una parte por cada área de tu vida"
+],
+"n": 7,
+"h": 7,
+"r": 0.7063
+},
+{
+"t": "Recortes para tu vision board",
+"q": "Para armarlo también en papel: recortás y pegás.",
+"a": [
+"El 2027 en letras grandes",
+"Palabras para pegar",
+"Marcos para tus fotos",
+"Pasajes y cheques"
+],
+"n": 7,
+"h": 7,
+"r": 0.7063
+},
+{
+"t": "Mi ahorro para colorear",
+"q": "Pintás un cuadro cada vez que guardás y lo ves crecer.",
+"a": [
+"100 cuadros",
+"52 semanas",
+"El frasco de mi viaje",
+"En qué se me va"
+],
+"n": 5,
+"h": 5,
+"r": 0.7063
+},
+{
+"t": "Mi año en colores",
+"q": "Tu rueda de la vida de cada mes, tus hábitos y tu ánimo.",
+"a": [
+"Cómo estoy hoy",
+"Una rueda por mes",
+"Mis hábitos",
+"Mi ánimo, día por día"
+],
+"n": 6,
+"h": 6,
+"r": 0.7063
+},
+{
+"t": "36 cartas para el día difícil",
+"q": "Las recortás, las guardás en un frasco y sacás una cuando cueste.",
+"a": [
+"36 frases cortas para recortar"
+],
+"n": 5,
+"h": 5,
+"r": 0.7063
+},
+{
+"t": "Volver en 3 días",
+"q": "Dejaste un tiempo y cuesta retomar: tres hojas y seguís.",
+"a": [
+"Día 1: mirar",
+"Día 2: achicar",
+"Día 3: hacerlo una vez",
+"Para la próxima vez que pare"
+],
+"n": 5,
+"h": 5,
+"r": 0.7063
+},
+{
+"t": "Libros y pelis",
+"q": "Pintás un lomo por cada libro que terminás y anotás qué te dejó.",
+"a": [
+"Mi estante 2027",
+"Lo que me dejó este libro",
+"Noche de pelis",
+"Quiero leer y ver"
+],
+"n": 5,
+"h": 5,
+"r": 0.7063
+},
+{
+"t": "Construyendo confianza con evidencia",
+"q": "Hojas para ver todo lo que ya pudiste.",
+"a": [
+"Todo lo que ya superé",
+"Las veces que sí pude",
+"Mi colección de momentos orgullosos",
+"Mi constelación de fortalezas"
+],
+"n": 9,
+"h": 9,
+"r": 0.7063
+},
+{
+"t": "Antes de decir «no está pasando nada», mirá esto",
+"q": "Para encontrar lo que sí se movió, aunque sea chiquito.",
+"a": [
+"Empecemos por vos",
+"Lo normalizaste",
+"Buscá más cerca",
+"Evidencias de confianza"
+],
+"n": 6,
+"h": 6,
+"r": 0.7063
+},
+{
+"t": "Cómo crear evidencia cuando todavía no tenés",
+"q": "Para empezar algo aunque no te sientas lista.",
+"a": [
+"La evidencia no siempre se encuentra, a veces se crea",
+"¿En qué área siento que no tengo evidencia?",
+"La valentía también deja pruebas"
+],
+"n": 6,
+"h": 6,
+"r": 0.7063
+},
+{
+"t": "Mapa de creencias",
+"q": "Para mirar qué sostiene eso que creés de vos.",
+"a": [
+"Toda creencia tiene evidencia detrás",
+"Buscar evidencia contraria",
+"Crear evidencia nueva"
+],
+"n": 5,
+"h": 5,
+"r": 0.7063
+},
+{
+"t": "Guardá hoy lo que en seis meses podrías olvidar",
+"q": "Una carta para la que vas a ser dentro de seis meses.",
+"a": [
+"Hay cosas que todavía no pasaron",
+"Antes de cambiar, quiero recordarla",
+"Para la vos que va a leer esto"
+],
+"n": 4,
+"h": 4,
+"r": 0.7063
+}
+],
 "journal": [
 {
 "t": "Journal de escritura terapéutica y creativa",
