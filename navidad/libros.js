@@ -2,6 +2,70 @@
 const LIBROS={
 "girls": [
 {
+"t": "Mi plan de 90 días",
+"q": "Una meta, tres meses y un paso por semana. En los días 30, 60 y 90 hay festejo.",
+"a": [
+"Elegir una sola",
+"Mes 1, 2 y 3 con un paso por semana",
+"Mis 90 días para pintar",
+"Día 90: mirar lo que cambió"
+],
+"n": 7,
+"h": 7,
+"r": 0.7063
+},
+{
+"t": "27 cosas que quiero vivir en 2027",
+"q": "Para acordarte de vivir mientras cumplís tus metas.",
+"a": [
+"27 ideas para empezar",
+"Mis 27",
+"Las 3 que van primero",
+"Las viví, con lugar para las fotos"
+],
+"n": 5,
+"h": 5,
+"r": 0.7063
+},
+{
+"t": "Domingo de reset",
+"q": "Una hora para tu casa, tu dinero, tu cuerpo y tu semana.",
+"a": [
+"Mi hora de reset",
+"Mi semana en una hoja",
+"La versión de 15 minutos",
+"Mis 52 domingos"
+],
+"n": 5,
+"h": 5,
+"r": 0.7063
+},
+{
+"t": "Mis fases para imprimir",
+"q": "Tu ciclo a la vista, con una hoja para cada fase.",
+"a": [
+"Mi ciclo de un vistazo",
+"Una hoja por fase",
+"Mi registro de cada día"
+],
+"n": 7,
+"h": 7,
+"r": 0.7063
+},
+{
+"t": "Carta a mi yo de diciembre 2027",
+"q": "Una cápsula del tiempo: la escribís ahora y la abrís a fin de año.",
+"a": [
+"Hoy estoy así",
+"Querida yo de diciembre",
+"Para cerrarla",
+"El día que la abras"
+],
+"n": 6,
+"h": 6,
+"r": 0.7063
+},
+{
 "t": "Mi agenda 2027",
 "q": "Tu año impreso: un mes por hoja, tu semana y tu día.",
 "a": [
