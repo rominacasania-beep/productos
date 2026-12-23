@@ -106,3 +106,7 @@ footer{text-align:center;color:var(--suave);font-size:14px;margin:44px 0 20px}fo
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 
 #regalos,.sec{scroll-margin-top:86px}
+/* workshop */
+.crear{display:grid;gap:22px;justify-items:center;text-align:center;background:var(--rosa);border-radius:26px;padding:30px 20px}.crear h2{margin-bottom:10px}.crear p{color:var(--tinta);font-size:17px;max-width:40ch;margin:0 auto 18px}
+.cfotos{display:flex;gap:12px}.cfotos img{box-sizing:content-box;width:min(30vw,142px);aspect-ratio:300/649;border:5px solid #17100f;border-radius:22px;object-fit:cover}.cfotos img+img{margin-top:22px}
+@media(min-width:900px){.crear{grid-template-columns:auto minmax(0,460px);gap:54px;justify-content:center;align-items:center;text-align:left;padding:40px}.crear p{margin:0 0 20px}}
