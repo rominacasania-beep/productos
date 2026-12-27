@@ -188,10 +188,64 @@ footer a{color:inherit}
 .rev{opacity:0;transform:translateY(26px);transition:.7s}
 .rev.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+
+/* ENTRADA */
+#intro{position:fixed;inset:0;z-index:85;background:radial-gradient(circle at 50% 32%,#ff5d8f 0,#d81e3f 46%,#8f0a24 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;overflow:hidden;transition:opacity .9s,transform .9s}
+#intro.fuera{opacity:0;transform:scale(1.18);pointer-events:none}
+.iAnio{font-family:'Playpen Sans',cursive;font-weight:800;font-size:20px;letter-spacing:.3em;color:var(--oro2);margin-bottom:18px;animation:iLate 2.4s ease-in-out infinite;position:relative;z-index:2}
+.iFrase{font-family:Fraunces,serif;font-weight:800;font-size:clamp(34px,8.6vw,74px);line-height:1.06;max-width:920px;position:relative;z-index:2;text-shadow:0 4px 0 rgba(0,0,0,.16)}
+.iFrase span{display:inline-block;margin:0 .12em;opacity:0;transform:translateY(46px) scale(.5) rotate(-10deg);animation:iEntra .7s cubic-bezier(.2,1.7,.4,1) forwards}
+.iFrase .oro{color:var(--ama);font-style:italic}
+@keyframes iEntra{to{opacity:1;transform:none}}
+#intro.boom .iFrase span{animation:iVuela .9s cubic-bezier(.3,0,.8,.4) forwards}
+@keyframes iVuela{from{opacity:1;transform:none}to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.9)}}
+.iPide{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;transform:translateY(46px) scale(.5);animation:iEntra .6s 3s forwards;position:relative;z-index:2}
+.iPide label{font-family:'Playpen Sans',cursive;font-weight:600;font-size:19px}
+.iPide input{width:min(300px,78vw);text-align:center;font-family:'Playpen Sans',cursive;font-weight:800;font-size:22px;color:var(--rojo);background:#fffdf6;border:0;border-radius:999px;padding:13px 18px;outline:0;box-shadow:0 0 0 4px rgba(255,226,77,.55)}
+.iBtn{border:0;cursor:pointer;font-family:inherit;background:var(--ama);color:var(--tinta);font-weight:800;font-size:19px;padding:16px 30px;border-radius:999px;box-shadow:0 6px 0 var(--oro),0 16px 30px rgba(0,0,0,.28);animation:iLate 1.5s 3.6s ease-in-out infinite}
+#intro.boom .iPide,#intro.boom .iAnio{transition:.4s;opacity:0!important;animation:none}
+@keyframes iLate{50%{transform:scale(1.07)}}
+.iCosa{position:absolute;bottom:-60px;opacity:0;animation:iSube linear infinite;pointer-events:none;z-index:1}
+@keyframes iSube{0%{opacity:0;transform:translateY(0) rotate(0)}12%{opacity:.95}88%{opacity:.95}100%{opacity:0;transform:translateY(-118vh) rotate(var(--g))}}
+#intro.boom .iCosa{animation:iVuela .8s forwards}
+.iLuz{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--ama);box-shadow:0 0 18px 6px rgba(255,226,77,.75);animation:iTitila 1.6s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes iTitila{50%{opacity:.25;transform:scale(.6)}}
+@media(prefers-reduced-motion:reduce){.iFrase span,.iPide{opacity:1;transform:none}.iCosa{display:none}}
+
+/* CARTITA FINAL */
+#cartita{position:fixed;inset:0;z-index:84;background:rgba(42,32,36,.6);display:none;align-items:center;justify-content:center;padding:18px}
+#cartita.ver{display:flex}
+#cartita .hojaC{background:#fffdf6;background-image:repeating-linear-gradient(transparent 0 31px,rgba(216,30,63,.13) 31px 32px);width:min(520px,100%);max-height:90svh;overflow:auto;border-radius:22px;padding:30px 26px 26px;box-shadow:0 24px 60px rgba(0,0,0,.4);transform:rotate(-1.5deg);animation:cLlega .8s cubic-bezier(.2,1.5,.4,1);font-family:'Playpen Sans',cursive;color:var(--tinta);position:relative}
+@keyframes cLlega{from{opacity:0;transform:translateY(80px) rotate(8deg) scale(.7)}}
+#cartita h3{font-weight:800;font-size:30px;color:var(--rojo);line-height:1.1;margin-bottom:12px}
+#cartita p{font-size:17px;line-height:32px;margin:0}
+#cartita p+p{margin-top:32px}
+#cartita .firma{color:var(--rojo);font-weight:800;font-size:20px}
+#cartita .sello{position:absolute;top:-16px;right:18px;font-size:40px;transform:rotate(12deg);animation:pulso 2s infinite}
+#cartita .btn{margin-top:22px}
+.verCartita{margin-top:14px}
 </style>
 </head>
 <body>
 <canvas id="confeti"></canvas>
+<div id="cartita"><div class="hojaC">
+  <span class="sello">💌</span>
+  <h3 id="cPara"></h3>
+  <div id="cTexto"></div>
+  <p class="firma">Con amor, Romi 💛</p>
+  <button class="btn" id="cCerrar" type="button">Me la llevo conmigo ✨</button>
+</div></div>
+
+<div id="intro">
+  <div class="iAnio">· 2026 ·</div>
+  <div class="iFrase" id="iFrase"></div>
+  <div class="iPide">
+    <label for="iNom">¿Cómo te llamás?</label>
+    <input id="iNom" type="text" maxlength="24" autocomplete="given-name" placeholder="Tu nombre">
+    <button class="iBtn" id="iAbrir" type="button">Abrir mi camino ✨</button>
+  </div>
+</div>
+
 
 <section id="portada">
   <div class="puntos">· · · · · mi camino · · · · ·</div>
@@ -422,6 +476,38 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rev').forEach(e=>io.observe(e));
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lluvia(90);io2.unobserve(e.target)}}),{threshold:.4});
 io2.observe($('#grupo'));
+
+/* ---------- nombre y cartita final ---------- */
+function pintaNombre(){const n=(D.nombre||'').trim(),p=document.querySelector('#portada .puntos');if(p)p.textContent=n?`· · · el camino de ${n} · · ·`:'· · · · · mi camino · · · · ·'}
+pintaNombre();
+function cartita(){const n=(D.nombre||'').trim(),h=hechos(),r=Object.values(D.p||{}).filter(Boolean).length;
+  $('#cPara').textContent=n?`${n}:`:'Para vos:';
+  const L=['Fuiste valiente. Este año te animaste con miedo, seguiste los días que costaban y también supiste frenar cuando el cuerpo te lo pidió.',
+    h?`Prendiste ${h} ${h===1?'lucecita':'lucecitas'}${r?` y te respondiste ${r} ${r===1?'pregunta':'preguntas'} sin corregirte`:''}. Todo eso que escribiste lo viviste vos. Nadie te lo regaló.`:'Todo eso que escribiste lo viviste vos. Nadie te lo regaló.',
+    'Antes de pedirle algo a 2027, quedate un ratito acá: en un montón de cosas ya sos la mujer que hace un año soñabas ser.',
+    `Estoy muy orgullosa de vos${n?', '+n:''}. Que el año nuevo te encuentre así: bendecida, agradecida y enfocada.`];
+  const t=$('#cTexto');t.textContent='';L.forEach(x=>{const p=document.createElement('p');p.textContent=x;t.appendChild(p)});
+  $('#cartita').classList.add('ver');lluvia(200);confeti(160,innerWidth/2,innerHeight*.3,14)}
+$('#cCerrar').onclick=()=>$('#cartita').classList.remove('ver');
+$('#cartita').addEventListener('click',e=>{if(e.target.id==='cartita')e.currentTarget.classList.remove('ver')});
+{const b=document.createElement('button');b.className='btn suave verCartita';b.type='button';b.textContent='Ver mi cartita 💌';b.onclick=cartita;$('#sellada').appendChild(b);
+ $('#sellar').addEventListener('click',()=>setTimeout(cartita,2600))}
+
+/* ---------- entrada ---------- */
+(()=>{const I=$('#intro');if(!I)return;const F=$('#iFrase'),al=(a,b)=>a+Math.random()*(b-a);
+  'Este año te hizo la mujer fuerte y valiente que sos hoy'.split(' ').forEach((w,i)=>{const s=document.createElement('span');s.textContent=w;if(w==='fuerte'||w==='valiente')s.className='oro';s.style.animationDelay=(.4+i*.22)+'s';F.appendChild(s)});
+  const C=['✨','⭐','💛','🎀','💫','🌟','❤️','🤍','🌸'];
+  for(let i=0;i<30;i++){const c=document.createElement('div');c.className='iCosa';c.textContent=C[i%C.length];c.style.left=al(0,96)+'%';c.style.fontSize=al(18,44)+'px';c.style.animationDuration=al(5,11)+'s';c.style.animationDelay=al(-10,2)+'s';c.style.setProperty('--g',al(-260,260)+'deg');I.appendChild(c)}
+  for(let i=0;i<22;i++){const l=document.createElement('div');l.className='iLuz';l.style.left=al(3,97)+'%';l.style.top=al(4,96)+'%';l.style.animationDelay=al(0,1.6)+'s';const t=al(5,11);l.style.width=l.style.height=t+'px';I.appendChild(l)}
+  document.documentElement.style.overflow='hidden';
+  setTimeout(()=>{if(!ya)confeti(60,innerWidth/2,innerHeight*.42,8)},3000);
+  const N=$('#iNom');N.value=D.nombre||'';
+  let ya=0;const abrir=e=>{if(ya)return;ya=1;D.nombre=N.value.trim();guardar();pintaNombre();const x=e&&e.clientX||innerWidth/2,y=e&&e.clientY||innerHeight/2;
+    I.querySelectorAll('.iFrase span,.iCosa').forEach(s=>{s.style.animationDelay='0s';s.style.animationDuration='';s.style.setProperty('--dx',al(-70,70)+'vw');s.style.setProperty('--dy',al(-80,80)+'vh');s.style.setProperty('--r',al(-200,200)+'deg')});
+    I.classList.add('boom');confeti(240,x,y,17);setTimeout(()=>confeti(140,innerWidth*.2,innerHeight*.3,13),160);setTimeout(()=>confeti(140,innerWidth*.8,innerHeight*.3,13),300);lluvia(150);
+    setTimeout(()=>{I.classList.add('fuera');document.documentElement.style.overflow=''},650);setTimeout(()=>I.remove(),1700)};
+  $('#iAbrir').addEventListener('click',abrir);N.addEventListener('keydown',e=>{if(e.key==='Enter')abrir()});
+})();
 </script>
 </body>
 </html>
