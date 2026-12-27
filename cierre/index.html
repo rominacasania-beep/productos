@@ -276,7 +276,7 @@ footer a{color:inherit}
     <div>
       <h3>Girls Board 2027</h3>
       <p>Un tablero para el celu y la compu que te dice qué hacer hoy con tus metas. Lo armás con tus fotos y el año te encuentra en movimiento.</p>
-      <div class="precio">19,99 USD<small>precio de lanzamiento</small></div>
+      <div class="precio" style="font-size:22px">Precio de lanzamiento</div>
       <span class="btn" style="margin-top:14px">Quiero mi tablero →</span>
     </div>
   </a>
@@ -415,7 +415,7 @@ $('#bajar').onclick=()=>{let t='MI CAMINO 2026\n\n';
 
 /* ---------- elegidos ---------- */
 PRODS.forEach(([img,n,d,p,u],i)=>{const a=document.createElement('a');a.className='prod rev';a.href=u;a.target='_blank';a.rel='noopener';a.style.transitionDelay=i*70+'ms';
-  a.innerHTML=`<img src="img/${img}.webp" alt="${n}" loading="lazy"><h4>${n}</h4><span>${d}</span><b>${p}</b><i>Ver más →</i>`;$('#grilla').appendChild(a)});
+  a.innerHTML=`<img src="img/${img}.webp" alt="${n}" loading="lazy"><h4>${n}</h4><span>${d}</span><i>Ver más →</i>`;$('#grilla').appendChild(a)});
 
 /* ---------- aparecer al bajar ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
