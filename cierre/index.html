@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi camino 2026 · RomiManifiesta</title>
+<meta name="description" content="Cerrá tu 2026 con tu camino mes a mes, preguntas para escribir y una carta para vos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400;600;800&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#fbf5e6;--tinta:#2a2024;--rojo:#d81e3f;--rojo2:#a80f2c;--rosa:#ff3f86;--ama:#ffe24d;--oro:#d9a531;--oro2:#f7d77a;--lila:#d9c8fa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--tinta);background:var(--papel);line-height:1.5;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.mano{font-family:'Playpen Sans',cursive}
+.serif{font-family:Fraunces,serif}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:90}
+section{position:relative;padding:72px 20px;max-width:780px;margin:0 auto}
+h2{font-family:Fraunces,serif;font-weight:800;font-size:clamp(30px,7vw,46px);line-height:1.05;text-align:center}
+h2 em{font-style:italic;color:var(--rojo)}
+.sub{text-align:center;max-width:520px;margin:14px auto 0;font-size:17px}
+.paso{display:block;text-align:center;font-family:'Playpen Sans',cursive;font-weight:600;font-size:18px;color:var(--rosa);margin-bottom:4px}
+.hl{background:linear-gradient(transparent 12%,var(--ama) 12%,var(--ama) 88%,transparent 88%);padding:0 .35em;border-radius:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--rojo);color:#fff;font-weight:800;font-size:18px;padding:16px 28px;border-radius:999px;box-shadow:0 6px 0 var(--rojo2),0 14px 26px rgba(216,30,63,.35);transition:transform .15s,box-shadow .15s;text-decoration:none}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--rojo2)}
+.btn.oro{background:linear-gradient(120deg,#c98a12,#f7d77a 45%,#c98a12);color:#3a2500;box-shadow:0 6px 0 #8f6209,0 14px 26px rgba(201,138,18,.4);background-size:200% 100%;animation:brillo 3s linear infinite}
+.btn.suave{background:#fff;color:var(--tinta);box-shadow:0 0 0 2px var(--tinta) inset;font-size:16px;padding:12px 20px}
+@keyframes brillo{to{background-position:-200% 0}}
+
+/* PORTADA */
+#portada{max-width:none;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;background:
+ radial-gradient(circle at 15% 20%,#ffd9e6 0,transparent 38%),radial-gradient(circle at 85% 15%,#fff0b8 0,transparent 36%),radial-gradient(circle at 80% 85%,#e7dcff 0,transparent 40%),var(--papel);overflow:hidden}
+.puntos{font-family:'Playpen Sans',cursive;font-size:16px;color:var(--tinta);letter-spacing:.02em}
+.anio{font-family:'Playpen Sans',cursive;font-weight:800;font-size:clamp(92px,28vw,200px);line-height:.95;letter-spacing:-.04em;color:var(--rojo);transform:rotate(-4deg);text-shadow:4px 5px 0 #ffc2d4;margin:6px 0 10px;display:flex}
+.anio span{display:inline-block;animation:salto 2.4s ease-in-out infinite}
+.anio span:nth-child(2){animation-delay:.15s}.anio span:nth-child(3){animation-delay:.3s}.anio span:nth-child(4){animation-delay:.45s}
+@keyframes salto{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(3deg)}}
+#portada h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(30px,7.5vw,54px);line-height:1.05;max-width:640px}
+#portada p{font-size:18px;max-width:440px;margin:14px auto 26px}
+.faltan{margin-top:26px;font-family:'Playpen Sans',cursive;font-weight:600;font-size:18px;color:var(--rojo2)}
+.est{position:absolute;font-size:22px;animation:titila 1.8s ease-in-out infinite;pointer-events:none}
+@keyframes titila{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(20deg)}}
+.sticker{position:absolute;background:var(--lila);font-family:Fraunces,serif;font-weight:800;font-size:15px;line-height:1.1;padding:22px 16px;border-radius:50%;width:132px;height:132px;display:grid;place-items:center;transform:rotate(-12deg);right:4%;bottom:7%;box-shadow:0 8px 18px rgba(0,0,0,.12);animation:flota 5s ease-in-out infinite}
+@keyframes flota{50%{transform:rotate(-6deg) translateY(-12px)}}
+@media(max-width:640px){.sticker{width:96px;height:96px;font-size:11px;padding:12px;right:2%;bottom:2%}}
+
+/* CAMINO */
+#camino{max-width:820px}
+.barra{position:sticky;top:0;z-index:20;background:rgba(251,245,230,.92);backdrop-filter:blur(6px);padding:10px 0;margin:22px -20px 0;text-align:center;font-weight:800;font-size:14px}
+.barra i{display:block;height:8px;border-radius:9px;background:#eadfc6;margin:6px 20px 0;overflow:hidden}
+.barra b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rosa),var(--oro2),var(--rojo));border-radius:9px;transition:width .6s}
+.ruta{position:relative;margin-top:26px;list-style:none}
+.ruta svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.ruta path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#tr0{stroke:var(--tinta);stroke-width:5}
+#tr1{stroke:var(--oro2);stroke-width:5;filter:drop-shadow(0 0 5px #ffd34d)}
+.mes{position:relative;display:flex;align-items:flex-start;gap:14px;min-height:150px;padding:6px 0 26px;z-index:2}
+.mes:nth-child(even){flex-direction:row-reverse;text-align:right}
+.mes:nth-child(odd){padding-left:6%}.mes:nth-child(even){padding-right:6%}
+.luz{flex:0 0 auto;width:58px;height:58px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;border:4px solid var(--tinta);background:#fff;display:grid;place-items:center;font-size:24px;transition:transform .25s,box-shadow .4s,background .4s;position:relative}
+.luz::before{content:"";position:absolute;top:-11px;left:50%;width:16px;height:10px;background:var(--tinta);border-radius:3px;transform:translateX(-50%)}
+.luz:hover{transform:scale(1.12) rotate(-6deg)}
+.mes.hecho .luz{background:var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent),0 0 28px 6px var(--c);animation:late 2.2s ease-in-out infinite}
+@keyframes late{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--c) 22%,transparent),0 0 40px 12px var(--c)}}
+.mes .cuerpo{flex:1;min-width:0;padding-top:6px}
+.mes .nom{font-family:'Playpen Sans',cursive;font-weight:800;font-size:21px;letter-spacing:.06em;text-transform:uppercase;display:inline-block}
+.mes ul{list-style:none;margin:6px 0 8px;font-family:'Playpen Sans',cursive;font-size:16.5px;line-height:1.3;color:var(--rojo)}
+.mes li{margin:3px 0;overflow-wrap:anywhere;text-shadow:0 0 5px var(--papel),0 0 5px var(--papel),0 0 8px var(--papel),0 0 8px var(--papel)}
+.mes li::before{content:"● ";font-size:.55em;vertical-align:middle;color:var(--rosa)}
+.mes:nth-child(even) li::before{content:""}.mes:nth-child(even) li::after{content:" ●";font-size:.55em;vertical-align:middle;color:var(--rosa)}
+.mas{font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:0 0 0 2px var(--tinta) inset}
+.mes.hecho .mas{box-shadow:none;background:none;text-decoration:underline;padding:4px 0;font-weight:600}
+.fin{text-align:center;margin-top:10px;display:none}
+.fin.ver{display:block;animation:entra .7s}
+.fin .mano{font-weight:800;font-size:27px;color:var(--rojo);line-height:1}
+@keyframes entra{from{opacity:0;transform:translateY(20px) scale(.95)}}
+
+.reco{margin:26px auto 0;max-width:560px;background:#fff;border-radius:22px;padding:20px 20px 18px;box-shadow:0 10px 26px rgba(42,32,36,.1);position:relative;transform:rotate(-.6deg)}
+.reco::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:24px;margin-left:-55px;background:rgba(255,226,77,.85);transform:rotate(-2deg)}
+.reco h3{font-family:'Playpen Sans',cursive;font-weight:800;font-size:19px;color:var(--rojo);margin-bottom:6px}
+.reco p{font-size:15.5px;margin-top:8px}
+.reco ul{list-style:none;margin-top:10px;display:grid;gap:8px}
+.reco li{display:flex;gap:10px;align-items:flex-start;font-size:15px;background:var(--papel);border-radius:14px;padding:9px 12px}
+.reco li span{font-size:20px;line-height:1.2}
+.reco .firma{font-family:'Playpen Sans',cursive;font-weight:600;color:var(--rosa);text-align:right;margin-top:10px}
+.voz{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;padding:10px 16px;border-radius:999px;background:#fff;box-shadow:0 0 0 2px var(--tinta) inset;margin:4px 0 10px}
+.voz.on{background:var(--rojo);color:#fff;box-shadow:none;animation:pulso 1.2s infinite}
+.vozNota{font-size:13px;opacity:.75;margin:-4px 0 10px;min-height:0}
+/* PREGUNTAS */
+#preguntas{max-width:700px}
+.mazo{position:relative;width:min(250px,64vw);margin:40px auto 0}
+.mazo::before,.mazo::after{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(160deg,#d12a4b,#8f0c25);border:3px solid #fff;box-shadow:0 8px 18px rgba(168,15,44,.25)}
+.mazo::before{transform:rotate(-7deg) translate(-10px,6px)}.mazo::after{transform:rotate(6deg) translate(10px,8px)}
+.mazo .pc{position:relative;z-index:2}
+.mazo.baraja .giro{animation:baraja .45s}
+@keyframes baraja{30%{transform:translateX(-46px) rotate(-10deg)}70%{transform:translateX(46px) rotate(10deg)}}
+.cuantas{text-align:center;font-family:'Playpen Sans',cursive;font-weight:600;font-size:15px;color:var(--rojo2);margin-top:26px}
+.sacadas{display:grid;gap:8px;max-width:520px;margin:18px auto 0}
+.sacadas button{display:flex;gap:10px;align-items:center;text-align:left;background:#fffdf6;border:1.5px solid var(--oro);border-radius:14px;padding:10px 12px;font-size:14.5px;font-weight:600;animation:entra .5s}
+.sacadas button b{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--rojo);color:#fff;display:grid;place-items:center;font-size:13px}
+.sacadas button i{font-style:normal;margin-left:auto}
+.pc{aspect-ratio:3/4;perspective:900px;display:block;width:100%}
+.pc .giro{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+.pc.vuelta .giro{transform:rotateY(180deg)}
+
+.pc .cara{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;overflow:hidden}
+.pc .dorso{background:linear-gradient(160deg,#ee3558,#a80f2c);color:#fff;box-shadow:0 10px 22px rgba(168,15,44,.3);border:3px solid #fff;outline:2px solid var(--oro);outline-offset:-9px}
+.pc .dorso::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-120%);animation:pasa 3.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes pasa{40%,100%{transform:translateX(120%)}}
+.pc .dorso b{font-family:Fraunces,serif;font-weight:800;font-size:54px;line-height:1;background:linear-gradient(180deg,#ffe9a6,#d9a531);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc .dorso i{font-style:normal;font-size:22px;margin-bottom:4px}
+.pc .dorso small{font-family:'Playpen Sans',cursive;font-size:14px;opacity:.95;margin-top:8px;text-align:center}
+.pc .frente2{transform:rotateY(180deg);background:#fffdf6;border:2px solid var(--oro);box-shadow:0 10px 22px rgba(42,32,36,.12);text-align:center;justify-content:space-between;padding:16px 12px 14px}
+.pc .frente2 .n{font-family:'Playpen Sans',cursive;font-weight:800;font-size:14px;color:var(--rosa)}
+.pc .q{font-family:Fraunces,serif;font-weight:600;font-size:clamp(19px,5.4vw,23px);line-height:1.18;color:var(--tinta)}
+.pc .ir{font-weight:800;font-size:13px;background:var(--rojo);color:#fff;padding:7px 14px;border-radius:999px}
+.pc.hecho .frente2{background:linear-gradient(160deg,#fff7d6,#fffdf6);box-shadow:0 0 0 3px var(--oro2),0 10px 26px rgba(217,165,49,.35)}
+.pc.hecho .ir{background:none;color:var(--rojo2);text-decoration:underline;padding:7px 0}
+/* CARTA */
+#carta{text-align:center}
+.sobre{position:relative;width:min(340px,86vw);aspect-ratio:1.5;margin:calc(min(340px,86vw)*.4 + 34px) auto 0;cursor:pointer;perspective:900px;filter:drop-shadow(0 22px 26px rgba(168,15,44,.35));transition:transform .3s}
+.sobre:hover{transform:translateY(-6px) rotate(-1deg)}
+.sobre .fondo{position:absolute;inset:0;background:linear-gradient(160deg,#e3294b,#a80f2c);border-radius:10px}
+.sobre .hoja{position:absolute;left:7%;right:7%;top:8%;height:84%;background:#fffdf6;border-radius:6px;transition:transform .8s .35s cubic-bezier(.2,.9,.3,1.2);display:grid;place-items:start center;padding-top:12px;font-family:'Playpen Sans',cursive;font-size:16px;color:var(--rojo)}
+.sobre .frente{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,#ee3558,#c4163a);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.sobre .frente::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(0,0,0,.18) 50%,transparent 50.6%),linear-gradient(to top left,transparent 49.6%,rgba(0,0,0,.18) 50%,transparent 50.6%)}
+.sobre .tapa{position:absolute;left:0;right:0;top:0;height:58%;background:linear-gradient(180deg,#f04a69,#d81e3f);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s;z-index:3;border-radius:10px 10px 0 0}
+.sobre .sello{position:absolute;left:50%;top:52%;width:66px;height:66px;margin:-33px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a6,#d9a531 55%,#9c6d0c);z-index:4;display:grid;place-items:center;font-size:26px;box-shadow:0 4px 8px rgba(0,0,0,.3);transition:.4s;animation:pulso 2s infinite}
+@keyframes pulso{50%{transform:scale(1.1)}}
+.sobre.abierto .tapa{transform:rotateX(180deg);z-index:-1;filter:brightness(.82)}
+.sobre.abierto .sello{opacity:0;transform:scale(0)}
+.sobre.abierto .hoja{transform:translateY(-46%)}
+.toca{font-family:'Playpen Sans',cursive;font-size:17px;color:var(--rojo2);margin-top:16px}
+.papel{max-height:0;overflow:hidden;transition:max-height .9s ease;text-align:left}
+.papel.ver{max-height:1600px}
+.papel .in{margin:26px auto 0;max-width:560px;background:#fffdf6;border-radius:6px;padding:26px 22px 24px;box-shadow:0 14px 34px rgba(42,32,36,.16);background-image:repeating-linear-gradient(#fffdf6 0 35px,#f3c7d2 35px 36px);border-top:10px solid var(--rojo)}
+.papel h3{font-family:'Playpen Sans',cursive;font-weight:800;font-size:25px;color:var(--rojo);line-height:36px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+.chips button{font-family:'Playpen Sans',cursive;font-size:14px;background:var(--ama);padding:5px 12px;border-radius:999px}
+#cartaTxt{width:100%;min-height:360px;border:0;outline:0;background:transparent;font-family:'Playpen Sans',cursive;font-size:17px;line-height:36px;color:var(--tinta);resize:vertical}
+.fila{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.nota{font-size:13px;opacity:.7;text-align:center;margin-top:12px}
+.sellada{display:none;margin-top:18px;font-family:'Playpen Sans',cursive;font-weight:600;font-size:19px;color:var(--rojo2)}
+.sellada.ver{display:block;animation:entra .6s}
+
+/* GRUPO */
+#grupo{max-width:none;background:var(--tinta);color:#fff;text-align:center;padding:84px 20px;overflow:hidden}
+#grupo h2 em{color:var(--oro2)}
+#grupo .sub{opacity:.9}
+#grupo .btn{margin-top:26px}
+.movil{width:150px;margin:30px auto 0;border-radius:26px;border:5px solid #fff;padding:12px 10px;background:var(--papel);color:var(--tinta);transform:rotate(-5deg);animation:flota2 4s ease-in-out infinite;font-family:'Playpen Sans',cursive;font-size:13px;line-height:1.25}
+.movil b{display:block;color:var(--rojo);font-size:34px;line-height:1.05}
+@keyframes flota2{50%{transform:rotate(3deg) translateY(-10px)}}
+
+/* ELEGIDOS */
+#elegidos{max-width:980px}
+.estrella{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:center;background:linear-gradient(135deg,#ffd3e2,#fff0b8);border-radius:28px;padding:22px;margin-top:32px;position:relative;box-shadow:0 18px 40px rgba(255,63,134,.25);text-decoration:none;color:inherit}
+.estrella img{width:100%;border-radius:18px;display:block;box-shadow:0 10px 24px rgba(0,0,0,.18);transform:rotate(-2deg)}
+.cinta{position:absolute;top:-14px;left:20px;background:var(--rojo);color:#fff;font-weight:800;padding:6px 16px;border-radius:999px;font-size:14px;transform:rotate(-3deg);animation:pulso 2s infinite}
+.estrella h3{font-family:Fraunces,serif;font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1}
+.estrella p{margin:10px 0 14px}
+.precio{font-family:Fraunces,serif;font-weight:800;font-size:30px}
+.precio small{font-family:Nunito;font-weight:600;font-size:14px;opacity:.7;display:block}
+.grilla{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.prod{background:#fff;border-radius:20px;padding:12px;text-decoration:none;color:inherit;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(42,32,36,.1);transition:transform .25s}
+.prod:hover{transform:translateY(-8px) rotate(-1deg)}
+.prod img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#f3ecd9}
+.prod h4{font-family:Fraunces,serif;font-weight:800;font-size:17px;line-height:1.1;margin-top:10px}
+.prod span{font-size:13px;opacity:.75;flex:1;margin:4px 0 8px}
+.prod b{font-size:17px}
+.prod i{font-style:normal;font-weight:800;color:var(--rojo);font-size:14px;margin-top:6px}
+@media(max-width:760px){.estrella{grid-template-columns:1fr}.grilla{grid-template-columns:repeat(2,1fr)}}
+footer{text-align:center;padding:30px 20px 46px;font-size:14px;opacity:.75}
+footer a{color:inherit}
+
+/* HOJA PARA ESCRIBIR */
+#hoja{position:fixed;inset:0;background:rgba(42,32,36,.55);z-index:80;display:none;align-items:flex-end;justify-content:center}
+#hoja.ver{display:flex}
+#hoja .caja{background:var(--papel);width:min(560px,100%);border-radius:26px 26px 0 0;padding:22px 20px 24px;animation:sube .35s;max-height:92svh;overflow:auto}
+@media(min-width:620px){#hoja{align-items:center}#hoja .caja{border-radius:26px}}
+@keyframes sube{from{transform:translateY(60px);opacity:0}}
+#hoja h3{font-family:'Playpen Sans',cursive;font-weight:800;font-size:27px;line-height:1.1}
+#hoja p{margin:8px 0 12px;font-size:15px}
+#hoja textarea{width:100%;min-height:170px;border:2px solid var(--tinta);border-radius:16px;padding:12px 14px;font-family:'Playpen Sans',cursive;font-size:17px;line-height:1.45;color:var(--rojo);background:#fffdf6;outline:0;resize:vertical}
+#hoja textarea:focus{box-shadow:0 0 0 4px var(--ama)}
+.rev{opacity:0;transform:translateY(26px);transition:.7s}
+.rev.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="confeti"></canvas>
+
+<section id="portada">
+  <div class="puntos">· · · · · mi camino · · · · ·</div>
+  <div class="anio" aria-label="2026"><span>2</span><span>0</span><span>2</span><span>6</span></div>
+  <h1>Antes de pedirle algo a 2027, mirá todo lo que <span class="hl">ya caminaste</span></h1>
+  <p>Tu año, mes por mes. Unas preguntas para escribir. Y una carta para vos, en un sobre rojo. ✨</p>
+  <a class="btn" href="#camino" id="empezar">Empezar mi camino ↓</a>
+  <div class="faltan" id="faltan"></div>
+  <div class="sticker">Bendecida, agradecida y enfocada</div>
+</section>
+
+<section id="camino">
+  <span class="paso">paso 1</span>
+  <h2>Tu año, <em>mes por mes</em></h2>
+  <p class="sub">Tocá cada lucecita y anotá lo que viviste ese mes: lo lindo, lo que dolió, lo que te animaste a hacer. Con tres cositas alcanza.</p>
+  <div class="reco rev">
+    <h3>Te cuento cómo lo hago yo 💛</h3>
+    <p>Este ejercicio lo hago todos los años y me encanta, porque me hace ver mi año entero de una sola mirada. Yo lo dibujo en mi cuaderno: si a vos también te gusta el papel, hacelo en tu cuaderno y usá esta página de guía.</p>
+    <p><b>¿No te acordás qué pasó en cada mes?</b> A mí me ayuda esto:</p>
+    <ul>
+      <li><span>📸</span><div>Abrí la <b>galería de tu celu</b> y bajá hasta ese mes. Mirá tus fotos y tus videos: qué hiciste, con quién estabas, cómo te veías.</div></li>
+      <li><span>🗓️</span><div>Si usás <b>calendario o agenda</b>, repasalo mes por mes: turnos, viajes, cumpleaños, lo que empezaste.</div></li>
+      <li><span>💭</span><div>Y preguntate cómo estabas por dentro en ese momento. Eso también es parte del camino.</div></li>
+    </ul>
+    <div class="firma">Romi</div>
+  </div>
+  <div class="barra"><span id="cuenta">0 de 12 lucecitas prendidas</span><i><b id="avance"></b></i></div>
+  <ol class="ruta" id="ruta"><svg aria-hidden="true"><path id="tr0"/><path id="tr1"/></svg></ol>
+  <div class="fin" id="fin">
+    <div class="mano">¡Mirá todo lo que caminaste! 🥹</div>
+    <p class="sub">Doce meses. Todo eso lo viviste vos. Quedate un segundo mirándolo antes de seguir.</p>
+    <div class="fila"><a class="btn" href="#preguntas">Seguir con las preguntas ↓</a></div>
+  </div>
+</section>
+
+<section id="preguntas">
+  <span class="paso">paso 2</span>
+  <h2>Preguntas para <em>cerrar el año</em></h2>
+  <p class="sub">Una baraja de diez preguntas. Mezclá, sacá una carta y respondé la que te toque: escribila acá, contala con tu voz o llevala a tu cuaderno.</p>
+  <div class="mazo" id="mazo"><button class="pc" id="carta1" aria-label="Sacar una carta"><span class="giro"><span class="cara dorso"><i>✨</i><b>?</b><small>tocá para sacar<br>una carta</small></span><span class="cara frente2"><span class="n" id="cN"></span><span class="q" id="cQ"></span><span class="ir" id="cIr"></span></span></span></button></div>
+  <div class="cuantas" id="cuantas"></div>
+  <div class="fila"><button class="btn suave" id="otra">🔀 Sacar otra carta</button></div>
+  <div class="sacadas" id="sacadas"></div>
+</section>
+
+<section id="carta">
+  <span class="paso">paso 3</span>
+  <h2>Tu carta para <em>la que llega a 2027</em></h2>
+  <p class="sub">Escribila acá, grabala con tu voz y se va escribiendo sola, o copiá las frases en tu cuaderno. Después la sellás, y la volvés a abrir cuando termine 2027.</p>
+  <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir el sobre">
+    <div class="fondo"></div><div class="hoja">para mí 💌</div><div class="frente"></div><div class="tapa"></div><div class="sello">✨</div>
+  </div>
+  <div class="toca" id="toca">tocá el sobre para abrirlo</div>
+  <div class="sellada" id="sellada">Tu carta quedó sellada 💌 Guardala y abrila el 31 de diciembre de 2027.</div>
+  <div class="papel" id="papel"><div class="in">
+    <h3 id="querida">Querida yo:</h3>
+    <div class="chips" id="chips"></div>
+    <button class="voz" id="cVoz" type="button">🎙️ Dictar mi carta con mi voz</button><div class="vozNota" id="cVozN"></div>
+    <textarea id="cartaTxt" placeholder="Empezá por donde quieras…"></textarea>
+    <div class="fila">
+      <button class="btn" id="sellar">Sellar mi carta 💌</button>
+      <button class="btn suave" id="bajar">Descargar todo lo que escribí</button>
+    </div>
+    <p class="nota">Lo que escribís queda guardado solo en este celu o compu. Nadie más lo ve.</p>
+  </div></div>
+</section>
+
+<section id="grupo">
+  <h2>¿Te gustaría crear <em>apps como esta</em>?</h2>
+  <p class="sub">Esta página la armé yo, sin saber programar. En el workshop «De la idea a tu app» te muestro cómo hacer las tuyas. Entrá al grupo y quedás en la lista de espera: ahí aviso primero cuando abra.</p>
+  <div class="movil"><b>2026</b>mi camino ✨<br>hecho por mí</div>
+  <a class="btn oro" id="irGrupo" href="https://chat.whatsapp.com/DSNMgm38zvR64sGUzpiR1S" target="_blank" rel="noopener">Entrar al grupo de la lista de espera →</a>
+</section>
+
+<section id="elegidos">
+  <span class="paso">para empezar 2027</span>
+  <h2>Mis <em>elegidos</em></h2>
+  <p class="sub">Lo que yo usaría para arrancar el año escribiendo.</p>
+  <a class="estrella rev" href="https://girlsboard.romimanfiesta.com/" target="_blank" rel="noopener">
+    <span class="cinta">✨ Lanzamiento</span>
+    <img src="img/girls.webp" alt="Girls Board 2027" loading="lazy">
+    <div>
+      <h3>Girls Board 2027</h3>
+      <p>Un tablero para el celu y la compu que te dice qué hacer hoy con tus metas. Lo armás con tus fotos y el año te encuentra en movimiento.</p>
+      <div class="precio">19,99 USD<small>precio de lanzamiento</small></div>
+      <span class="btn" style="margin-top:14px">Quiero mi tablero →</span>
+    </div>
+  </a>
+  <div class="grilla" id="grilla"></div>
+</section>
+
+<footer>Hecho con amor por <a href="https://www.instagram.com/romimanifiesta/" target="_blank" rel="noopener">@romimanifiesta</a> · Feliz 2027 ✨</footer>
+
+<div id="hoja"><div class="caja">
+  <h3 id="hTit"></h3><p id="hAyuda"></p>
+  <button class="voz" id="hVoz" type="button">🎙️ Contarlo con mi voz</button><div class="vozNota" id="hVozN"></div>
+  <textarea id="hTxt"></textarea>
+  <div class="fila"><button class="btn" id="hOk">Guardar ✨</button><button class="btn suave" id="hNo">Cerrar</button></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s), K='camino2026';
+let D={m:{},p:{},carta:'',sellada:false};
+try{D=Object.assign(D,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const guardar=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,parar=()=>{};
+
+const MESES=[['Enero','¿Cómo arrancaste el año? ¿Qué deseabas?','#ff5d8f'],['Febrero','¿Qué pasó en el verano? ¿Con quién estuviste?','#3fbf6f'],['Marzo','¿Qué empezaste? ¿Qué te animaste a probar?','#ffb300'],['Abril','¿Qué cambió? ¿Qué te costó?','#3d7bff'],['Mayo','¿Qué aprendiste de vos?','#ffd21f'],['Junio','Mitad de año: ¿qué soltaste?','#a35bd6'],['Julio','¿Qué te abrigó? ¿Quién estuvo cerca?','#6b6b76'],['Agosto','¿Qué lograste que antes te daba miedo?','#19b5a5'],['Septiembre','¿Qué floreció?','#ffc400'],['Octubre','¿Qué te sorprendió?','#f08a24'],['Noviembre','¿Qué agradecés de este mes?','#3d7bff'],['Diciembre','¿Cómo estás llegando? ¿Qué celebrás?','#ff5d8f']];
+const PREG=['¿De qué estoy orgullosa y casi nadie lo sabe?','¿Qué me animé a hacer con miedo?','¿Qué dejé de tolerar este año?','¿Quién me sostuvo cuando lo necesité?','¿Qué momento volvería a vivir tal cual?','¿Qué aprendí de lo que no salió?','¿Qué me hizo reír hasta llorar?','¿Qué quiero agradecerme?','¿Qué suelto antes de que termine el año?','¿Con qué palabra me llevo este 2026?'];
+const FRASES=['Gracias por…','Este año aprendí que…','Estoy orgullosa de…','Suelto…','Me llevo…','En 2027 quiero sentirme…','Te prometo que…'];
+const PRODS=[['journal','Journal de Escritura Terapéutica','Para cuando la cabeza no para y le da vueltas a lo mismo.','17,46 USD','https://jounalterapeutico.romimanfiesta.com/'],['kit','Kit de Manifestación 2027','Tus diarios, tu calendario lunar y tu carta para abrir en diciembre.','18,99 USD','https://manifestacion.romimanfiesta.com/'],['evidencias','Diario de Evidencias','Para juntarle a tu mente las pruebas de todo lo que avanzás.','15 USD','https://diariodeevidencias.romimanfiesta.com/'],['club','El Club de las Emociones','Para tu peque: más de 100 actividades para contar lo que siente.','15 USD','https://jounalingparapeques.romimanfiesta.com/']];
+
+/* ---------- confeti ---------- */
+const cv=$('#confeti'),cx=cv.getContext('2d');let ps=[],anim=0;
+const medir=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};
+medir();addEventListener('resize',medir);
+const COL=['#d81e3f','#ff3f86','#ffe24d','#f7d77a','#d9a531','#d9c8fa','#ffffff'];
+function confeti(n=120,x=innerWidth/2,y=innerHeight*.35,fuerza=11){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=Math.random()*fuerza+3;
+    ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,g:.22+Math.random()*.12,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,s:5+Math.random()*7,c:COL[i%COL.length],t:Math.random()<.25?1:0,l:150+Math.random()*70})}
+  if(!anim)anim=requestAnimationFrame(tic)}
+function lluvia(n=160){for(let i=0;i<n;i++)setTimeout(()=>confeti(3,Math.random()*innerWidth,-10,3),i*14)}
+function tic(){cx.clearRect(0,0,innerWidth,innerHeight);
+  ps=ps.filter(p=>p.l>0&&p.y<innerHeight+30);
+  for(const p of ps){p.vy+=p.g;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l--;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.min(1,p.l/40);cx.fillStyle=p.c;
+    if(p.t){cx.beginPath();for(let k=0;k<8;k++){const rr=k%2?p.s*.35:p.s;cx.lineTo(Math.cos(k*.785)*rr,Math.sin(k*.785)*rr)}cx.fill()}
+    else cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6*Math.abs(Math.cos(p.r*2))+1);
+    cx.restore()}
+  anim=ps.length?requestAnimationFrame(tic):0}
+const desde=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+
+/* ---------- portada ---------- */
+const port=$('#portada');
+for(let i=0;i<22;i++){const e=document.createElement('span');e.className='est';e.textContent=['✨','⭐','✦','💫'][i%4];
+  e.style.cssText=`left:${Math.random()*94}%;top:${Math.random()*92}%;animation-delay:${Math.random()*2}s;font-size:${14+Math.random()*18}px`;port.appendChild(e)}
+const dias=Math.ceil((new Date(2027,0,1)-new Date())/864e5);
+$('#faltan').textContent=dias>1?`faltan ${dias} días para 2027`:dias===1?'¡mañana es 2027!':'¡feliz 2027!';
+setTimeout(()=>lluvia(140),500);
+$('#empezar').onclick=e=>confeti(70,...desde(e.currentTarget));
+
+/* ---------- hoja para escribir ---------- */
+let alGuardar=null;
+function abrir(tit,ayuda,valor,ph,cb){$('#hVozN').textContent='';$('#hTit').textContent=tit;$('#hAyuda').textContent=ayuda;$('#hTxt').value=valor||'';$('#hTxt').placeholder=ph;alGuardar=cb;$('#hoja').classList.add('ver');setTimeout(()=>$('#hTxt').focus(),80)}
+const cerrar=()=>{parar();$('#hoja').classList.remove('ver')};
+voz($('#hVoz'),$('#hVozN'),$('#hTxt'));
+$('#hNo').onclick=cerrar;$('#hoja').onclick=e=>{if(e.target.id==='hoja')cerrar()};
+$('#hOk').onclick=()=>{const v=$('#hTxt').value.trim();cerrar();alGuardar&&alGuardar(v)};
+addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+
+/* ---------- nota de voz que se transcribe ---------- */
+function voz(btn,nota,area,alCambiar){const txt0=btn.textContent;
+  if(!SR){btn.onclick=()=>{nota.textContent='Este navegador no transcribe la voz. Probá desde Chrome o Safari, o usá el micrófono de tu teclado.'};return}
+  btn.onclick=()=>{if(rec&&btn.classList.contains('on')){rec.stop();return}
+    parar();const base=area.value;let fin='';rec=new SR();rec.lang=(navigator.language||'').startsWith('es')?navigator.language:'es-419';rec.continuous=true;rec.interimResults=true;
+    rec.onresult=e=>{let prov='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;e.results[i].isFinal?fin+=t+' ':prov+=t}
+      area.value=base+(base&&!/\s$/.test(base)?' ':'')+fin+prov;alCambiar&&alCambiar();area.scrollTop=area.scrollHeight};
+    rec.onerror=e=>{nota.textContent=e.error==='not-allowed'?'Para grabar, dale permiso al micrófono cuando te lo pida.':e.error==='no-speech'?'No te escuché. Tocá de nuevo y hablá cerquita.':'No pude grabar. Probá de nuevo.'};
+    rec.onend=()=>{btn.classList.remove('on');btn.textContent=txt0;if(!nota.textContent.startsWith('Para')&&!nota.textContent.startsWith('No'))nota.textContent='';parar=()=>{}};
+    parar=()=>{try{rec.stop()}catch(e){}};
+    try{rec.start();btn.classList.add('on');btn.textContent='⏹ Grabando… tocá para parar';nota.textContent='Hablá tranquila: se va escribiendo solo.'}catch(e){nota.textContent='No pude grabar. Probá de nuevo.'}}}
+
+/* ---------- camino ---------- */
+const ruta=$('#ruta');
+MESES.forEach(([n,ayuda,c],i)=>{const li=document.createElement('li');li.className='mes rev';li.style.setProperty('--c',c);
+  li.innerHTML=`<button class="luz" aria-label="Escribir ${n}">💡</button><div class="cuerpo"><span class="nom hl">${n}</span><ul></ul><button class="mas"></button></div>`;
+  const ed=()=>abrir(n,ayuda+' Una cosa por renglón.',D.m[i],'Me animé a…\nConocí a…\nAprendí que…',v=>{const antes=!!D.m[i];D.m[i]=v;guardar();pintaMes(i);
+    if(v&&!antes){confeti(90,...desde(li.querySelector('.luz')));if(hechos()===12)setTimeout(()=>{lluvia(260);$('#fin').scrollIntoView({behavior:'smooth',block:'center'})},500)}});
+  li.querySelector('.luz').onclick=ed;li.querySelector('.mas').onclick=ed;ruta.appendChild(li)});
+const hechos=()=>MESES.filter((_,i)=>D.m[i]).length;
+function pintaMes(i){const li=ruta.querySelectorAll('.mes')[i],v=D.m[i]||'',ul=li.querySelector('ul');ul.textContent='';
+  v.split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>{const x=document.createElement('li');x.textContent=s;ul.appendChild(x)});
+  li.classList.toggle('hecho',!!v);li.querySelector('.luz').textContent=v?'✨':'💡';li.querySelector('.mas').textContent=v?'editar':'+ escribir '+MESES[i][0].toLowerCase();
+  const h=hechos();$('#cuenta').textContent=h===12?'¡Las 12 lucecitas prendidas! ✨':`${h} de 12 lucecitas prendidas`;$('#avance').style.width=h/12*100+'%';
+  $('#fin').classList.toggle('ver',h===12);requestAnimationFrame(trazar)}
+let largo=0;
+function trazar(){const b=ruta.getBoundingClientRect(),pts=[...ruta.querySelectorAll('.luz')].map(l=>{const r=l.getBoundingClientRect();return[r.left-b.left+r.width/2,r.top-b.top+r.height/2]});
+  if(!pts.length)return;let d=`M${b.width/2},-14 `,p=[b.width/2,-14];
+  pts.forEach(q=>{const my=(p[1]+q[1])/2;d+=`C${p[0]},${my+30} ${q[0]},${my-30} ${q[0]},${q[1]} `;p=q});
+  d+=`C${p[0]},${b.height+10} ${b.width/2},${b.height-30} ${b.width/2},${b.height+16}`;
+  $('#tr0').setAttribute('d',d);$('#tr1').setAttribute('d',d);largo=$('#tr1').getTotalLength();$('#tr1').style.strokeDasharray=largo;alScroll()}
+function alScroll(){const b=ruta.getBoundingClientRect(),f=Math.max(0,Math.min(1,(innerHeight*.55-b.top)/b.height));$('#tr1').style.strokeDashoffset=largo*(1-f)}
+addEventListener('scroll',alScroll,{passive:true});addEventListener('resize',trazar);
+MESES.forEach((_,i)=>pintaMes(i));
+document.fonts&&document.fonts.ready.then(trazar);addEventListener('load',trazar);
+
+/* ---------- preguntas ---------- */
+D.o=(D.o||[]).filter(i=>i<PREG.length);
+const c1=$('#carta1'),mazo=$('#mazo');let actual=D.o.length?D.o[D.o.length-1]:null;
+const responder=i=>abrir('Carta '+(D.o.indexOf(i)+1),PREG[i],D.p[i],'Escribí sin corregirte…',v=>{const antes=!!D.p[i];D.p[i]=v;guardar();pintaMazo();if(v&&!antes)confeti(90,...desde(c1))});
+function pintaMazo(){const n=D.o.length,t=PREG.length;
+  if(actual!==null){$('#cN').textContent='carta '+(D.o.indexOf(actual)+1)+' de '+t;$('#cQ').textContent=PREG[actual];$('#cIr').textContent=D.p[actual]?'💖 leer lo que escribí':'Responder ✍️';c1.classList.toggle('hecho',!!D.p[actual])}
+  $('#cuantas').textContent=n===0?'10 cartas esperándote':n===t?'¡Sacaste las 10 cartas! 💖':`Sacaste ${n} de ${t} cartas`;
+  $('#otra').style.display=n===0||n===t?'none':'';
+  const L=$('#sacadas');L.textContent='';D.o.forEach((i,k)=>{if(i===actual)return;const b=document.createElement('button');const nn=document.createElement('b');nn.textContent=k+1;const q=document.createElement('span');q.textContent=PREG[i];const e=document.createElement('i');e.textContent=D.p[i]?'💖':'✍️';b.append(nn,q,e);b.onclick=()=>responder(i);L.appendChild(b)})}
+function sacar(){const quedan=PREG.map((_,i)=>i).filter(i=>!D.o.includes(i));if(!quedan.length)return;
+  mazo.classList.remove('baraja');void mazo.offsetWidth;mazo.classList.add('baraja');
+  setTimeout(()=>{actual=quedan[Math.floor(Math.random()*quedan.length)];D.o.push(actual);guardar();pintaMazo();c1.classList.add('vuelta');confeti(50,...desde(c1),8)},470)}
+c1.onclick=()=>{if(!c1.classList.contains('vuelta'))sacar();else responder(actual)};
+$('#otra').onclick=()=>{c1.classList.remove('vuelta');setTimeout(sacar,420)};
+if(actual!==null)c1.classList.add('vuelta');pintaMazo();
+
+/* ---------- carta ---------- */
+const sobre=$('#sobre'),txt=$('#cartaTxt');txt.value=D.carta||'';
+FRASES.forEach(f=>{const b=document.createElement('button');b.textContent=f;b.onclick=()=>{txt.value+=(txt.value&&!txt.value.endsWith('\n')?'\n\n':'')+f+' ';txt.focus();D.carta=txt.value;guardar()};$('#chips').appendChild(b)});
+txt.oninput=()=>{D.carta=txt.value;guardar()};
+voz($('#cVoz'),$('#cVozN'),txt,()=>{D.carta=txt.value;guardar()});
+function abrirSobre(){sobre.classList.add('abierto');$('#toca').style.display='none';$('#sellada').classList.remove('ver');setTimeout(()=>$('#papel').classList.add('ver'),700);confeti(50,...desde(sobre),7)}
+sobre.onclick=()=>{if(!sobre.classList.contains('abierto'))abrirSobre()};
+sobre.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sobre.click()}};
+function sellar(festejo){$('#papel').classList.remove('ver');sobre.classList.remove('abierto');$('#sellada').classList.add('ver');$('#toca').style.display='';$('#toca').textContent='tocá el sobre si querés volver a leerla';
+  if(festejo){sobre.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{lluvia(240);confeti(160,...desde(sobre),13)},650)}}
+$('#sellar').onclick=()=>{parar();D.carta=txt.value;D.sellada=true;guardar();sellar(true)};
+if(D.sellada&&D.carta)sellar(false);
+$('#bajar').onclick=()=>{let t='MI CAMINO 2026\n\n';
+  MESES.forEach(([n],i)=>{if(D.m[i])t+=n.toUpperCase()+'\n'+D.m[i].split('\n').filter(s=>s.trim()).map(s=>'• '+s.trim()).join('\n')+'\n\n'});
+  PREG.forEach((q,i)=>{if(D.p[i])t+=q+'\n'+D.p[i]+'\n\n'});
+  if(D.carta)t+='MI CARTA (para abrir el 31 de diciembre de 2027)\n\nQuerida yo:\n'+D.carta+'\n';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='mi-camino-2026.txt';a.click()};
+
+/* ---------- elegidos ---------- */
+PRODS.forEach(([img,n,d,p,u],i)=>{const a=document.createElement('a');a.className='prod rev';a.href=u;a.target='_blank';a.rel='noopener';a.style.transitionDelay=i*70+'ms';
+  a.innerHTML=`<img src="img/${img}.webp" alt="${n}" loading="lazy"><h4>${n}</h4><span>${d}</span><b>${p}</b><i>Ver más →</i>`;$('#grilla').appendChild(a)});
+
+/* ---------- aparecer al bajar ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rev').forEach(e=>io.observe(e));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lluvia(90);io2.unobserve(e.target)}}),{threshold:.4});
+io2.observe($('#grupo'));
+</script>
+</body>
+</html>
